@@ -1,47 +1,40 @@
 import {
-    getTecnologiaModel, createTecnologiaModel, 
-    updateTecnologiaModel, deleteTecnologiaModel
+  getTecnologiasModel,
+  getTecnologiaByIdModel,
+  createTecnologiaModel,
+  updateTecnologiaModel,
+  deleteTecnologiaModel,
 } from '../models/tecnologia.models.js';
+import { AppError } from '../utils/appError.js';
 
-const CAMPOS_EDITABLES = ['nombre', 'icono_url', 'categoria'];
-
-function filtrarCampos(body) {
-  const datos = {};
-  for (const campo of CAMPOS_EDITABLES) {
-    if (body[campo] !== undefined) datos[campo] = body[campo];
-  }
-  return datos;
+export async function getTecnologiasService(categoria) {
+  return await getTecnologiasModel(categoria);
 }
 
-export async function getTecnologiaService() {
-    const tecnologia = await getTecnologiaModel();
-    return tecnologia;
+export async function getTecnologiaByIdService(id) {
+  const tecnologia = await getTecnologiaByIdModel(id);
+  if (!tecnologia) {
+    throw new AppError('Tecnología no encontrada', 404);
+  }
+  return tecnologia;
 }
 
-export async function createTecnologiaService(supabaseClient, body) {
-  const datos = filtrarCampos(body);
-
-  if (!datos.nombre || !datos.categoria) {
-    const err = new Error('nombre y categoria son requeridos');
-    err.status = 400;
-    throw err;
-  }
-
+export async function createTecnologiaService(supabaseClient, datos) {
   return await createTecnologiaModel(supabaseClient, datos);
 }
 
-export async function updateTecnologiaService(supabaseClient, id, body) {
-  const cambios = filtrarCampos(body);
-
-  if (Object.keys(cambios).length === 0) {
-    const err = new Error('No se enviaron campos válidos para actualizar');
-    err.status = 400;
-    throw err;
+export async function updateTecnologiaService(supabaseClient, id, cambios) {
+  const actualizada = await updateTecnologiaModel(supabaseClient, id, cambios);
+  if (!actualizada) {
+    throw new AppError('Tecnología no encontrada', 404);
   }
-
-  return await updateTecnologiaModel(supabaseClient, id, cambios);
+  return actualizada;
 }
 
 export async function deleteTecnologiaService(supabaseClient, id) {
-  return await deleteTecnologiaModel(supabaseClient, id);
+  const eliminada = await deleteTecnologiaModel(supabaseClient, id);
+  if (!eliminada) {
+    throw new AppError('Tecnología no encontrada', 404);
+  }
+  return true;
 }

@@ -1,29 +1,42 @@
 import { createClient } from '@supabase/supabase-js';
-import dotenv from 'dotenv';
+import { env } from './env.js';
 
-dotenv.config();
+const STATELESS_AUTH_OPTIONS = {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+};
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_ANON_KEY;
+// Cliente anónimo sin estado: exclusivo para lecturas públicas y verificar tokens (auth.getUser)
+export const supabase = createClient(
+  env.supabaseUrl,
+  env.supabaseAnonKey,
+  STATELESS_AUTH_OPTIONS
+);
 
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Faltan variables de entorno de Supabase (SUPABASE_URL / SUPABASE_ANON_KEY)');
+// Cliente anónimo efímero para operaciones de auth (signInWithPassword) sin contaminar el singleton global
+export function createAnonClient() {
+  return createClient(
+    env.supabaseUrl,
+    env.supabaseAnonKey,
+    STATELESS_AUTH_OPTIONS
+  );
 }
 
-// Cliente anónimo: para lecturas públicas y para verificar tokens (auth.getUser)
-export const supabase = createClient(supabaseUrl, supabaseKey);
-
-// Cliente autenticado como un usuario específico: para escrituras que deben respetar RLS
+// Cliente autenticado como un usuario específico: para operaciones que deben respetar RLS
 export function createAuthedClient(accessToken) {
-  return createClient(supabaseUrl, supabaseKey, {
+  return createClient(env.supabaseUrl, env.supabaseAnonKey, {
+    ...STATELESS_AUTH_OPTIONS,
     global: { headers: { Authorization: `Bearer ${accessToken}` } },
   });
 }
 
 export async function testConnection() {
-  const response = await fetch(`${supabaseUrl}/auth/v1/health`, {
+  const response = await fetch(`${env.supabaseUrl}/auth/v1/health`, {
     method: 'GET',
-    headers: { apikey: supabaseKey },
+    headers: { apikey: env.supabaseAnonKey },
   });
 
   if (!response.ok) {

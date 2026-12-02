@@ -1,21 +1,36 @@
 import { supabase, createAuthedClient } from '../config/supabaseClient.js';
+import { getUsuarioById } from '../models/auth.models.js';
+import { AppError } from '../utils/appError.js';
 
-export async function requireAuth(req, res, next) {
+export async function requireAuth(req, _res, next) {
   const authHeader = req.headers.authorization;
+  const match = /^Bearer\s+(\S+)$/i.exec(authHeader || '');
 
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Token no proporcionado' });
+  if (!match) {
+    throw new AppError('Token no proporcionado', 401);
   }
 
-  const token = authHeader.split(' ')[1];
-
+  const token = match[1];
   const { data, error } = await supabase.auth.getUser(token);
 
-  if (error || !data.user) {
-    return res.status(401).json({ error: 'Token inválido o expirado' });
+  if (error || !data?.user) {
+    throw new AppError('Token inválido o expirado', 401);
   }
 
-  req.user = data.user;
-  req.supabase = createAuthedClient(token); // cliente ya autenticado como este usuario
-  next();
+  const authedClient = createAuthedClient(token);
+  const usuario = await getUsuarioById(authedClient, data.user.id);
+
+  if (!usuario || usuario.rol !== 'admin') {
+    throw new AppError('Acceso denegado', 403);
+  }
+
+  req.user = {
+    id: data.user.id,
+    email: data.user.email,
+    nombre: usuario.nombre,
+    rol: usuario.rol,
+  };
+  req.supabase = authedClient;
+
+  return next();
 }

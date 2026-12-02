@@ -1,11 +1,16 @@
-import {supabase} from '../config/supabaseClient.js';
+import { createAnonClient } from '../config/supabaseClient.js';
 
-export async function getPerfilById(id) {
-  const { data, error } = await supabase
+export async function signInModel(email, password) {
+  const client = createAnonClient();
+  return await client.auth.signInWithPassword({ email, password });
+}
+
+export async function getUsuarioById(supabaseClient, id) {
+  const { data, error } = await supabaseClient
     .from('usuarios')
-    .select('nombre, rol')
+    .select('id, nombre, rol')
     .eq('id', id)
-    .single();
+    .maybeSingle();
 
   if (error) throw error;
   return data;

@@ -1,43 +1,33 @@
 import {
-    getExperienciaService, createExperienciaService, 
-    updateExperienciaService, deleteExperienciaService
+  getExperienciasService,
+  getExperienciaByIdService,
+  createExperienciaService,
+  updateExperienciaService,
+  deleteExperienciaService,
 } from '../services/experiencia.services.js';
 
-export async function getExperienciaController(req, res) {
-    try {
-        const experiencia = await getExperienciaService();
-        return res.status(200).json(experiencia);
-    } catch (error) {
-        return res.status(500).json({ error: 'No se pudo obtener la experiencia' });
-    }
+export async function getExperienciasController(req, res) {
+  const tipo = req.validated?.query?.tipo;
+  const experiencias = await getExperienciasService(tipo);
+  return res.status(200).json(experiencias);
+}
+
+export async function getExperienciaByIdController(req, res) {
+  const experiencia = await getExperienciaByIdService(req.params.id);
+  return res.status(200).json(experiencia);
 }
 
 export async function createExperienciaController(req, res) {
-  try {
-    const nueva = await createExperienciaService(req.supabase, req.body);
-    return res.status(201).json(nueva);
-  } catch (error) {
-    console.error(error);
-    return res.status(error.status || 500).json({ error: error.message });
-  }
+  const nueva = await createExperienciaService(req.supabase, req.body);
+  return res.status(201).json(nueva);
 }
 
 export async function updateExperienciaController(req, res) {
-  try {
-    const actualizada = await updateExperienciaService(req.supabase, req.params.id, req.body);
-    return res.status(200).json(actualizada);
-  } catch (error) {
-    console.error(error);
-    return res.status(error.status || 500).json({ error: error.message });
-  }
+  const actualizada = await updateExperienciaService(req.supabase, req.params.id, req.body);
+  return res.status(200).json(actualizada);
 }
 
 export async function deleteExperienciaController(req, res) {
-  try {
-    await deleteExperienciaService(req.supabase, req.params.id);
-    return res.status(204).send();
-  } catch (error) {
-    console.error(error);
-    return res.status(error.status || 500).json({ error: error.message });
-  }
+  await deleteExperienciaService(req.supabase, req.params.id);
+  return res.status(204).send();
 }

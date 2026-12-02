@@ -1,19 +1,28 @@
-import 'dotenv/config';
+import { env } from './src/config/env.js';
 import app from './src/app.js';
 import { testConnection } from './src/config/supabaseClient.js';
-
-const PORT = process.env.PORT || 4000;
 
 async function startServer() {
   try {
     await testConnection();
     console.log('✅ Conexión a la base de datos establecida correctamente');
 
-    app.listen(PORT, () => {
-      console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    const server = app.listen(env.port, () => {
+      console.log(`🚀 Servidor corriendo en http://localhost:${env.port} (${env.nodeEnv})`);
     });
+
+    const shutdown = (signal) => {
+      console.log(`\n${signal} recibido. Cerrando servidor...`);
+      server.close(() => {
+        console.log('Servidor cerrado correctamente.');
+        process.exit(0);
+      });
+    };
+
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
   } catch (error) {
-    console.error('❌ Error al conectar con la base de datos:', error.message);
+    console.error('❌ Error al iniciar el servidor:', error.message);
     process.exit(1);
   }
 }

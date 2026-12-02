@@ -1,12 +1,30 @@
-import {supabase} from '../config/supabaseClient.js';
+import { supabase } from '../config/supabaseClient.js';
 
-export async function getTecnologiaModel() {
-    const {data, error} = await supabase
+export async function getTecnologiasModel(categoria) {
+  let query = supabase
     .from('tecnologia')
-    .select('*');
-    
-    if (error) throw error;
-    return data;
+    .select('*')
+    .order('categoria', { ascending: true })
+    .order('nombre', { ascending: true });
+
+  if (categoria) {
+    query = query.eq('categoria', categoria);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return data;
+}
+
+export async function getTecnologiaByIdModel(id) {
+  const { data, error } = await supabase
+    .from('tecnologia')
+    .select('*')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
 }
 
 export async function createTecnologiaModel(supabaseClient, datos) {
@@ -26,18 +44,20 @@ export async function updateTecnologiaModel(supabaseClient, id, cambios) {
     .update(cambios)
     .eq('id', id)
     .select()
-    .single();
+    .maybeSingle();
 
   if (error) throw error;
   return data;
 }
 
 export async function deleteTecnologiaModel(supabaseClient, id) {
-  const { error } = await supabaseClient
+  const { data, error } = await supabaseClient
     .from('tecnologia')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id')
+    .maybeSingle();
 
   if (error) throw error;
-  return true;
+  return data;
 }
