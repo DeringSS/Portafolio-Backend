@@ -36,6 +36,12 @@ app.use(
 );
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '50kb' }));
+
+// Health check exento del rate limiter para no bloquear sondeos de Render/PaaS
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
 app.use('/api', generalLimiter);
 
 // Rutas
@@ -47,9 +53,6 @@ app.use('/api/tecnologia', tecnologiaRoutes);
 app.use('/api/habilidad', habilidadRoutes);
 app.use('/api/proyecto', proyectoRoutes);
 app.use('/api/mensaje', mensajeRoutes);
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
 
 app.use(notFoundHandler);
 app.use(errorHandler);

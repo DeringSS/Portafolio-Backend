@@ -20,13 +20,13 @@ test.after(async () => {
   }
 });
 
-test('GET /api/health responde 200 con headers de seguridad y rate limit', async () => {
+test('GET /api/health responde 200 con headers de seguridad y sin rate limit', async () => {
   const res = await fetch(`${baseUrl}/api/health`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { status: 'ok' });
   assert.equal(res.headers.get('x-powered-by'), null);
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
-  assert.ok(res.headers.get('ratelimit-limit'));
+  assert.equal(res.headers.get('ratelimit-limit'), null);
 });
 
 test('CORS bloquea orígenes fuera de la lista blanca con 403', async () => {
@@ -55,6 +55,7 @@ test('Lecturas públicas responden 200 sin exponer borradores ni vistas', async 
   for (const path of ['/api/tecnologia', '/api/educacion', '/api/experiencia', '/api/habilidad']) {
     const res = await fetch(`${baseUrl}${path}`);
     assert.equal(res.status, 200, `${path} devolvió ${res.status}`);
+    assert.ok(res.headers.get('ratelimit-limit'), `${path} debe incluir RateLimit-Limit`);
     assert.ok(Array.isArray(await res.json()));
   }
 

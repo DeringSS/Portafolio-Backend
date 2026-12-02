@@ -99,10 +99,10 @@ El campo `details` solo se incluye en errores de validación (`400`).
 | `500` | Internal Server Error | Error inesperado del servidor |
 
 ### 4. Rate Limits
-Todas las respuestas bajo `/api/*` incluyen headers estándar (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`).
+Todas las respuestas bajo `/api/*` (excepto `/api/health`) incluyen headers estándar (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`).
 
 | Limitador | Alcance | Ventana | Límite | Notas |
 |---|---|---|---|---|
-| `generalLimiter` | Todas las rutas `/api/*` | 15 minutos | 100 peticiones por IP | Protección base contra abuso |
+| `generalLimiter` | Todas las rutas `/api/*` excepto `/api/health` | 15 minutos | 100 peticiones por IP | Excluye `/api/health` para no bloquear health checks de Render/PaaS |
 | `loginLimiter` | `POST /api/auth/login` | 15 minutos | 5 intentos por IP | `skipSuccessfulRequests: true` (los inicios exitosos no consumen cuota) |
 | `contactLimiter` | `POST /api/mensaje` | 60 minutos | 5 envíos por IP | Protección antispam en formulario de contacto |
