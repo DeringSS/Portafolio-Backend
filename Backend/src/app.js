@@ -13,6 +13,9 @@ import tecnologiaRoutes from './routes/tecnologia.routes.js';
 import habilidadRoutes from './routes/habilidad.routes.js';
 import proyectoRoutes from './routes/proyecto.routes.js';
 import mensajeRoutes from './routes/mensaje.routes.js';
+import cvRoutes from './routes/cv.routes.js';
+import uploadRoutes from './routes/upload.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
 
@@ -53,6 +56,9 @@ app.use('/api/tecnologia', tecnologiaRoutes);
 app.use('/api/habilidad', habilidadRoutes);
 app.use('/api/proyecto', proyectoRoutes);
 app.use('/api/mensaje', mensajeRoutes);
+app.use('/api/cv', cvRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

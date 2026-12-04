@@ -191,6 +191,8 @@ Crea un nuevo proyecto y opcionalmente asocia tecnologías existentes mediante `
 | `estado` | `string` | Opcional | `borrador` (default en BD) o `publicado` |
 | `orden` | `integer` | Opcional | Entero entre `0` y `9999` |
 | `og_image_url` | `string \| null` | Opcional | URL `http://` o `https://`, máximo 2048 caracteres |
+| `meta_title` | `string \| null` | Opcional | `trim`, máximo 160 caracteres |
+| `meta_description` | `string \| null` | Opcional | `trim`, máximo 320 caracteres |
 | `fecha_inicio` | `string \| null` | Opcional | Formato `YYYY-MM-DD` |
 | `fecha_fin` | `string \| null` | Opcional | Formato `YYYY-MM-DD`; si ambas existen, `fecha_fin >= fecha_inicio` |
 | `tecnologia_ids` | `string[]` | Opcional | Arreglo de UUIDs válidos, máximo 50 elementos |

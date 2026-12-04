@@ -24,6 +24,13 @@ export function errorHandler(err, req, res, _next) {
     return res.status(413).json({ error: 'El cuerpo de la petición excede el límite permitido' });
   }
 
+  if (err?.name === 'MulterError') {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'El archivo excede el tamaño máximo permitido' });
+    }
+    return res.status(400).json({ error: 'Error al procesar el archivo subido' });
+  }
+
   if (err?.message === 'CORS_NOT_ALLOWED') {
     return res.status(403).json({ error: 'Origen no permitido por CORS' });
   }

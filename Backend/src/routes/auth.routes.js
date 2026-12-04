@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { login } from '../controllers/auth.controllers.js';
+import { login, me } from '../controllers/auth.controllers.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
 import { loginLimiter } from '../middleware/rateLimit.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
 
@@ -12,5 +13,6 @@ const loginSchema = z.object({
 const router = Router();
 
 router.post('/login', loginLimiter, validate({ body: loginSchema }), login);
+router.get('/me', requireAuth, me);
 
 export default router;

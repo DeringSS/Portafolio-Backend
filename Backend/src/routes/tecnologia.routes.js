@@ -17,6 +17,7 @@ const CATEGORIAS_TECNOLOGIA = [
   'devops',
   'base_datos',
   'herramientas',
+  'ciberseguridad',
   'otros',
 ];
 

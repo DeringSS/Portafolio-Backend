@@ -13,6 +13,8 @@ API REST para el portafolio personal y su panel administrativo, construida con E
 |---|---|---|---|---|
 | `GET` | `/api/health` | Público | Estado básico del servidor (`{ "status": "ok" }`) | — |
 | `POST` | `/api/auth/login` | Público | Inicia sesión de administrador y devuelve JWT | [auth.md](./auth.md) |
+| `GET` | `/api/auth/me` | Admin | Verifica la sesión actual y devuelve el usuario admin | [auth.md](./auth.md) |
+| `GET` | `/api/admin/resumen` | Admin | Conteos agregados para el dashboard administrativo | [admin.md](./admin.md) |
 | `GET` | `/api/perfil` | Público | Obtiene el perfil público del portafolio | [perfil.md](./perfil.md) |
 | `PUT` | `/api/perfil` | Admin | Actualiza los datos del perfil único | [perfil.md](./perfil.md) |
 | `GET` | `/api/tecnologia` | Público | Lista tecnologías (filtro opcional `?categoria=`) | [tecnologia.md](./tecnologia.md) |
@@ -50,6 +52,13 @@ API REST para el portafolio personal y su panel administrativo, construida con E
 | `GET` | `/api/mensaje/:id` | Admin | Obtiene un mensaje por UUID | [mensaje.md](./mensaje.md) |
 | `PATCH` | `/api/mensaje/:id` | Admin | Marca un mensaje como `leido` y/o `respondido` | [mensaje.md](./mensaje.md) |
 | `DELETE` | `/api/mensaje/:id` | Admin | Elimina un mensaje de contacto | [mensaje.md](./mensaje.md) |
+| `GET` | `/api/cv/activo` | Público | Obtiene el CV activo actual | [cv.md](./cv.md) |
+| `GET` | `/api/cv` | Admin | Lista todas las versiones de CV | [cv.md](./cv.md) |
+| `POST` | `/api/cv` | Admin | Registra un CV (y opcionalmente lo activa) | [cv.md](./cv.md) |
+| `PATCH` | `/api/cv/:id/activar` | Admin | Activa una versión de CV y sincroniza el perfil | [cv.md](./cv.md) |
+| `DELETE` | `/api/cv/:id` | Admin | Elimina un CV y su PDF en Storage | [cv.md](./cv.md) |
+| `POST` | `/api/upload/imagen` | Admin | Sube una imagen a Supabase Storage (`portfolio-images`) | [upload.md](./upload.md) |
+| `POST` | `/api/upload/cv` | Admin | Sube un PDF a Supabase Storage (`portfolio-cv`) | [upload.md](./upload.md) |
 
 ---
 

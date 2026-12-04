@@ -20,6 +20,8 @@ const PROYECTO_COLUMNS = [
   'estado',
   'orden',
   'og_image_url',
+  'meta_title',
+  'meta_description',
   'fecha_inicio',
   'fecha_fin',
   'created_at',

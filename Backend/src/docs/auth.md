@@ -59,3 +59,33 @@ Ninguno.
 | `413` | Cuerpo mayor a `50 KB` |
 | `429` | Más de 5 intentos fallidos en 15 minutos (`loginLimiter`) |
 | `500` | Error interno del servidor |
+
+---
+
+## `GET /api/auth/me`
+
+Valida el JWT actual contra Supabase Auth y confirma que el usuario pertenece a `public.usuarios` con `rol = "admin"`. Útil para rehidratar el estado del panel `/admin`.
+
+- **Acceso:** Admin (`Authorization: Bearer <access_token>`)
+
+### Respuesta exitosa (`200 OK`)
+
+```json
+{
+  "user": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "admin@ejemplo.com",
+    "nombre": "Alex Demo",
+    "rol": "admin"
+  }
+}
+```
+
+### Códigos de error posibles
+
+| Código | Significado |
+|---|---|
+| `401` | Token no proporcionado, inválido o expirado |
+| `403` | Usuario autenticado sin rol `admin` o CORS bloqueado |
+| `429` | Límite general excedido |
+| `500` | Error interno del servidor |

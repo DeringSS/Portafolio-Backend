@@ -2,7 +2,7 @@
 
 Gestiona las habilidades técnicas mostradas en el portafolio.
 
-- **Valores válidos de `categoria` (`categoria_habilidad`):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `otros`.
+- **Valores válidos de `categoria` (`categoria_habilidad`):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros`.
 
 ---
 
@@ -16,7 +16,7 @@ Lista habilidades ordenadas por `orden` ascendente y `nombre` ascendente.
 
 | Parámetro | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
-| `categoria` | `string` | Opcional | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `otros` |
+| `categoria` | `string` | Opcional | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
 
 ### Respuesta exitosa (`200 OK`)
 
@@ -81,7 +81,7 @@ Crea una nueva habilidad.
 | Campo | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
 | `nombre` | `string` | Sí | `trim`, 1 a 100 caracteres |
-| `categoria` | `string` | Sí | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `otros` |
+| `categoria` | `string` | Sí | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
 | `nivel` | `integer \| null` | Opcional | Entero entre `1` y `5` |
 | `anos_uso` | `integer \| null` | Opcional | Entero entre `0` y `60` |
 | `icono_url` | `string \| null` | Opcional | URL `http://` o `https://`, máximo 2048 caracteres |

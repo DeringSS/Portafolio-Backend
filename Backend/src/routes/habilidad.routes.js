@@ -17,6 +17,7 @@ const CATEGORIAS_HABILIDAD = [
   'devops',
   'base_datos',
   'herramientas',
+  'ciberseguridad',
   'otros',
 ];
 
