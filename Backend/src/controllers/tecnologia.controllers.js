@@ -7,8 +7,8 @@ import {
 } from '../services/tecnologia.services.js';
 
 export async function getTecnologiasController(req, res) {
-  const categoria = req.validated?.query?.categoria;
-  const tecnologias = await getTecnologiasService(categoria);
+  const { categoria, tipo } = req.validated?.query || {};
+  const tecnologias = await getTecnologiasService({ categoria, tipo });
   return res.status(200).json(tecnologias);
 }
 

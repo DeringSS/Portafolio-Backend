@@ -28,7 +28,7 @@ const PROYECTO_COLUMNS = [
   'updated_at',
 ].join(', ');
 
-const PROYECTO_SELECT = `${PROYECTO_COLUMNS}, proyecto_imagen(id, url, caption, orden), proyecto_tecnologia(tecnologia(id, nombre, icono_url, categoria))`;
+const PROYECTO_SELECT = `${PROYECTO_COLUMNS}, proyecto_imagen(id, url, caption, orden), proyecto_tecnologia(tecnologia(id, nombre, icono_url, categoria, tipo))`;
 
 export async function getProyectosPublicosModel({ destacado, categoria } = {}) {
   let query = supabase

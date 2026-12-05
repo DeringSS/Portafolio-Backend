@@ -88,16 +88,18 @@ export function getProyectoBySlug(slug, signal) {
   return apiRequest(`/proyecto/${encodeURIComponent(slug)}`, { signal });
 }
 
-export function getTecnologias(categoria, signal) {
-  return apiRequest(`/tecnologia${buildQuery({ categoria })}`, { signal });
+export function getTecnologias(filters, signal) {
+  const params = typeof filters === 'string' ? { categoria: filters } : filters || {};
+  return apiRequest(`/tecnologia${buildQuery(params)}`, { signal });
 }
 
 export function getExperiencias(tipo, signal) {
   return apiRequest(`/experiencia${buildQuery({ tipo })}`, { signal });
 }
 
-export function getHabilidades(categoria, signal) {
-  return apiRequest(`/habilidad${buildQuery({ categoria })}`, { signal });
+export function getHabilidades(filters, signal) {
+  const params = typeof filters === 'string' ? { categoria: filters } : filters || {};
+  return apiRequest(`/habilidad${buildQuery(params)}`, { signal });
 }
 
 export function getEducaciones(tipo, signal) {

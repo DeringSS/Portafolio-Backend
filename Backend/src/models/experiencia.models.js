@@ -1,7 +1,7 @@
 import { supabase } from '../config/supabaseClient.js';
 
 const EXPERIENCIA_SELECT =
-  '*, experiencia_tecnologia(tecnologia(id, nombre, icono_url, categoria))';
+  '*, experiencia_tecnologia(tecnologia(id, nombre, icono_url, categoria, tipo))';
 
 export async function getExperienciasModel(tipo) {
   let query = supabase

@@ -7,8 +7,8 @@ import {
 } from '../services/habilidad.services.js';
 
 export async function getHabilidadesController(req, res) {
-  const categoria = req.validated?.query?.categoria;
-  const habilidades = await getHabilidadesService(categoria);
+  const { categoria, tipo } = req.validated?.query || {};
+  const habilidades = await getHabilidadesService({ categoria, tipo });
   return res.status(200).json(habilidades);
 }
 

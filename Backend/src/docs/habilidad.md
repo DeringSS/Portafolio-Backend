@@ -2,7 +2,8 @@
 
 Gestiona las habilidades técnicas mostradas en el portafolio.
 
-- **Valores válidos de `categoria` (`categoria_habilidad`):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros`.
+- **Valores válidos de `categoria` (`categoria_habilidad` / Área):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros`.
+- **Valores válidos de `tipo` (`tipo_tecnologia`):** `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (por defecto `'herramienta'`).
 
 ---
 
@@ -16,7 +17,8 @@ Lista habilidades ordenadas por `orden` ascendente y `nombre` ascendente.
 
 | Parámetro | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
-| `categoria` | `string` | Opcional | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
+| `categoria` | `string` | Opcional | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `tipo` | `string` | Opcional | `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` |
 
 ### Respuesta exitosa (`200 OK`)
 
@@ -25,7 +27,8 @@ Lista habilidades ordenadas por `orden` ascendente y `nombre` ascendente.
   {
     "id": "550e8400-e29b-41d4-a716-446655440040",
     "nombre": "Análisis OWASP Top 10",
-    "categoria": "herramientas",
+    "categoria": "ciberseguridad",
+    "tipo": "herramienta",
     "nivel": 5,
     "anos_uso": 3,
     "icono_url": "https://ejemplo.com/icons/owasp.svg",
@@ -81,7 +84,8 @@ Crea una nueva habilidad.
 | Campo | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
 | `nombre` | `string` | Sí | `trim`, 1 a 100 caracteres |
-| `categoria` | `string` | Sí | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
+| `categoria` | `string` | Sí | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `tipo` | `string` | Opcional | `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (default `'herramienta'`) |
 | `nivel` | `integer \| null` | Opcional | Entero entre `1` y `5` |
 | `anos_uso` | `integer \| null` | Opcional | Entero entre `0` y `60` |
 | `icono_url` | `string \| null` | Opcional | URL `http://` o `https://`, máximo 2048 caracteres |
@@ -115,7 +119,7 @@ Devuelve la habilidad creada.
 
 ---
 
-## `PUT /api/habilidad/:id`
+## `PUT /api/habilidad/:id` y `PATCH /api/habilidad/:id`
 
 Actualiza parcialmente una habilidad existente.
 

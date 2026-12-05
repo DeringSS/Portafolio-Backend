@@ -7,7 +7,12 @@ import {
   getHabilidades,
   updateHabilidad,
 } from '../../lib/api.js';
-import { CATEGORIA_LABELS, CATEGORIA_ORDER } from '../../lib/format.js';
+import {
+  CATEGORIA_LABELS,
+  CATEGORIA_ORDER,
+  TIPO_TECNOLOGIA_LABELS,
+  TIPO_TECNOLOGIA_ORDER,
+} from '../../lib/format.js';
 import {
   ConfirmDeleteModal,
   FeedbackBanner,
@@ -26,6 +31,7 @@ import {
 const EMPTY_FORM = {
   nombre: '',
   categoria: 'ciberseguridad',
+  tipo: 'herramienta',
   nivel: '4',
   anos_uso: '1',
   orden: '0',
@@ -76,6 +82,7 @@ export default function AdminHabilidadesPage() {
       const payload = {
         nombre: form.nombre.trim(),
         categoria: form.categoria,
+        tipo: form.tipo,
         nivel: form.nivel === '' ? null : Number(form.nivel),
         anos_uso: form.anos_uso === '' ? null : Number(form.anos_uso),
         orden: form.orden === '' ? 0 : Number(form.orden),
@@ -150,7 +157,7 @@ export default function AdminHabilidadesPage() {
             onClose={() => setFeedback(null)}
           />
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
               <FormField label="Nombre" required>
                 <input
@@ -165,7 +172,7 @@ export default function AdminHabilidadesPage() {
               </FormField>
             </div>
 
-            <FormField label="Categoría" required>
+            <FormField label="Área" required>
               <select
                 value={form.categoria}
                 onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
@@ -174,6 +181,20 @@ export default function AdminHabilidadesPage() {
                 {CATEGORIA_ORDER.map((cat) => (
                   <option key={cat} value={cat}>
                     {CATEGORIA_LABELS[cat]}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+
+            <FormField label="Tipo" required>
+              <select
+                value={form.tipo}
+                onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
+                className={selectClass}
+              >
+                {TIPO_TECNOLOGIA_ORDER.map((t) => (
+                  <option key={t} value={t}>
+                    {TIPO_TECNOLOGIA_LABELS[t]}
                   </option>
                 ))}
               </select>
@@ -258,13 +279,20 @@ export default function AdminHabilidadesPage() {
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-[#F3F0EA]">{item.nombre}</p>
-                  <p className="mt-0.5 text-xs text-[#E6B766]">
-                    {CATEGORIA_LABELS[item.categoria] || item.categoria}
-                    {item.nivel ? ` · Nivel ${item.nivel}/5` : ''}
-                    {item.anos_uso !== null && item.anos_uso !== undefined
-                      ? ` · ${item.anos_uso} años`
-                      : ''}
-                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="text-[#E6B766]">
+                      {CATEGORIA_LABELS[item.categoria] || item.categoria}
+                      {item.nivel ? ` · Nivel ${item.nivel}/5` : ''}
+                      {item.anos_uso !== null && item.anos_uso !== undefined
+                        ? ` · ${item.anos_uso} años`
+                        : ''}
+                    </span>
+                    {item.tipo && (
+                      <span className="rounded border border-[#2C2C2C] bg-[#131313] px-1.5 py-0.5 text-[11px] text-[#B5AFA4]">
+                        {TIPO_TECNOLOGIA_LABELS[item.tipo] || item.tipo}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">
@@ -276,6 +304,7 @@ export default function AdminHabilidadesPage() {
                       setForm({
                         nombre: item.nombre,
                         categoria: item.categoria,
+                        tipo: item.tipo || 'herramienta',
                         nivel: item.nivel ?? '',
                         anos_uso: item.anos_uso ?? '',
                         orden: item.orden ?? 0,

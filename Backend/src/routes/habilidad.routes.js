@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
-import { idParamSchema, nullableSafeUrlSchema } from '../utils/validators.js';
+import {
+  AREAS_CLASIFICACION,
+  TIPOS_TECNOLOGIA,
+  idParamSchema,
+  nullableSafeUrlSchema,
+} from '../utils/validators.js';
 import {
   getHabilidadesController,
   getHabilidadByIdController,
@@ -11,25 +16,21 @@ import {
   deleteHabilidadController,
 } from '../controllers/habilidad.controllers.js';
 
-const CATEGORIAS_HABILIDAD = [
-  'frontend',
-  'backend',
-  'devops',
-  'base_datos',
-  'herramientas',
-  'ciberseguridad',
-  'otros',
-];
-
 const listHabilidadQuerySchema = z.object({
-  categoria: z.enum(CATEGORIAS_HABILIDAD).optional(),
+  categoria: z.enum(AREAS_CLASIFICACION).optional(),
+  tipo: z.enum(TIPOS_TECNOLOGIA).optional(),
 });
 
 const createHabilidadSchema = z.object({
   nombre: z.string().trim().min(1, 'nombre es requerido').max(100),
-  categoria: z.enum(CATEGORIAS_HABILIDAD, {
-    error: `categoria debe ser una de: ${CATEGORIAS_HABILIDAD.join(', ')}`,
+  categoria: z.enum(AREAS_CLASIFICACION, {
+    error: `categoria debe ser una de: ${AREAS_CLASIFICACION.join(', ')}`,
   }),
+  tipo: z
+    .enum(TIPOS_TECNOLOGIA, {
+      error: `tipo debe ser uno de: ${TIPOS_TECNOLOGIA.join(', ')}`,
+    })
+    .default('herramienta'),
   nivel: z
     .number()
     .int('nivel debe ser un número entero')
@@ -52,8 +53,13 @@ const updateHabilidadSchema = z
   .object({
     nombre: z.string().trim().min(1, 'nombre no puede estar vacío').max(100).optional(),
     categoria: z
-      .enum(CATEGORIAS_HABILIDAD, {
-        error: `categoria debe ser una de: ${CATEGORIAS_HABILIDAD.join(', ')}`,
+      .enum(AREAS_CLASIFICACION, {
+        error: `categoria debe ser una de: ${AREAS_CLASIFICACION.join(', ')}`,
+      })
+      .optional(),
+    tipo: z
+      .enum(TIPOS_TECNOLOGIA, {
+        error: `tipo debe ser uno de: ${TIPOS_TECNOLOGIA.join(', ')}`,
       })
       .optional(),
     nivel: createHabilidadSchema.shape.nivel,
@@ -71,6 +77,12 @@ router.get('/', validate({ query: listHabilidadQuerySchema }), getHabilidadesCon
 router.get('/:id', validate({ params: idParamSchema }), getHabilidadByIdController);
 router.post('/', requireAuth, validate({ body: createHabilidadSchema }), createHabilidadController);
 router.put(
+  '/:id',
+  requireAuth,
+  validate({ params: idParamSchema, body: updateHabilidadSchema }),
+  updateHabilidadController
+);
+router.patch(
   '/:id',
   requireAuth,
   validate({ params: idParamSchema, body: updateHabilidadSchema }),

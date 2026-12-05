@@ -117,6 +117,24 @@ test('Endpoints nuevos: ?categoria=ciberseguridad y GET /api/cv/activo', async (
   assert.ok([200, 404].includes(cvRes.status), `GET /api/cv/activo devolvió ${cvRes.status}`);
 });
 
+test('Filtros por tipo y nuevas áreas en tecnologia y habilidad', async () => {
+  for (const path of [
+    '/api/tecnologia?tipo=lenguaje',
+    '/api/habilidad?tipo=lenguaje',
+    '/api/habilidad?categoria=ia&tipo=framework',
+    '/api/tecnologia?categoria=movil&tipo=plataforma',
+  ]) {
+    const res = await fetch(`${baseUrl}${path}`);
+    assert.equal(res.status, 200, `${path} devolvió ${res.status}`);
+    assert.ok(Array.isArray(await res.json()));
+  }
+
+  for (const invalidPath of ['/api/tecnologia?tipo=invalido', '/api/habilidad?tipo=invalido']) {
+    const res = await fetch(`${baseUrl}${invalidPath}`);
+    assert.equal(res.status, 400, `${invalidPath} devolvió ${res.status}`);
+  }
+});
+
 test('RLS anónimo bloquea escritura en cv y en buckets de Storage', async () => {
   const { error: cvInsertErr } = await supabase
     .from('cv')

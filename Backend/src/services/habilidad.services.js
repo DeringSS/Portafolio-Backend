@@ -7,8 +7,8 @@ import {
 } from '../models/habilidad.models.js';
 import { AppError } from '../utils/appError.js';
 
-export async function getHabilidadesService(categoria) {
-  return await getHabilidadesModel(categoria);
+export async function getHabilidadesService(filtros = {}) {
+  return await getHabilidadesModel(filtros);
 }
 
 export async function getHabilidadByIdService(id) {

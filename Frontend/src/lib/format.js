@@ -35,6 +35,8 @@ export const CATEGORIA_LABELS = {
   devops: 'DevOps',
   base_datos: 'Bases de datos',
   frontend: 'Frontend',
+  movil: 'Móvil',
+  ia: 'IA',
   otros: 'Otros',
 };
 
@@ -45,6 +47,28 @@ export const CATEGORIA_ORDER = [
   'devops',
   'base_datos',
   'frontend',
+  'movil',
+  'ia',
+  'otros',
+];
+
+export const TIPO_TECNOLOGIA_LABELS = {
+  lenguaje: 'Lenguaje',
+  framework: 'Framework',
+  libreria: 'Librería',
+  base_datos: 'Base de datos',
+  herramienta: 'Herramienta',
+  plataforma: 'Plataforma',
+  otros: 'Otros',
+};
+
+export const TIPO_TECNOLOGIA_ORDER = [
+  'lenguaje',
+  'framework',
+  'libreria',
+  'base_datos',
+  'herramienta',
+  'plataforma',
   'otros',
 ];
 

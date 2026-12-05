@@ -2,7 +2,8 @@
 
 Catálogo de herramientas, lenguajes y plataformas reutilizadas en experiencias y proyectos.
 
-- **Valores válidos de `categoria` (`categoria_tecnologia`):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros`.
+- **Valores válidos de `categoria` (`categoria_tecnologia` / Área):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros`.
+- **Valores válidos de `tipo` (`tipo_tecnologia`):** `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (por defecto `'herramienta'`).
 
 ---
 
@@ -16,7 +17,8 @@ Lista todas las tecnologías ordenadas por `categoria` y `nombre`.
 
 | Parámetro | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
-| `categoria` | `string` | Opcional | Uno de: `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
+| `categoria` | `string` | Opcional | Uno de: `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `tipo` | `string` | Opcional | Uno de: `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` |
 
 ### Respuesta exitosa (`200 OK`)
 
@@ -26,7 +28,8 @@ Lista todas las tecnologías ordenadas por `categoria` y `nombre`.
     "id": "550e8400-e29b-41d4-a716-446655440010",
     "nombre": "Burp Suite",
     "icono_url": "https://ejemplo.com/icons/burp.svg",
-    "categoria": "herramientas",
+    "categoria": "ciberseguridad",
+    "tipo": "herramienta",
     "created_at": "2026-12-02T12:00:00.000Z"
   }
 ]
@@ -90,7 +93,8 @@ Crea una nueva tecnología. El campo `nombre` es único en base de datos.
 | Campo | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
 | `nombre` | `string` | Sí | `trim`, 1 a 100 caracteres, único |
-| `categoria` | `string` | Sí | Enum: `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `otros` |
+| `categoria` | `string` | Sí | Enum: `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `tipo` | `string` | Opcional | Enum: `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (default `'herramienta'`) |
 | `icono_url` | `string \| null` | Opcional | URL `http://` o `https://`, máximo 2048 caracteres (`""` se guarda como `null`) |
 
 #### Ejemplo de request
@@ -120,7 +124,7 @@ Devuelve el objeto creado con su `id` y `created_at`.
 
 ---
 
-## `PUT /api/tecnologia/:id`
+## `PUT /api/tecnologia/:id` y `PATCH /api/tecnologia/:id`
 
 Actualiza una tecnología existente. Debe enviarse al menos un campo.
 

@@ -2,7 +2,12 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
-import { idParamSchema, nullableSafeUrlSchema } from '../utils/validators.js';
+import {
+  AREAS_CLASIFICACION,
+  TIPOS_TECNOLOGIA,
+  idParamSchema,
+  nullableSafeUrlSchema,
+} from '../utils/validators.js';
 import {
   getTecnologiasController,
   getTecnologiaByIdController,
@@ -11,25 +16,21 @@ import {
   deleteTecnologiaController,
 } from '../controllers/tecnologia.controllers.js';
 
-const CATEGORIAS_TECNOLOGIA = [
-  'frontend',
-  'backend',
-  'devops',
-  'base_datos',
-  'herramientas',
-  'ciberseguridad',
-  'otros',
-];
-
 const listTecnologiaQuerySchema = z.object({
-  categoria: z.enum(CATEGORIAS_TECNOLOGIA).optional(),
+  categoria: z.enum(AREAS_CLASIFICACION).optional(),
+  tipo: z.enum(TIPOS_TECNOLOGIA).optional(),
 });
 
 const createTecnologiaSchema = z.object({
   nombre: z.string().trim().min(1, 'nombre es requerido').max(100),
-  categoria: z.enum(CATEGORIAS_TECNOLOGIA, {
-    error: `categoria debe ser una de: ${CATEGORIAS_TECNOLOGIA.join(', ')}`,
+  categoria: z.enum(AREAS_CLASIFICACION, {
+    error: `categoria debe ser una de: ${AREAS_CLASIFICACION.join(', ')}`,
   }),
+  tipo: z
+    .enum(TIPOS_TECNOLOGIA, {
+      error: `tipo debe ser uno de: ${TIPOS_TECNOLOGIA.join(', ')}`,
+    })
+    .default('herramienta'),
   icono_url: nullableSafeUrlSchema,
 });
 
@@ -37,8 +38,13 @@ const updateTecnologiaSchema = z
   .object({
     nombre: z.string().trim().min(1, 'nombre no puede estar vacío').max(100).optional(),
     categoria: z
-      .enum(CATEGORIAS_TECNOLOGIA, {
-        error: `categoria debe ser una de: ${CATEGORIAS_TECNOLOGIA.join(', ')}`,
+      .enum(AREAS_CLASIFICACION, {
+        error: `categoria debe ser una de: ${AREAS_CLASIFICACION.join(', ')}`,
+      })
+      .optional(),
+    tipo: z
+      .enum(TIPOS_TECNOLOGIA, {
+        error: `tipo debe ser uno de: ${TIPOS_TECNOLOGIA.join(', ')}`,
       })
       .optional(),
     icono_url: nullableSafeUrlSchema,
@@ -53,6 +59,12 @@ router.get('/', validate({ query: listTecnologiaQuerySchema }), getTecnologiasCo
 router.get('/:id', validate({ params: idParamSchema }), getTecnologiaByIdController);
 router.post('/', requireAuth, validate({ body: createTecnologiaSchema }), createTecnologiaController);
 router.put(
+  '/:id',
+  requireAuth,
+  validate({ params: idParamSchema, body: updateTecnologiaSchema }),
+  updateTecnologiaController
+);
+router.patch(
   '/:id',
   requireAuth,
   validate({ params: idParamSchema, body: updateTecnologiaSchema }),

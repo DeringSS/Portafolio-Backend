@@ -75,3 +75,25 @@ export function nullableTextSchema(maxLen, fieldName = 'El campo') {
       .optional()
   );
 }
+
+export const AREAS_CLASIFICACION = [
+  'frontend',
+  'backend',
+  'devops',
+  'base_datos',
+  'herramientas',
+  'ciberseguridad',
+  'movil',
+  'ia',
+  'otros',
+];
+
+export const TIPOS_TECNOLOGIA = [
+  'lenguaje',
+  'framework',
+  'libreria',
+  'base_datos',
+  'herramienta',
+  'plataforma',
+  'otros',
+];

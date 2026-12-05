@@ -1,6 +1,9 @@
 import { supabase } from '../config/supabaseClient.js';
 
-export async function getTecnologiasModel(categoria) {
+export async function getTecnologiasModel(filtros = {}) {
+  const { categoria, tipo } =
+    typeof filtros === 'string' ? { categoria: filtros } : filtros || {};
+
   let query = supabase
     .from('tecnologia')
     .select('*')
@@ -9,6 +12,9 @@ export async function getTecnologiasModel(categoria) {
 
   if (categoria) {
     query = query.eq('categoria', categoria);
+  }
+  if (tipo) {
+    query = query.eq('tipo', tipo);
   }
 
   const { data, error } = await query;

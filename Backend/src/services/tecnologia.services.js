@@ -7,8 +7,8 @@ import {
 } from '../models/tecnologia.models.js';
 import { AppError } from '../utils/appError.js';
 
-export async function getTecnologiasService(categoria) {
-  return await getTecnologiasModel(categoria);
+export async function getTecnologiasService(filtros = {}) {
+  return await getTecnologiasModel(filtros);
 }
 
 export async function getTecnologiaByIdService(id) {

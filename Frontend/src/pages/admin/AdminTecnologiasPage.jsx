@@ -7,7 +7,12 @@ import {
   getTecnologias,
   updateTecnologia,
 } from '../../lib/api.js';
-import { CATEGORIA_LABELS, CATEGORIA_ORDER } from '../../lib/format.js';
+import {
+  CATEGORIA_LABELS,
+  CATEGORIA_ORDER,
+  TIPO_TECNOLOGIA_LABELS,
+  TIPO_TECNOLOGIA_ORDER,
+} from '../../lib/format.js';
 import {
   ConfirmDeleteModal,
   FeedbackBanner,
@@ -23,7 +28,12 @@ import {
   PageHeader,
 } from '../../components/ui/StateViews.jsx';
 
-const EMPTY_FORM = { nombre: '', categoria: 'ciberseguridad', icono_url: '' };
+const EMPTY_FORM = {
+  nombre: '',
+  categoria: 'ciberseguridad',
+  tipo: 'herramienta',
+  icono_url: '',
+};
 
 export default function AdminTecnologiasPage() {
   const { token } = useAuth();
@@ -69,6 +79,7 @@ export default function AdminTecnologiasPage() {
       const payload = {
         nombre: form.nombre.trim(),
         categoria: form.categoria,
+        tipo: form.tipo,
         icono_url: form.icono_url || null,
       };
       if (editingId) {
@@ -139,7 +150,7 @@ export default function AdminTecnologiasPage() {
             onClose={() => setFeedback(null)}
           />
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <FormField label="Nombre" required>
               <input
                 type="text"
@@ -152,7 +163,7 @@ export default function AdminTecnologiasPage() {
               />
             </FormField>
 
-            <FormField label="Categoría" required>
+            <FormField label="Área" required>
               <select
                 value={form.categoria}
                 onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
@@ -161,6 +172,20 @@ export default function AdminTecnologiasPage() {
                 {CATEGORIA_ORDER.map((cat) => (
                   <option key={cat} value={cat}>
                     {CATEGORIA_LABELS[cat]}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+
+            <FormField label="Tipo de tecnología" required>
+              <select
+                value={form.tipo}
+                onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
+                className={selectClass}
+              >
+                {TIPO_TECNOLOGIA_ORDER.map((t) => (
+                  <option key={t} value={t}>
+                    {TIPO_TECNOLOGIA_LABELS[t]}
                   </option>
                 ))}
               </select>
@@ -216,9 +241,16 @@ export default function AdminTecnologiasPage() {
                   )}
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-[#F3F0EA]">{item.nombre}</p>
-                    <p className="text-xs text-[#E6B766]">
-                      {CATEGORIA_LABELS[item.categoria] || item.categoria}
-                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs text-[#E6B766]">
+                        {CATEGORIA_LABELS[item.categoria] || item.categoria}
+                      </span>
+                      {item.tipo && (
+                        <span className="rounded border border-[#2C2C2C] bg-[#131313] px-1.5 py-0.5 text-[11px] text-[#B5AFA4]">
+                          {TIPO_TECNOLOGIA_LABELS[item.tipo] || item.tipo}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -231,6 +263,7 @@ export default function AdminTecnologiasPage() {
                       setForm({
                         nombre: item.nombre,
                         categoria: item.categoria,
+                        tipo: item.tipo || 'herramienta',
                         icono_url: item.icono_url || '',
                       });
                       setFeedback(null);
