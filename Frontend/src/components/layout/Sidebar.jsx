@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { to: '/contacto', label: 'Contacto' },
 ];
 
-function SidebarContent({ onNavigate }) {
+function SidebarContent({ onNavigate, layoutPrefix = 'desktop' }) {
   const { perfil, cvUrl } = useSite();
   const [imgError, setImgError] = useState(false);
 
@@ -48,10 +48,13 @@ function SidebarContent({ onNavigate }) {
               )}
             </div>
             <span
-              className="absolute right-1 bottom-1 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-2 ring-[#131313]"
+              className="absolute right-1 bottom-1 inline-flex h-3.5 w-3.5 items-center justify-center"
               title="Disponible para proyectos"
               aria-label="Disponible"
-            />
+            >
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+              <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-emerald-500 ring-2 ring-[#131313]" />
+            </span>
           </div>
 
           <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-wide text-[#F3F0EA]">
@@ -112,14 +115,18 @@ function SidebarContent({ onNavigate }) {
                   {({ isActive }) => (
                     <>
                       {isActive && (
-                        <span
+                        <motion.span
+                          layoutId={`${layoutPrefix}-active-bar`}
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                           className="absolute top-1.5 bottom-1.5 left-0 w-1 rounded-r bg-[#D33636]"
                           aria-hidden="true"
                         />
                       )}
                       <span>{item.label}</span>
                       {isActive && (
-                        <span
+                        <motion.span
+                          layoutId={`${layoutPrefix}-active-dot`}
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                           className="h-2 w-2 rounded-full bg-[#D33636]"
                           aria-hidden="true"
                         />
@@ -180,7 +187,7 @@ export function Sidebar() {
     <>
       {/* Sidebar fijo desktop */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-[#242424] lg:bg-[#131313]">
-        <SidebarContent />
+        <SidebarContent layoutPrefix="desktop" />
       </aside>
 
       {/* Cabecera móvil */}
@@ -228,7 +235,7 @@ export function Sidebar() {
               >
                 <X className="h-4 w-4" />
               </button>
-              <SidebarContent onNavigate={() => setMobileOpen(false)} />
+              <SidebarContent onNavigate={() => setMobileOpen(false)} layoutPrefix="mobile" />
             </motion.aside>
           </div>
         )}

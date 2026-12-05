@@ -1,11 +1,20 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, FolderGit2, Shield } from 'lucide-react';
 
 export function ProjectCard({ proyecto }) {
   const portada = proyecto.og_image_url || proyecto.imagenes?.[0]?.url || null;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[#242424] bg-[#181818] transition duration-200 hover:border-[#E6B766]/60">
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      className="group relative flex flex-col overflow-hidden rounded-xl border border-[#242424] bg-[#181818] transition-colors duration-200 hover:border-[#E6B766]/60"
+    >
+      <span
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#D33636] via-[#E6B766] to-transparent transition-transform duration-300 group-hover:scale-x-100"
+        aria-hidden="true"
+      />
       <Link
         to={`/proyectos/${proyecto.slug}`}
         className="relative block aspect-video w-full overflow-hidden bg-[#131313]"
@@ -91,6 +100,6 @@ export function ProjectCard({ proyecto }) {
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

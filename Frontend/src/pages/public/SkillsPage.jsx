@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Shield } from 'lucide-react';
 import { getHabilidades } from '../../lib/api.js';
 import { CATEGORIA_LABELS, CATEGORIA_ORDER } from '../../lib/format.js';
+import { motion } from 'framer-motion';
 import { MotionSection } from '../../components/ui/MotionSection.jsx';
 import {
   EmptyState,
@@ -161,10 +162,18 @@ export default function SkillsPage() {
                             {[1, 2, 3, 4, 5].map((step) => (
                               <span
                                 key={step}
-                                className={`h-1.5 rounded-full ${
-                                  step <= hab.nivel ? 'bg-[#E6B766]' : 'bg-[#2A2A2A]'
-                                }`}
-                              />
+                                className="h-1.5 overflow-hidden rounded-full bg-[#2A2A2A]"
+                              >
+                                {step <= hab.nivel && (
+                                  <motion.span
+                                    initial={{ scaleX: 0 }}
+                                    whileInView={{ scaleX: 1 }}
+                                    viewport={{ once: true, amount: 0.3 }}
+                                    transition={{ duration: 0.3, delay: step * 0.05, ease: 'easeOut' }}
+                                    className="block h-full w-full origin-left rounded-full bg-[#E6B766]"
+                                  />
+                                )}
+                              </span>
                             ))}
                           </div>
                         </div>

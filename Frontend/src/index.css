@@ -63,3 +63,11 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #3d3d3d;
 }
+
+/* Malla sutil minimalista futurista */
+.bg-cyber-grid {
+  background-image: radial-gradient(rgba(230, 183, 102, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+}

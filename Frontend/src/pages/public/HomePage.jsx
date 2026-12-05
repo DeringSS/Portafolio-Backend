@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useSite } from '../../context/SiteContext.jsx';
 import { getProyectos } from '../../lib/api.js';
+import { motion } from 'framer-motion';
 import { MotionSection } from '../../components/ui/MotionSection.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
@@ -82,7 +83,14 @@ export default function HomePage() {
   return (
     <div className="space-y-16">
       <MotionSection>
-        <section className="rounded-2xl border border-[#242424] bg-gradient-to-b from-[#191919] to-[#141414] p-7 sm:p-10">
+        <section className="relative overflow-hidden rounded-2xl border border-[#242424] bg-gradient-to-b from-[#191919] to-[#141414] p-7 sm:p-10">
+          <motion.span
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-transparent via-[#E6B766]/70 to-[#D33636]/50"
+            aria-hidden="true"
+          />
           {perfil?.rol_titulo && (
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#131313] px-3.5 py-1.5 text-xs tracking-wider text-[#E6B766] uppercase">
               <ShieldCheck className="h-3.5 w-3.5 text-[#D33636]" />
@@ -106,7 +114,12 @@ export default function HomePage() {
             </p>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.12, ease: 'easeOut' }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
             {renderCta(perfil?.cta_texto, perfil?.cta_link)}
             <Link
               to="/proyectos"
@@ -114,7 +127,7 @@ export default function HomePage() {
             >
               <span>Explorar proyectos</span>
             </Link>
-          </div>
+          </motion.div>
         </section>
       </MotionSection>
 
