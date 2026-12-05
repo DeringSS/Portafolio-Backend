@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
@@ -259,8 +260,16 @@ export default function AdminExperienciaPage() {
             </FormField>
           </div>
 
-          {tecnologias.length > 0 && (
-            <FormField label="Tecnologías asociadas">
+          <FormField label="Tecnologías asociadas">
+            {tecnologias.length === 0 ? (
+              <div className="rounded-lg border border-[#262626] bg-[#131313] px-4 py-3 text-xs text-[#B5AFA4]">
+                Aún no hay tecnologías registradas en el catálogo. Agrégalas primero en{' '}
+                <Link to="/admin/tecnologias" className="font-medium text-[#E6B766] underline">
+                  Ir a Tecnologías
+                </Link>
+                .
+              </div>
+            ) : (
               <div className="flex flex-wrap gap-2 rounded-lg border border-[#262626] bg-[#131313] p-3">
                 {tecnologias.map((tec) => {
                   const selected = form.tecnologia_ids.includes(tec.id);
@@ -280,8 +289,8 @@ export default function AdminExperienciaPage() {
                   );
                 })}
               </div>
-            </FormField>
-          )}
+            )}
+          </FormField>
 
           <div className="flex justify-end">
             <button
