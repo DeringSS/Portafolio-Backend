@@ -123,6 +123,8 @@ test('Filtros por tipo y nuevas áreas en tecnologia y habilidad', async () => {
     '/api/habilidad?tipo=lenguaje',
     '/api/habilidad?categoria=ia&tipo=framework',
     '/api/tecnologia?categoria=movil&tipo=plataforma',
+    '/api/habilidad?categoria=fullstack',
+    '/api/tecnologia?categoria=fullstack',
   ]) {
     const res = await fetch(`${baseUrl}${path}`);
     assert.equal(res.status, 200, `${path} devolvió ${res.status}`);

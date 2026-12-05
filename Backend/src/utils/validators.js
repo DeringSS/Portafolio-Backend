@@ -79,6 +79,7 @@ export function nullableTextSchema(maxLen, fieldName = 'El campo') {
 export const AREAS_CLASIFICACION = [
   'frontend',
   'backend',
+  'fullstack',
   'devops',
   'base_datos',
   'herramientas',

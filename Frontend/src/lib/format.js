@@ -30,6 +30,7 @@ export function formatRangoFechas(inicio, fin) {
 
 export const CATEGORIA_LABELS = {
   ciberseguridad: 'Ciberseguridad',
+  fullstack: 'Full Stack',
   backend: 'Backend',
   herramientas: 'Herramientas',
   devops: 'DevOps',
@@ -42,6 +43,7 @@ export const CATEGORIA_LABELS = {
 
 export const CATEGORIA_ORDER = [
   'ciberseguridad',
+  'fullstack',
   'backend',
   'herramientas',
   'devops',

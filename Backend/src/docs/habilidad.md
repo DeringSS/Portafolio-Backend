@@ -2,7 +2,7 @@
 
 Gestiona las habilidades técnicas mostradas en el portafolio.
 
-- **Valores válidos de `categoria` (`categoria_habilidad` / Área):** `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros`.
+- **Valores válidos de `categoria` (`categoria_habilidad` / Área):** `frontend`, `backend`, `fullstack`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros`.
 - **Valores válidos de `tipo` (`tipo_tecnologia`):** `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (por defecto `'herramienta'`).
 
 ---
@@ -17,7 +17,7 @@ Lista habilidades ordenadas por `orden` ascendente y `nombre` ascendente.
 
 | Parámetro | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
-| `categoria` | `string` | Opcional | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `categoria` | `string` | Opcional | `frontend`, `backend`, `fullstack`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
 | `tipo` | `string` | Opcional | `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` |
 
 ### Respuesta exitosa (`200 OK`)
@@ -84,7 +84,7 @@ Crea una nueva habilidad.
 | Campo | Tipo | Requerido | Reglas de validación |
 |---|---|---|---|
 | `nombre` | `string` | Sí | `trim`, 1 a 100 caracteres |
-| `categoria` | `string` | Sí | `frontend`, `backend`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
+| `categoria` | `string` | Sí | `frontend`, `backend`, `fullstack`, `devops`, `base_datos`, `herramientas`, `ciberseguridad`, `movil`, `ia`, `otros` |
 | `tipo` | `string` | Opcional | `lenguaje`, `framework`, `libreria`, `base_datos`, `herramienta`, `plataforma`, `otros` (default `'herramienta'`) |
 | `nivel` | `integer \| null` | Opcional | Entero entre `1` y `5` |
 | `anos_uso` | `integer \| null` | Opcional | Entero entre `0` y `60` |
