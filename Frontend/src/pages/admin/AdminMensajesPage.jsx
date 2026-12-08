@@ -100,10 +100,10 @@ export default function AdminMensajesPage() {
                 setSelectedId(null);
                 setFiltro(f.id);
               }}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 filtro === f.id
-                  ? 'bg-[#D33636] text-[#F3F0EA]'
-                  : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50'
+                  ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               }`}
             >
               {f.label}
@@ -122,10 +122,7 @@ export default function AdminMensajesPage() {
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadMensajes()} />
         ) : items.length === 0 ? (
-          <EmptyState
-            title="Bandeja vacía"
-            description="No hay mensajes en esta categoría."
-          />
+          <EmptyState title="Bandeja vacía" description="No hay mensajes en esta categoría." />
         ) : (
           <div className="grid gap-6 lg:grid-cols-5">
             <div className="space-y-2 lg:col-span-2">
@@ -136,25 +133,34 @@ export default function AdminMensajesPage() {
                     key={msg.id}
                     type="button"
                     onClick={() => setSelectedId(msg.id)}
-                    className={`w-full rounded-xl border p-4 text-left transition ${
+                    className={`w-full rounded-lg border p-4 text-left transition-colors ${
                       isSelected
-                        ? 'border-[#E6B766] bg-[#1D1B17]'
-                        : 'border-[#242424] bg-[#171717] hover:border-[#3A3A3A]'
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-medium text-[#F3F0EA]">
+                      <span className="truncate text-sm font-medium text-[var(--text-primary)]">
                         {msg.nombre}
                       </span>
                       {!msg.leido && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#D33636]" title="No leído" />
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                          title="No leído"
+                        />
                       )}
                     </div>
-                    <p className="truncate text-xs text-[#E6B766]">{msg.email}</p>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#B5AFA4]">{msg.mensaje}</p>
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-[#8E887E]">
+                    <p className="truncate font-mono text-xs text-[var(--accent-text)]">
+                      {msg.email}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">
+                      {msg.mensaje}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
                       <span>{new Date(msg.fecha_envio).toLocaleDateString('es-ES')}</span>
-                      {msg.respondido && <span className="text-emerald-400">Respondido</span>}
+                      {msg.respondido && (
+                        <span className="text-[var(--success)]">Respondido</span>
+                      )}
                     </div>
                   </button>
                 );
@@ -162,20 +168,20 @@ export default function AdminMensajesPage() {
             </div>
 
             {selected && (
-              <div className="rounded-xl border border-[#242424] bg-[#171717] p-6 lg:col-span-3">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#242424] pb-4">
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 lg:col-span-3">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
                   <div>
-                    <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#F3F0EA]">
+                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                       {selected.nombre}
                     </h2>
                     <a
                       href={`mailto:${selected.email}`}
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm text-[#E6B766] hover:underline"
+                      className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent-text)] hover:underline"
                     >
-                      <Mail className="h-3.5 w-3.5" />
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{selected.email}</span>
                     </a>
-                    <p className="mt-1 text-xs text-[#8E887E]">
+                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
                       Recibido el {new Date(selected.fecha_envio).toLocaleString('es-ES')}
                     </p>
                   </div>
@@ -184,13 +190,13 @@ export default function AdminMensajesPage() {
                     type="button"
                     aria-label="Eliminar mensaje"
                     onClick={() => setToDelete(selected)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="my-6 whitespace-pre-line rounded-lg border border-[#222222] bg-[#131313] p-5 text-sm leading-relaxed text-[#E2DDD4]">
+                <div className="my-6 whitespace-pre-line rounded-md border border-[var(--border)] bg-[var(--bg)] p-5 text-sm leading-relaxed text-[var(--text-primary)]">
                   {selected.mensaje}
                 </div>
 
@@ -198,9 +204,9 @@ export default function AdminMensajesPage() {
                   <button
                     type="button"
                     onClick={() => toggleEstado(selected, { leido: !selected.leido })}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#2C2C2C] bg-[#131313] px-4 py-2 text-xs font-medium text-[#F3F0EA] transition hover:border-[#E6B766]"
+                    className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
                   >
-                    <MailOpen className="h-3.5 w-3.5 text-[#E6B766]" />
+                    <MailOpen className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                     <span>{selected.leido ? 'Marcar como no leído' : 'Marcar como leído'}</span>
                   </button>
 
@@ -212,20 +218,20 @@ export default function AdminMensajesPage() {
                         ...(selected.leido ? {} : { leido: true }),
                       })
                     }
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition ${
+                    className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-medium transition-colors ${
                       selected.respondido
-                        ? 'border border-emerald-500/40 bg-emerald-950/30 text-emerald-300'
-                        : 'bg-[#D33636] text-[#F3F0EA] hover:bg-[#b82b2b]'
+                        ? 'border border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]'
+                        : 'bg-[var(--cta-bg)] text-[var(--cta-text)] hover:bg-[var(--cta-hover)]'
                     }`}
                   >
                     {selected.respondido ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Respondido</span>
                       </>
                     ) : (
                       <>
-                        <Reply className="h-3.5 w-3.5" />
+                        <Reply className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Marcar como respondido</span>
                       </>
                     )}

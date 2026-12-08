@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { activarCv, createCv, deleteCv, getCvsAdmin } from '../../lib/api.js';
 import {
+  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
@@ -103,13 +104,13 @@ export default function AdminCvPage() {
       <PageHeader
         eyebrow="Currículum"
         title="Gestión de CV (PDF)"
-        subtitle="Sube un PDF al bucket protegido y elige cuál versión es la visible para el botón Descargar CV."
+        subtitle="Sube un PDF al bucket protegido y elige cuál versión está visible para descargar."
       />
 
       <div className="space-y-8">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl border border-[#242424] bg-[#171717] p-6"
+          className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
         >
           <FeedbackBanner
             type={feedback?.type}
@@ -139,12 +140,12 @@ export default function AdminCvPage() {
             </FormField>
 
             <div className="flex items-end pb-2">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#F3F0EA]">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[var(--text-primary)]">
                 <input
                   type="checkbox"
                   checked={form.activo}
                   onChange={(e) => setForm((p) => ({ ...p, activo: e.target.checked }))}
-                  className="h-4 w-4 accent-[#E6B766]"
+                  className="h-4 w-4 accent-[var(--accent)]"
                 />
                 <span>Establecer como CV activo inmediatamente</span>
               </label>
@@ -155,9 +156,9 @@ export default function AdminCvPage() {
             <button
               type="submit"
               disabled={saving || !form.archivo_url}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-5 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
+              className={adminPrimaryBtnClass}
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               <span>{saving ? 'Guardando...' : 'Registrar CV'}</span>
             </button>
           </div>
@@ -177,27 +178,29 @@ export default function AdminCvPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#242424] bg-[#171717] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     {item.activo ? (
-                      <span className="rounded-full border border-emerald-500/40 bg-emerald-950/40 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300 uppercase">
+                      <span className="rounded-md border border-[var(--success-border)] bg-[var(--success-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--success)] uppercase">
                         Activo
                       </span>
                     ) : (
-                      <span className="rounded-full border border-[#2C2C2C] bg-[#131313] px-2.5 py-0.5 text-[10px] text-[#8E887E] uppercase">
+                      <span className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] uppercase">
                         Histórico
                       </span>
                     )}
-                    <span className="text-xs text-[#B5AFA4]">
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
                       {new Date(item.fecha_subida).toLocaleDateString('es-ES')}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[#F3F0EA]">
+                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
                     {item.version || 'Sin etiqueta de versión'}
                   </p>
-                  <p className="truncate text-xs text-[#8E887E]">{item.archivo_url}</p>
+                  <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                    {item.archivo_url}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -205,9 +208,9 @@ export default function AdminCvPage() {
                     href={item.archivo_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A2A] px-2.5 py-1.5 text-xs text-[#E6B766] hover:border-[#E6B766]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Abrir</span>
                   </a>
 
@@ -215,9 +218,9 @@ export default function AdminCvPage() {
                     <button
                       type="button"
                       onClick={() => handleActivar(item)}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E6B766]/60 px-2.5 py-1.5 text-xs text-[#E6B766] hover:bg-[#E6B766] hover:text-[#131313]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)]/50 bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--accent-text)] transition-colors hover:bg-[var(--cta-bg)] hover:text-[var(--cta-text)]"
                     >
-                      <CheckCircle className="h-3.5 w-3.5" />
+                      <CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Activar</span>
                     </button>
                   )}
@@ -226,9 +229,9 @@ export default function AdminCvPage() {
                     type="button"
                     aria-label="Eliminar CV"
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>

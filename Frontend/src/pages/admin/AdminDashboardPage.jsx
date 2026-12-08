@@ -53,24 +53,24 @@ export default function AdminDashboardPage() {
       value: resumen.proyectos_publicados,
       to: '/admin/proyectos',
       icon: FolderCheck,
-      accent: 'border-[#E6B766]/50 text-[#E6B766]',
+      cardClass: 'border-[var(--accent)]/35 text-[var(--accent-text)]',
     },
     {
       label: 'Borradores',
       value: resumen.proyectos_borrador,
       to: '/admin/proyectos',
       icon: FileEdit,
-      accent: 'border-[#2E2E2E] text-[#F3F0EA]',
+      cardClass: 'border-[var(--border)] text-[var(--text-primary)]',
     },
     {
       label: 'Mensajes sin leer',
       value: resumen.mensajes_no_leidos,
       to: '/admin/mensajes',
       icon: Mail,
-      accent:
+      cardClass:
         resumen.mensajes_no_leidos > 0
-          ? 'border-[#D33636]/70 text-[#D33636]'
-          : 'border-[#2E2E2E] text-[#F3F0EA]',
+          ? 'border-[var(--danger-border)] text-[var(--danger)]'
+          : 'border-[var(--border)] text-[var(--text-primary)]',
     },
   ];
 
@@ -102,23 +102,21 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               to={card.to}
-              className={`rounded-xl border bg-[#171717] p-6 transition hover:bg-[#1C1C1C] ${card.accent}`}
+              className={`rounded-lg border bg-[var(--surface)] p-6 transition-colors hover:border-[var(--border-strong)] ${card.cardClass}`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium tracking-wider text-[#B5AFA4] uppercase">
+                <span className="font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
                   {card.label}
                 </span>
-                <Icon className="h-5 w-5" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold">
-                {card.value}
-              </p>
+              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums">{card.value}</p>
             </Link>
           );
         })}
       </div>
 
-      <h2 className="mt-10 mb-4 font-[family-name:var(--font-display)] text-xl font-semibold text-[#E6B766]">
+      <h2 className="mt-10 mb-4 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
         Catálogos y recursos
       </h2>
 
@@ -129,13 +127,15 @@ export default function AdminDashboardPage() {
             <Link
               key={card.label}
               to={card.to}
-              className="rounded-xl border border-[#242424] bg-[#171717] p-4 transition hover:border-[#E6B766]/50"
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
             >
-              <div className="flex items-center justify-between text-[#B5AFA4]">
-                <span className="text-xs">{card.label}</span>
-                <Icon className="h-4 w-4 text-[#E6B766]" />
+              <div className="flex items-center justify-between text-[var(--text-muted)]">
+                <span className="font-mono text-xs">{card.label}</span>
+                <Icon className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-2xl font-semibold text-[#F3F0EA]">{card.value}</p>
+              <p className="mt-2 font-mono text-2xl font-semibold text-[var(--text-primary)] tabular-nums">
+                {card.value}
+              </p>
             </Link>
           );
         })}

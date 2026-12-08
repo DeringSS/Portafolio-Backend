@@ -13,6 +13,7 @@ import {
   updateProyectoImagen,
 } from '../../lib/api.js';
 import {
+  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
@@ -81,7 +82,6 @@ export default function AdminProyectosPage() {
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  // Gestor de imágenes para un proyecto seleccionado
   const [galleryProyectoId, setGalleryProyectoId] = useState(null);
   const [imgForm, setImgForm] = useState({ url: '', caption: '', orden: '0' });
   const [imgSaving, setImgSaving] = useState(false);
@@ -317,10 +317,10 @@ export default function AdminProyectosPage() {
                 key={est}
                 type="button"
                 onClick={() => setEstadoFiltro(est)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium capitalize transition ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize transition-colors ${
                   estadoFiltro === est
-                    ? 'bg-[#D33636] text-[#F3F0EA]'
-                    : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50'
+                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {est}
@@ -328,12 +328,8 @@ export default function AdminProyectosPage() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-4 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b]"
-          >
-            <Plus className="h-4 w-4" />
+          <button type="button" onClick={openCreate} className={adminPrimaryBtnClass}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Nuevo proyecto</span>
           </button>
         </div>
@@ -347,16 +343,16 @@ export default function AdminProyectosPage() {
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-xl border border-[#E6B766]/40 bg-[#171717] p-6"
+            className="space-y-5 rounded-lg border border-[var(--accent)]/40 bg-[var(--surface)] p-6"
           >
-            <div className="flex items-center justify-between border-b border-[#242424] pb-3">
-              <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#E6B766]">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                 {editingId ? 'Editar proyecto' : 'Nuevo proyecto'}
               </h2>
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="text-xs text-[#B5AFA4] hover:text-[#F3F0EA]"
+                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
               >
                 Cerrar
               </button>
@@ -383,12 +379,12 @@ export default function AdminProyectosPage() {
                     value={form.slug}
                     onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value }))}
                     placeholder="auditoria-api-fintech"
-                    className={inputClass}
+                    className={`${inputClass} font-mono`}
                   />
                   <button
                     type="button"
                     onClick={() => setForm((p) => ({ ...p, slug: toSlug(p.titulo) }))}
-                    className="shrink-0 rounded-lg border border-[#2C2C2C] bg-[#131313] px-3 text-xs text-[#E6B766] hover:border-[#E6B766]"
+                    className="shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 font-mono text-xs text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                   >
                     Generar
                   </button>
@@ -473,12 +469,12 @@ export default function AdminProyectosPage() {
               </FormField>
 
               <div className="flex items-end pb-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[#F3F0EA]">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-[var(--text-primary)]">
                   <input
                     type="checkbox"
                     checked={form.destacado}
                     onChange={(e) => setForm((p) => ({ ...p, destacado: e.target.checked }))}
-                    className="h-4 w-4 accent-[#E6B766]"
+                    className="h-4 w-4 accent-[var(--accent)]"
                   />
                   <span>Proyecto destacado</span>
                 </label>
@@ -604,15 +600,18 @@ export default function AdminProyectosPage() {
 
             <FormField label="Tecnologías asociadas">
               {tecnologias.length === 0 ? (
-                <div className="rounded-lg border border-[#262626] bg-[#131313] px-4 py-3 text-xs text-[#B5AFA4]">
+                <div className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
                   Aún no hay tecnologías registradas en el catálogo. Agrégalas primero en{' '}
-                  <Link to="/admin/tecnologias" className="font-medium text-[#E6B766] underline">
+                  <Link
+                    to="/admin/tecnologias"
+                    className="font-medium text-[var(--accent-text)] underline"
+                  >
                     Ir a Tecnologías
                   </Link>
                   .
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-2 rounded-lg border border-[#262626] bg-[#131313] p-3">
+                <div className="flex flex-wrap gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] p-3">
                   {tecnologias.map((tec) => {
                     const selected = form.tecnologia_ids.includes(tec.id);
                     return (
@@ -620,10 +619,10 @@ export default function AdminProyectosPage() {
                         key={tec.id}
                         type="button"
                         onClick={() => toggleTec(tec.id)}
-                        className={`rounded-md px-2.5 py-1 text-xs transition ${
+                        className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
                           selected
-                            ? 'border border-[#E6B766] bg-[#E6B766]/20 text-[#E6B766]'
-                            : 'border border-[#2A2A2A] bg-[#181818] text-[#B5AFA4] hover:text-[#F3F0EA]'
+                            ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                            : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         {tec.nombre}
@@ -634,19 +633,15 @@ export default function AdminProyectosPage() {
               )}
             </FormField>
 
-            <div className="flex justify-end gap-3 border-t border-[#242424] pt-4">
+            <div className="flex justify-end gap-3 border-t border-[var(--border)] pt-4">
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
-                className="rounded-lg border border-[#2A2A2A] px-4 py-2 text-sm text-[#B5AFA4]"
+                className="rounded-md border border-[var(--border-strong)] px-4 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
               >
                 Cancelar
               </button>
-              <button
-                type="submit"
-                disabled={saving}
-                className="rounded-lg bg-[#D33636] px-5 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
-              >
+              <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
                 {saving
                   ? 'Guardando...'
                   : editingId
@@ -671,26 +666,32 @@ export default function AdminProyectosPage() {
             {filtrados.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#242424] bg-[#171717] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase ${
+                      className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium uppercase ${
                         p.estado === 'publicado'
-                          ? 'border border-emerald-500/40 bg-emerald-950/40 text-emerald-300'
-                          : 'border border-[#E6B766]/40 bg-[#1B1712] text-[#E6B766]'
+                          ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]'
+                          : 'border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent-text)]'
                       }`}
                     >
                       {p.estado}
                     </span>
-                    <span className="text-xs text-[#B5AFA4]">{p.categoria}</span>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {p.categoria}
+                    </span>
                     {p.destacado && (
-                      <span className="text-[11px] font-medium text-[#E6B766]">★ Destacado</span>
+                      <span className="font-mono text-[11px] font-medium text-[var(--accent-text)]">
+                        ★ Destacado
+                      </span>
                     )}
                   </div>
-                  <p className="mt-1 text-base font-medium text-[#F3F0EA]">{p.titulo}</p>
-                  <p className="text-xs text-[#8E887E]">
+                  <p className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                    {p.titulo}
+                  </p>
+                  <p className="font-mono text-xs text-[var(--text-muted)]">
                     /{p.slug} · {p.imagenes?.length || 0} imágenes · {p.tecnologias?.length || 0}{' '}
                     tecnologías
                   </p>
@@ -701,16 +702,16 @@ export default function AdminProyectosPage() {
                     type="button"
                     onClick={() => handleToggleEstado(p)}
                     title={p.estado === 'publicado' ? 'Pasar a borrador' : 'Publicar'}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A2A] px-2.5 py-1.5 text-xs text-[#CFC9BE] hover:border-[#E6B766] hover:text-[#E6B766]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     {p.estado === 'publicado' ? (
                       <>
-                        <EyeOff className="h-3.5 w-3.5" />
+                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Ocultar</span>
                       </>
                     ) : (
                       <>
-                        <Eye className="h-3.5 w-3.5" />
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Publicar</span>
                       </>
                     )}
@@ -722,9 +723,9 @@ export default function AdminProyectosPage() {
                       setGalleryProyectoId(p.id);
                       setImgFeedback(null);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A2A] px-2.5 py-1.5 text-xs text-[#CFC9BE] hover:border-[#E6B766] hover:text-[#E6B766]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
-                    <ImageIcon className="h-3.5 w-3.5" />
+                    <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Imágenes</span>
                   </button>
 
@@ -732,18 +733,18 @@ export default function AdminProyectosPage() {
                     type="button"
                     aria-label={`Editar ${p.titulo}`}
                     onClick={() => openEdit(p)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#E6B766] hover:text-[#E6B766]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
-                    <Pencil className="h-3.5 w-3.5" />
+                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
 
                   <button
                     type="button"
                     aria-label={`Eliminar ${p.titulo}`}
                     onClick={() => setToDelete(p)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -755,25 +756,27 @@ export default function AdminProyectosPage() {
       {/* Modal de galería del proyecto */}
       {galleryProyecto && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#2C2C2C] bg-[#181818] p-6">
-            <div className="mb-4 flex items-center justify-between border-b border-[#242424] pb-3">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div>
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#E6B766]">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                   Imágenes de {galleryProyecto.titulo}
                 </h3>
-                <p className="text-xs text-[#B5AFA4]">Sube evidencias o pega URLs externas.</p>
+                <p className="font-mono text-xs text-[var(--text-muted)]">
+                  Sube evidencias o pega URLs externas.
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setGalleryProyectoId(null)}
                 aria-label="Cerrar galería"
-                className="rounded-md border border-[#2A2A2A] p-1.5 text-[#B5AFA4] hover:text-[#F3F0EA]"
+                className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-1.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -783,7 +786,10 @@ export default function AdminProyectosPage() {
               onClose={() => setImgFeedback(null)}
             />
 
-            <form onSubmit={handleAddImage} className="mt-4 space-y-3 rounded-lg border border-[#242424] bg-[#141414] p-4">
+            <form
+              onSubmit={handleAddImage}
+              className="mt-4 space-y-3 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)]/50 p-4"
+            >
               <FileUploadField
                 label="Imagen"
                 required
@@ -821,7 +827,7 @@ export default function AdminProyectosPage() {
                 <button
                   type="submit"
                   disabled={imgSaving || !imgForm.url}
-                  className="rounded-lg bg-[#D33636] px-4 py-2 text-xs font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-50"
+                  className={`${adminPrimaryBtnClass} text-xs`}
                 >
                   {imgSaving ? 'Agregando...' : 'Agregar imagen'}
                 </button>
@@ -830,14 +836,14 @@ export default function AdminProyectosPage() {
 
             <div className="mt-5 space-y-3">
               {galleryProyecto.imagenes?.length === 0 ? (
-                <p className="text-center text-xs text-[#8E887E]">
+                <p className="text-center font-mono text-xs text-[var(--text-muted)]">
                   Este proyecto aún no tiene imágenes en su galería.
                 </p>
               ) : (
                 galleryProyecto.imagenes.map((img) => (
                   <div
                     key={img.id}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-[#242424] bg-[#131313] p-3"
+                    className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] p-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <img
@@ -846,10 +852,10 @@ export default function AdminProyectosPage() {
                         className="h-14 w-20 shrink-0 rounded object-cover"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-xs text-[#F3F0EA]">
+                        <p className="truncate text-xs text-[var(--text-primary)]">
                           {img.caption || 'Sin descripción'}
                         </p>
-                        <div className="mt-1 flex items-center gap-2 text-[11px] text-[#B5AFA4]">
+                        <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
                           <span>Orden:</span>
                           <input
                             type="number"
@@ -857,7 +863,7 @@ export default function AdminProyectosPage() {
                             max={9999}
                             defaultValue={img.orden ?? 0}
                             onBlur={(e) => handleUpdateImageOrder(img, e.target.value)}
-                            className="w-16 rounded border border-[#2C2C2C] bg-[#181818] px-2 py-0.5 text-xs text-[#F3F0EA]"
+                            className="w-16 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--text-primary)]"
                           />
                         </div>
                       </div>
@@ -867,9 +873,9 @@ export default function AdminProyectosPage() {
                       type="button"
                       aria-label="Eliminar imagen"
                       onClick={() => setImgToDelete(img)}
-                      className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                      className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--text-muted)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 ))

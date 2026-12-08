@@ -14,6 +14,7 @@ import {
   TIPO_TECNOLOGIA_ORDER,
 } from '../../lib/format.js';
 import {
+  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
@@ -21,6 +22,7 @@ import {
   inputClass,
   selectClass,
 } from '../../components/admin/AdminUi.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -127,17 +129,17 @@ export default function AdminTecnologiasPage() {
       <div className="space-y-8">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl border border-[#242424] bg-[#171717] p-6"
+          className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#E6B766]">
+            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
               {editingId ? 'Editar tecnología' : 'Nueva tecnología'}
             </h2>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs text-[#B5AFA4] hover:text-[#F3F0EA]"
+                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
               >
                 Cancelar edición
               </button>
@@ -201,12 +203,8 @@ export default function AdminTecnologiasPage() {
           />
 
           <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-5 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
-            >
-              <Plus className="h-4 w-4" />
+            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
                   ? 'Guardando...'
@@ -229,26 +227,30 @@ export default function AdminTecnologiasPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#242424] bg-[#171717] p-4"
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {item.icono_url && (
                     <img
                       src={item.icono_url}
                       alt=""
-                      className="h-8 w-8 shrink-0 rounded-md border border-[#2A2A2A] bg-[#131313] object-contain p-1"
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 shrink-0 rounded-md border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                     />
                   )}
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[#F3F0EA]">{item.nombre}</p>
+                    <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                      {item.nombre}
+                    </p>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs text-[#E6B766]">
+                      <span className="font-mono text-xs text-[var(--accent-text)]">
                         {CATEGORIA_LABELS[item.categoria] || item.categoria}
                       </span>
                       {item.tipo && (
-                        <span className="rounded border border-[#2C2C2C] bg-[#131313] px-1.5 py-0.5 text-[11px] text-[#B5AFA4]">
+                        <Badge variant="neutral">
                           {TIPO_TECNOLOGIA_LABELS[item.tipo] || item.tipo}
-                        </span>
+                        </Badge>
                       )}
                     </div>
                   </div>
@@ -268,17 +270,17 @@ export default function AdminTecnologiasPage() {
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#E6B766] hover:text-[#E6B766]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
-                    <Pencil className="h-3.5 w-3.5" />
+                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     aria-label={`Eliminar ${item.nombre}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>

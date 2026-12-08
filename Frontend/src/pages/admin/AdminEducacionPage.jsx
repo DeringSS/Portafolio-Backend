@@ -9,6 +9,7 @@ import {
 } from '../../lib/api.js';
 import { formatRangoFechas, TIPO_EDUCACION_LABELS } from '../../lib/format.js';
 import {
+  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
@@ -16,6 +17,7 @@ import {
   inputClass,
   selectClass,
 } from '../../components/admin/AdminUi.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -131,17 +133,17 @@ export default function AdminEducacionPage() {
       <div className="space-y-8">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-xl border border-[#242424] bg-[#171717] p-6"
+          className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#E6B766]">
+            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
               {editingId ? 'Editar registro' : 'Nuevo registro'}
             </h2>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs text-[#B5AFA4] hover:text-[#F3F0EA]"
+                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
               >
                 Cancelar edición
               </button>
@@ -239,12 +241,8 @@ export default function AdminEducacionPage() {
           />
 
           <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-5 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
-            >
-              <Plus className="h-4 w-4" />
+            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
                   ? 'Guardando...'
@@ -267,19 +265,21 @@ export default function AdminEducacionPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#242424] bg-[#171717] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-[#E6B766]/40 bg-[#1B1712] px-2.5 py-0.5 text-[10px] text-[#E6B766] uppercase">
+                    <Badge variant="accent">
                       {TIPO_EDUCACION_LABELS[item.tipo] || item.tipo}
-                    </span>
-                    <span className="text-xs text-[#B5AFA4]">
+                    </Badge>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
                       {formatRangoFechas(item.fecha_inicio, item.fecha_fin)}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[#F3F0EA]">{item.titulo}</p>
-                  <p className="text-xs text-[#B5AFA4]">{item.institucion}</p>
+                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
+                    {item.titulo}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">{item.institucion}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -300,17 +300,17 @@ export default function AdminEducacionPage() {
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#E6B766] hover:text-[#E6B766]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
-                    <Pencil className="h-3.5 w-3.5" />
+                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     aria-label={`Eliminar ${item.titulo}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[#2A2A2A] p-2 text-[#B5AFA4] hover:border-[#D33636] hover:text-[#D33636]"
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>

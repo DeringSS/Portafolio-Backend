@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Lock, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Lock, Moon, ShieldAlert, Sun } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { inputClass } from '../../components/admin/AdminUi.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
+import { adminPrimaryBtnClass, inputClass } from '../../components/admin/AdminUi.jsx';
 
 export default function AdminLoginPage() {
   const { isAuthenticated, login } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from || '/admin';
@@ -39,34 +41,53 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#131313] px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
       <div className="w-full max-w-md space-y-6">
-        <div>
+        <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs text-[#B5AFA4] transition hover:text-[#E6B766]"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Volver al portafolio</span>
           </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-pressed={isDark}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
-        <div className="rounded-2xl border border-[#242424] bg-[#181818] p-7 shadow-xl sm:p-8">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-8">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6B766]/60 bg-[#1B1712] text-[#E6B766]">
-              <Lock className="h-4 w-4" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent-text)]">
+              <Lock className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#F3F0EA]">
+              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
                 Acceso administrativo
               </h1>
-              <p className="text-xs text-[#B5AFA4]">Panel de gestión del portafolio</p>
+              <p className="font-mono text-xs text-[var(--text-muted)]">
+                Panel de gestión del portafolio
+              </p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="login-email" className="mb-1.5 block text-xs font-medium text-[#E6B766]">
+              <label
+                htmlFor="login-email"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
+              >
                 Correo electrónico
               </label>
               <input
@@ -82,7 +103,10 @@ export default function AdminLoginPage() {
             </div>
 
             <div>
-              <label htmlFor="login-password" className="mb-1.5 block text-xs font-medium text-[#E6B766]">
+              <label
+                htmlFor="login-password"
+                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
+              >
                 Contraseña
               </label>
               <input
@@ -100,9 +124,9 @@ export default function AdminLoginPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-[#D33636]/50 bg-[#1F1414] px-3.5 py-2.5 text-xs text-[#F3F0EA]"
+                className="flex items-start gap-2 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
               >
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#D33636]" />
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             )}
@@ -110,7 +134,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#D33636] px-4 py-2.5 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
+              className={`${adminPrimaryBtnClass} h-10 w-full`}
             >
               {submitting ? 'Ingresando...' : 'Iniciar sesión'}
             </button>

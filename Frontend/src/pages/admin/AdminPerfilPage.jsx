@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { getPerfil, updatePerfil } from '../../lib/api.js';
 import {
+  adminPrimaryBtnClass,
   FeedbackBanner,
   FileUploadField,
   FormField,
@@ -115,7 +116,7 @@ export default function AdminPerfilPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-xl border border-[#242424] bg-[#171717] p-6"
+        className="space-y-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
       >
         <FeedbackBanner
           type={feedback?.type}
@@ -186,17 +187,20 @@ export default function AdminPerfilPage() {
               type="text"
               value={form.cta_texto}
               onChange={(e) => setField('cta_texto', e.target.value)}
-              placeholder="Ej. Solicitar auditoría"
+              placeholder="Ej. Solicitar una evaluación"
               className={inputClass}
             />
           </FormField>
 
-          <FormField label="Enlace del CTA" hint="Acepta URL http/https o ruta relativa (#contacto, /contacto)">
+          <FormField
+            label="Enlace del CTA"
+            hint="Acepta URL http/https o ruta relativa (#contacto, /contacto)"
+          >
             <input
               type="text"
               value={form.cta_link}
               onChange={(e) => setField('cta_link', e.target.value)}
-              placeholder="#contacto"
+              placeholder="/contacto"
               className={inputClass}
             />
           </FormField>
@@ -231,13 +235,9 @@ export default function AdminPerfilPage() {
           </FormField>
         </div>
 
-        <div className="flex justify-end border-t border-[#242424] pt-4">
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-5 py-2.5 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
-          >
-            <Save className="h-4 w-4" />
+        <div className="flex justify-end border-t border-[var(--border)] pt-4">
+          <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+            <Save className="h-4 w-4" aria-hidden="true" />
             <span>{saving ? 'Guardando...' : 'Guardar cambios'}</span>
           </button>
         </div>

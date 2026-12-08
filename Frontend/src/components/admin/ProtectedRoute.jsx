@@ -8,7 +8,7 @@ export function ProtectedRoute() {
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-[#131313] p-8">
+      <div className="min-h-screen bg-[var(--bg)] p-8">
         <LoadingState label="Verificando sesión administrativa..." />
       </div>
     );

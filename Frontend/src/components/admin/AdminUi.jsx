@@ -3,22 +3,28 @@ import { AlertTriangle, CheckCircle2, ShieldAlert, Upload, X } from 'lucide-reac
 import { uploadCvPdf, uploadImagen } from '../../lib/api.js';
 
 export const inputClass =
-  'w-full rounded-lg border border-[#2C2C2C] bg-[#131313] px-3.5 py-2 text-sm text-[#F3F0EA] placeholder-[#6F6A62] transition focus:border-[#E6B766] focus:outline-none';
+  'w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none';
 
 export const selectClass =
-  'w-full rounded-lg border border-[#2C2C2C] bg-[#131313] px-3.5 py-2 text-sm text-[#F3F0EA] transition focus:border-[#E6B766] focus:outline-none';
+  'w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] transition-colors focus:border-[var(--accent)] focus:outline-none';
 
 export const textareaClass =
-  'w-full resize-y rounded-lg border border-[#2C2C2C] bg-[#131313] px-3.5 py-2.5 text-sm text-[#F3F0EA] placeholder-[#6F6A62] transition focus:border-[#E6B766] focus:outline-none';
+  'w-full resize-y rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none';
+
+export const adminPrimaryBtnClass =
+  'inline-flex items-center justify-center gap-2 rounded-md bg-[var(--cta-bg)] px-4 py-2 text-sm font-medium text-[var(--cta-text)] transition-colors hover:bg-[var(--cta-hover)] disabled:cursor-not-allowed disabled:opacity-60';
+
+export const adminSecondaryBtnClass =
+  'inline-flex items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60';
 
 export function FormField({ label, required, hint, children }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium tracking-wide text-[#E6B766]">
-        {label} {required && <span className="text-[#D33636]">*</span>}
+      <label className="mb-1.5 block text-xs font-medium tracking-wide text-[var(--text-primary)]">
+        {label} {required && <span className="text-[var(--danger)]">*</span>}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-[#8E887E]">{hint}</p>}
+      {hint && <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">{hint}</p>}
     </div>
   );
 }
@@ -30,17 +36,17 @@ export function FeedbackBanner({ type = 'success', message, onClose }) {
   return (
     <div
       role={isError ? 'alert' : 'status'}
-      className={`flex items-start justify-between gap-3 rounded-lg border px-4 py-3 text-sm ${
+      className={`flex items-start justify-between gap-3 rounded-md border px-4 py-3 text-sm ${
         isError
-          ? 'border-[#D33636]/50 bg-[#1F1414] text-[#F3F0EA]'
-          : 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200'
+          ? 'border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--text-primary)]'
+          : 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--text-primary)]'
       }`}
     >
       <div className="flex items-start gap-2.5">
         {isError ? (
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#D33636]" />
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]" aria-hidden="true" />
         ) : (
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" aria-hidden="true" />
         )}
         <span>{message}</span>
       </div>
@@ -49,9 +55,9 @@ export function FeedbackBanner({ type = 'success', message, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Cerrar notificación"
-          className="text-[#B5AFA4] hover:text-[#F3F0EA]"
+          className="text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
       )}
     </div>
@@ -79,30 +85,30 @@ export function ConfirmDeleteModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-delete-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-[#2C2C2C] bg-[#181818] p-6 shadow-2xl">
-        <div className="flex items-center gap-3 text-[#D33636]">
-          <AlertTriangle className="h-5 w-5 shrink-0" />
+      <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl">
+        <div className="flex items-center gap-3 text-[var(--danger)]">
+          <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />
           <h3
             id="confirm-delete-title"
-            className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#F3F0EA]"
+            className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
           >
             {title}
           </h3>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#B5AFA4]">{description}</p>
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>
 
         <div className="mt-6 flex items-center justify-end gap-3">
           <button
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="rounded-lg border border-[#2E2E2E] bg-[#131313] px-4 py-2 text-sm text-[#CFC9BE] transition hover:border-[#E6B766]/50 disabled:opacity-50"
+            className="rounded-md border border-[var(--border-strong)] bg-transparent px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -110,7 +116,7 @@ export function ConfirmDeleteModal({
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            className="rounded-lg bg-[#D33636] px-4 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b] disabled:opacity-60"
+            className="rounded-md bg-[var(--danger)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {loading ? 'Eliminando...' : 'Sí, eliminar'}
           </button>
@@ -174,23 +180,23 @@ export function FileUploadField({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E6B766]/60 bg-[#1B1712] px-3.5 py-2 text-xs font-medium text-[#E6B766] transition hover:bg-[#E6B766] hover:text-[#131313] disabled:opacity-60"
+          className={`${adminSecondaryBtnClass} shrink-0`}
         >
-          <Upload className="h-3.5 w-3.5" />
+          <Upload className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
           <span>{uploading ? 'Subiendo...' : isPdf ? 'Subir PDF' : 'Subir imagen'}</span>
         </button>
       </div>
 
-      {uploadError && <p className="mt-1.5 text-xs text-[#D33636]">{uploadError}</p>}
+      {uploadError && <p className="mt-1.5 text-xs text-[var(--danger)]">{uploadError}</p>}
 
       {!isPdf && value && (
         <div className="mt-2 flex items-center gap-3">
           <img
             src={value}
             alt="Vista previa"
-            className="h-12 w-12 rounded-md border border-[#2A2A2A] bg-[#131313] object-cover"
+            className="h-12 w-12 rounded-md border border-[var(--border)] bg-[var(--bg)] object-cover"
           />
-          <span className="truncate text-xs text-[#8E887E]">{value}</span>
+          <span className="truncate font-mono text-xs text-[var(--text-muted)]">{value}</span>
         </div>
       )}
     </FormField>
