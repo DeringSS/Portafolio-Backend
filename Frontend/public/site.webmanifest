@@ -1,0 +1,26 @@
+{
+  "name": "Dering Salazar | Analista de Vulnerabilidades",
+  "short_name": "DSS",
+  "description": "Portafolio profesional de ciberseguridad y análisis de vulnerabilidades.",
+  "start_url": "/es",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

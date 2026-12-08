@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
+import { Logo } from '../Logo.jsx';
 import { DURATION, EASE_EDITORIAL } from '../ui/MotionPrimitives.jsx';
 
 const ADMIN_NAV = [
@@ -34,20 +35,6 @@ const ADMIN_NAV = [
   { to: '/admin/mensajes', label: 'Mensajes', icon: Mail },
 ];
 
-function BrandShield() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" aria-hidden="true">
-      <path
-        d="M12 2.5L4.5 5.5v6.2c0 5.4 3.2 9.8 7.5 11.3 4.3-1.5 7.5-5.9 7.5-11.3V5.5L12 2.5z"
-        stroke="var(--accent)"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="12" r="2.2" fill="var(--text-primary)" />
-    </svg>
-  );
-}
-
 function AdminSidebarContent({ onNavigate }) {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
@@ -57,8 +44,8 @@ function AdminSidebarContent({ onNavigate }) {
       <div>
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)]">
-              <BrandShield />
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)]">
+              <Logo variant="mark" size={24} title="" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
@@ -172,8 +159,8 @@ export function AdminLayout() {
       </aside>
 
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg)]/90 px-4 backdrop-blur-md lg:hidden">
-        <div className="flex items-center gap-2">
-          <BrandShield />
+        <div className="flex items-center gap-2 text-[var(--text-primary)]">
+          <Logo variant="mark" size={24} title="" />
           <span className="text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
             Panel Admin
           </span>

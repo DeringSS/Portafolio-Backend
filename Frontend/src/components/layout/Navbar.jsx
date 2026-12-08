@@ -8,6 +8,7 @@ import { useTheme } from '../../context/ThemeContext.jsx';
 import { saveLanguage } from '../../i18n/index.js';
 import { getRoutePath, switchLanguagePath, useCurrentLang } from '../../lib/routes.js';
 import { Container } from '../ui/Container.jsx';
+import { Logo } from '../Logo.jsx';
 import { DURATION, EASE_EDITORIAL } from '../ui/MotionPrimitives.jsx';
 
 const NAV_LINKS = [
@@ -18,25 +19,6 @@ const NAV_LINKS = [
   { key: 'about', labelKey: 'nav.about' },
   { key: 'contact', labelKey: 'nav.contact' },
 ];
-
-function BrandMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M12 2.5L4.5 5.5v6.2c0 5.4 3.2 9.8 7.5 11.3 4.3-1.5 7.5-5.9 7.5-11.3V5.5L12 2.5z"
-        stroke="var(--accent)"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="12" r="2.2" fill="var(--text-primary)" />
-    </svg>
-  );
-}
 
 export function Navbar() {
   const { t, i18n } = useTranslation();
@@ -88,7 +70,7 @@ export function Navbar() {
           to={getRoutePath(lang, 'home')}
           className="inline-flex min-w-0 items-center gap-2.5 rounded-md py-1 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
         >
-          <BrandMark />
+          <Logo variant="mark" size={28} title="" />
           <span className="truncate">{nombre}</span>
         </Link>
 

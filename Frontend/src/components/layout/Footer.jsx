@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
 import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
 import { Container } from '../ui/Container.jsx';
+import { Logo } from '../Logo.jsx';
 
 const FOOTER_LINKS = [
   { key: 'projects', labelKey: 'nav.projects' },
@@ -30,9 +31,10 @@ export function Footer() {
           <div className="space-y-3 md:col-span-5">
             <Link
               to={getRoutePath(lang, 'home')}
-              className="inline-block text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+              className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
             >
-              {nombre}
+              <Logo variant="mark" size={24} title="" />
+              <span>{nombre}</span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
               {t('footer.tagline')}
