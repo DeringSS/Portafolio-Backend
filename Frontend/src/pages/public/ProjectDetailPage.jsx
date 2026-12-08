@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Calendar,
@@ -11,20 +12,33 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getProyectoBySlug } from '../../lib/api.js';
 import { formatRangoFechas } from '../../lib/format.js';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
+import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { ButtonLink } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { DURATION, EASE_EDITORIAL, Reveal } from '../../components/ui/MotionPrimitives.jsx';
 import { ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 const DEFAULT_TITLE = 'Dering Salazar | Analista de Vulnerabilidades';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+  const { t } = useTranslation();
+  const lang = useCurrentLang();
+
   const [proyecto, setProyecto] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
+
+  const closeBtnRef = useRef(null);
+  const lastFocusedRef = useRef(null);
+
+  const projectsListPath = getRoutePath(lang, 'projects');
 
   const loadProyecto = useCallback(
     async (signal) => {
@@ -39,7 +53,7 @@ export default function ProjectDetailPage() {
         if (err.status === 404 || err.status === 400) {
           setNotFound(true);
         } else {
-          setError(err.message || 'No se pudo cargar el proyecto');
+          setError(err.message || t('states.errorMessage'));
         }
       } finally {
         if (!signal?.aborted) {
@@ -47,7 +61,7 @@ export default function ProjectDetailPage() {
         }
       }
     },
-    [slug]
+    [slug, t]
   );
 
   useEffect(() => {
@@ -72,50 +86,72 @@ export default function ProjectDetailPage() {
     }
 
     return () => {
-      document.title = prevTitle || DEFAULT_TITLE;
+      document.title = prevTitle || t('seo.home.title');
       if (metaDesc && prevDesc) {
         metaDesc.setAttribute('content', prevDesc);
       }
     };
-  }, [proyecto]);
+  }, [proyecto, t]);
 
-  // Teclado para el lightbox
+  const openLightbox = (idx) => {
+    lastFocusedRef.current = document.activeElement;
+    setLightboxIdx(idx);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIdx(null);
+    requestAnimationFrame(() => {
+      lastFocusedRef.current?.focus?.();
+    });
+  }, []);
+
+  // Teclado y bloqueo de scroll para el lightbox
   useEffect(() => {
     if (lightboxIdx === null || !proyecto?.imagenes?.length) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
     const total = proyecto.imagenes.length;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') setLightboxIdx((prev) => (prev + 1) % total);
       if (e.key === 'ArrowLeft') setLightboxIdx((prev) => (prev - 1 + total) % total);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx, proyecto]);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIdx, proyecto, closeLightbox]);
 
   if (loading) {
-    return <LoadingState label="Cargando detalle del proyecto..." />;
+    return <LoadingState label={t('states.loading')} />;
   }
 
   if (notFound) {
     return (
-      <MotionSection>
-        <div className="rounded-2xl border border-[#242424] bg-[#171717] p-10 text-center">
-          <p className="text-xs tracking-[0.2em] text-[#D33636] uppercase">404</p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold text-[#E6B766]">
-            Proyecto no encontrado
-          </h1>
-          <p className="mt-3 text-sm text-[#B5AFA4]">
-            El proyecto solicitado no existe o aún no ha sido publicado.
+      <Reveal>
+        <Card padding="lg" className="mx-auto max-w-xl text-center">
+          <p className="font-mono text-xs tracking-[0.12em] text-[var(--accent-text)] uppercase">
+            {t('notFound.code')}
           </p>
-          <Link
-            to="/proyectos"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#E6B766]/60 px-4 py-2 text-sm text-[#E6B766] hover:bg-[#E6B766]/10"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Volver a proyectos
-          </Link>
-        </div>
-      </MotionSection>
+          <h1 className="mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+            {t('projects.notFoundTitle')}
+          </h1>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            {t('projects.notFoundDesc')}
+          </p>
+          <div className="mt-6">
+            <ButtonLink to={projectsListPath} variant="secondary" size="md">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>{t('projects.backToProjects')}</span>
+            </ButtonLink>
+          </div>
+        </Card>
+      </Reveal>
     );
   }
 
@@ -124,168 +160,176 @@ export default function ProjectDetailPage() {
   }
 
   const heroImage = proyecto.gif_demo_url || proyecto.og_image_url || proyecto.imagenes?.[0]?.url;
-  const rangoFechas = formatRangoFechas(proyecto.fecha_inicio, proyecto.fecha_fin);
+  const rangoFechas = formatRangoFechas(proyecto.fecha_inicio, proyecto.fecha_fin, lang);
 
   const secciones = [
-    { key: 'descripcion', title: 'Descripción general', content: proyecto.descripcion },
-    { key: 'problema', title: 'Problema y superficie de ataque', content: proyecto.problema },
-    { key: 'solucion', title: 'Metodología y solución', content: proyecto.solucion },
-    { key: 'resultado', title: 'Resultados e impacto', content: proyecto.resultado },
-    { key: 'retos_tecnicos', title: 'Retos técnicos', content: proyecto.retos_tecnicos },
+    { key: 'descripcion', title: t('projects.sections.descripcion'), content: proyecto.descripcion },
+    { key: 'problema', title: t('projects.sections.problema'), content: proyecto.problema },
+    { key: 'solucion', title: t('projects.sections.solucion'), content: proyecto.solucion },
+    { key: 'resultado', title: t('projects.sections.resultado'), content: proyecto.resultado },
+    {
+      key: 'retos_tecnicos',
+      title: t('projects.sections.retos_tecnicos'),
+      content: proyecto.retos_tecnicos,
+    },
   ].filter((sec) => Boolean(sec.content));
 
   return (
-    <MotionSection>
-      <div className="space-y-8">
+    <Reveal>
+      <div className="space-y-10">
         <div>
           <Link
-            to="/proyectos"
-            className="inline-flex items-center gap-2 text-sm text-[#B5AFA4] transition hover:text-[#E6B766]"
+            to={projectsListPath}
+            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Volver a proyectos</span>
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t('projects.backToProjects')}</span>
           </Link>
         </div>
 
-        <header className="space-y-4 border-b border-[#242424] pb-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-[#E6B766]/40 bg-[#1B1712] px-3 py-1 text-xs font-medium tracking-wider text-[#E6B766] uppercase">
-              {proyecto.categoria}
-            </span>
+        <header className="space-y-5 border-b border-[var(--border)] pb-8">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+            {proyecto.categoria && <Badge variant="accent">{proyecto.categoria}</Badge>}
             {rangoFechas && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#B5AFA4]">
-                <Calendar className="h-3.5 w-3.5 text-[#D33636]" />
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
                 {rangoFechas}
               </span>
             )}
             {proyecto.tiempo_desarrollo && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#B5AFA4]">
-                <Clock className="h-3.5 w-3.5 text-[#E6B766]" />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
                 {proyecto.tiempo_desarrollo}
               </span>
             )}
             {proyecto.tipo_equipo && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-[#B5AFA4]">
-                <Users className="h-3.5 w-3.5 text-[#E6B766]" />
-                {proyecto.tipo_equipo === 'solo' ? 'Individual' : 'En equipo'}
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                {proyecto.tipo_equipo === 'solo' ? t('projects.solo') : t('projects.team')}
               </span>
             )}
           </div>
 
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#F3F0EA] sm:text-4xl">
+          <h1 className="text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
             {proyecto.titulo}
           </h1>
 
-          <p className="max-w-3xl text-base leading-relaxed text-[#B5AFA4]">
-            {proyecto.descripcion_corta}
-          </p>
+          {proyecto.descripcion_corta && (
+            <p className="max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg">
+              {proyecto.descripcion_corta}
+            </p>
+          )}
 
           {(proyecto.repo_url || proyecto.demo_url) && (
-            <div className="flex flex-wrap gap-3 pt-2">
-              {proyecto.repo_url && (
-                <a
-                  href={proyecto.repo_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#E6B766]/60 bg-[#181818] px-4 py-2 text-sm font-medium text-[#E6B766] transition hover:bg-[#E6B766]/10"
-                >
-                  <FolderGit2 className="h-4 w-4" />
-                  <span>Ver repositorio</span>
-                </a>
-              )}
+            <div className="flex flex-wrap gap-3 pt-1">
               {proyecto.demo_url && (
-                <a
-                  href={proyecto.demo_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-4 py-2 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b]"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  <span>Ver demo en vivo</span>
-                </a>
+                <ButtonLink href={proyecto.demo_url} external variant="primary" size="md">
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('projects.viewDemo')}</span>
+                </ButtonLink>
+              )}
+              {proyecto.repo_url && (
+                <ButtonLink href={proyecto.repo_url} external variant="secondary" size="md">
+                  <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('projects.viewRepo')}</span>
+                </ButtonLink>
               )}
             </div>
           )}
         </header>
 
         {heroImage && (
-          <div className="overflow-hidden rounded-2xl border border-[#242424] bg-[#181818]">
+          <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
             <img
               src={heroImage}
               alt={proyecto.titulo}
+              fetchPriority="high"
+              decoding="async"
               className="max-h-[480px] w-full object-cover"
             />
           </div>
         )}
 
-        {proyecto.tecnologias?.length > 0 && (
-          <section className="rounded-xl border border-[#242424] bg-[#171717] p-5">
-            <h2 className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#E6B766] uppercase">
-              Stack y herramientas utilizadas
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {proyecto.tecnologias.map((tec) => (
-                <span
-                  key={tec.id}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#2A2A2A] bg-[#131313] px-3 py-1.5 text-xs text-[#F3F0EA]"
-                >
-                  {tec.icono_url && (
-                    <img
-                      src={tec.icono_url}
-                      alt=""
-                      loading="lazy"
-                      className="h-4 w-4 rounded-xs object-contain"
-                    />
-                  )}
-                  <span>{tec.nombre}</span>
-                </span>
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Narrativa técnica */}
+          {secciones.length > 0 && (
+            <div className="space-y-8 lg:col-span-8">
+              {secciones.map((sec, idx) => (
+                <section key={sec.key} className="border-b border-[var(--border)] pb-8 last:border-b-0 last:pb-0">
+                  <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                    <span className="text-[var(--accent-text)]">
+                      {String(idx + 1).padStart(2, '0')} /
+                    </span>
+                    <h2>{sec.title}</h2>
+                  </div>
+                  <p className="max-w-[65ch] whitespace-pre-line text-base leading-[1.7] text-[var(--text-secondary)]">
+                    {sec.content}
+                  </p>
+                </section>
               ))}
             </div>
-          </section>
-        )}
+          )}
 
-        {secciones.length > 0 && (
-          <div className="space-y-6">
-            {secciones.map((sec) => (
-              <section
-                key={sec.key}
-                className="rounded-xl border border-[#242424] bg-[#171717] p-6"
-              >
-                <h2 className="mb-3 flex items-center gap-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[#E6B766]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D33636]" aria-hidden="true" />
-                  <span>{sec.title}</span>
+          {/* Stack lateral */}
+          {proyecto.tecnologias?.length > 0 && (
+            <aside className={secciones.length > 0 ? 'lg:col-span-4' : 'lg:col-span-12'}>
+              <Card padding="md" className="lg:sticky lg:top-24">
+                <h2 className="mb-4 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                  {t('projects.stackHeading')}
                 </h2>
-                <p className="whitespace-pre-line text-base leading-relaxed text-[#E2DDD4]">
-                  {sec.content}
-                </p>
-              </section>
-            ))}
-          </div>
-        )}
+                <div className="flex flex-wrap gap-2">
+                  {proyecto.tecnologias.map((tec) => (
+                    <span
+                      key={tec.id}
+                      className="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]"
+                    >
+                      {tec.icono_url && (
+                        <img
+                          src={tec.icono_url}
+                          alt=""
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-4 w-4 rounded-xs object-contain"
+                        />
+                      )}
+                      <span>{tec.nombre}</span>
+                    </span>
+                  ))}
+                </div>
+              </Card>
+            </aside>
+          )}
+        </div>
 
+        {/* Galería de evidencias */}
         {proyecto.imagenes?.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E6B766]">
-              Galería de evidencias
+          <section className="space-y-5 border-t border-[var(--border)] pt-10">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-2xl">
+              {t('projects.galleryHeading')}
             </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               {proyecto.imagenes.map((img, idx) => (
                 <button
                   key={img.id}
                   type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  className="group overflow-hidden rounded-xl border border-[#242424] bg-[#171717] text-left transition hover:border-[#E6B766]/60"
+                  onClick={() => openLightbox(idx)}
+                  className="group overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--border-strong)]"
                 >
-                  <div className="aspect-video w-full overflow-hidden bg-[#131313]">
+                  <div className="aspect-video w-full overflow-hidden bg-[var(--surface-subtle)]">
                     <img
                       src={img.url}
-                      alt={img.caption || `${proyecto.titulo} imagen ${idx + 1}`}
+                      alt={img.caption || `${proyecto.titulo} ${idx + 1}`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
                   {img.caption && (
-                    <p className="px-4 py-3 text-xs text-[#B5AFA4]">{img.caption}</p>
+                    <p className="border-t border-[var(--border)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+                      {img.caption}
+                    </p>
                   )}
                 </button>
               ))}
@@ -294,72 +338,79 @@ export default function ProjectDetailPage() {
         )}
       </div>
 
-      {/* Lightbox modal */}
-      {lightboxIdx !== null && proyecto.imagenes?.[lightboxIdx] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Visor de imagen"
-          onClick={() => setLightboxIdx(null)}
-        >
-          <div
-            className="relative max-h-[90vh] max-w-4xl"
-            onClick={(e) => e.stopPropagation()}
+      {/* Lightbox accesible */}
+      <AnimatePresence>
+        {lightboxIdx !== null && proyecto.imagenes?.[lightboxIdx] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xs"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('projects.imageViewer')}
+            onClick={closeLightbox}
           >
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(null)}
-              aria-label="Cerrar imagen"
-              className="absolute -top-11 right-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#191919] text-[#F3F0EA] hover:border-[#E6B766]"
+            <div
+              className="relative max-h-[90vh] max-w-4xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="h-4 w-4" />
-            </button>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={closeLightbox}
+                aria-label={t('projects.closeImage')}
+                className="absolute -top-11 right-0 inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
 
-            <img
-              src={proyecto.imagenes[lightboxIdx].url}
-              alt={proyecto.imagenes[lightboxIdx].caption || proyecto.titulo}
-              className="max-h-[80vh] w-auto rounded-xl border border-[#2A2A2A] object-contain"
-            />
+              <img
+                src={proyecto.imagenes[lightboxIdx].url}
+                alt={proyecto.imagenes[lightboxIdx].caption || proyecto.titulo}
+                className="max-h-[80vh] w-auto rounded-lg border border-white/15 object-contain"
+              />
 
-            {proyecto.imagenes[lightboxIdx].caption && (
-              <p className="mt-3 text-center text-sm text-[#CFC9BE]">
-                {proyecto.imagenes[lightboxIdx].caption}
-              </p>
-            )}
+              {proyecto.imagenes[lightboxIdx].caption && (
+                <p className="mt-3 text-center text-sm text-slate-200">
+                  {proyecto.imagenes[lightboxIdx].caption}
+                </p>
+              )}
 
-            {proyecto.imagenes.length > 1 && (
-              <div className="mt-3 flex items-center justify-center gap-4">
-                <button
-                  type="button"
-                  aria-label="Imagen anterior"
-                  onClick={() =>
-                    setLightboxIdx(
-                      (lightboxIdx - 1 + proyecto.imagenes.length) % proyecto.imagenes.length
-                    )
-                  }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#191919] text-[#F3F0EA] hover:border-[#E6B766]"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <span className="text-xs text-[#B5AFA4]">
-                  {lightboxIdx + 1} / {proyecto.imagenes.length}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Imagen siguiente"
-                  onClick={() =>
-                    setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length)
-                  }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#191919] text-[#F3F0EA] hover:border-[#E6B766]"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </MotionSection>
+              {proyecto.imagenes.length > 1 && (
+                <div className="mt-3 flex items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    aria-label={t('projects.prevImage')}
+                    onClick={() =>
+                      setLightboxIdx(
+                        (lightboxIdx - 1 + proyecto.imagenes.length) % proyecto.imagenes.length
+                      )
+                    }
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <span className="font-mono text-xs text-slate-300 tabular-nums">
+                    {lightboxIdx + 1} / {proyecto.imagenes.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={t('projects.nextImage')}
+                    onClick={() =>
+                      setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length)
+                    }
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Reveal>
   );
 }

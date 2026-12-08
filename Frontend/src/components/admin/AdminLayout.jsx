@@ -121,7 +121,7 @@ export function AdminLayout() {
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[#131313] text-[#F3F0EA]">
+    <div data-theme="dark" className="min-h-screen bg-[#131313] text-[#F3F0EA]">
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-[#242424] lg:bg-[#131313]">
         <AdminSidebarContent />
       </aside>

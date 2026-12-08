@@ -1,22 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Shield } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getHabilidades } from '../../lib/api.js';
-import {
-  CATEGORIA_LABELS,
-  CATEGORIA_ORDER,
-  TIPO_TECNOLOGIA_LABELS,
-  TIPO_TECNOLOGIA_ORDER,
-} from '../../lib/format.js';
-import { motion } from 'framer-motion';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
-import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  PageHeader,
-} from '../../components/ui/StateViews.jsx';
+import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 export default function SkillsPage() {
+  const { t } = useTranslation();
   const [habilidades, setHabilidades] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -31,14 +25,14 @@ export default function SkillsPage() {
       setHabilidades(Array.isArray(data) ? data : []);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'No se pudieron cargar las habilidades');
+        setError(err.message || t('states.errorMessage'));
       }
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,7 +47,7 @@ export default function SkillsPage() {
 
   const tiposPresentes = useMemo(() => {
     const set = new Set(habilidades.map((h) => h.tipo).filter(Boolean));
-    return TIPO_TECNOLOGIA_ORDER.filter((t) => set.has(t));
+    return TIPO_TECNOLOGIA_ORDER.filter((typeKey) => set.has(typeKey));
   }, [habilidades]);
 
   const grupos = useMemo(() => {
@@ -65,175 +59,185 @@ export default function SkillsPage() {
     return cats
       .map((cat) => ({
         categoria: cat,
-        label: CATEGORIA_LABELS[cat] || cat,
+        label: t(`areas.${cat}`, { defaultValue: cat }),
         items: habilidades.filter(
           (h) => h.categoria === cat && (tipoActivo === 'todos' || h.tipo === tipoActivo)
         ),
       }))
       .filter((grupo) => grupo.items.length > 0);
-  }, [habilidades, categoriasPresentes, categoriaActiva, tipoActivo]);
+  }, [habilidades, categoriasPresentes, categoriaActiva, tipoActivo, t]);
 
   return (
-    <MotionSection>
-      <PageHeader
-        eyebrow="Capacidades técnicas"
-        title="Habilidades"
-        subtitle="Competencias aplicadas en auditoría de seguridad, infraestructura y desarrollo."
+    <Reveal>
+      <SectionHeading
+        as="h1"
+        index="01 /"
+        eyebrow={t('skills.eyebrow')}
+        title={t('skills.title')}
+        subtitle={t('skills.subtitle')}
       />
 
       {loading ? (
-        <LoadingState label="Cargando habilidades..." />
+        <LoadingState label={t('states.loading')} />
       ) : error ? (
         <ErrorState message={error} onRetry={() => loadHabilidades()} />
       ) : habilidades.length === 0 ? (
-        <EmptyState
-          title="Sin habilidades registradas"
-          description="Las habilidades aparecerán aquí cuando se publiquen desde el panel."
-        />
+        <EmptyState title={t('skills.emptyTitle')} description={t('skills.emptyDesc')} />
       ) : (
         <div className="space-y-8">
           {(categoriasPresentes.length > 1 || tiposPresentes.length > 1) && (
-            <div className="space-y-3 rounded-xl border border-[#242424] bg-[#161616] p-4">
+            <Card padding="sm" className="space-y-3 sm:p-5">
               {categoriasPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-xs font-medium tracking-wider text-[#B5AFA4] uppercase">
-                    Área:
+                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                    {t('skills.areaLabel')}:
                   </span>
                   <button
                     type="button"
                     onClick={() => setCategoriaActiva('todas')}
-                    className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                       categoriaActiva === 'todas'
-                        ? 'bg-[#D33636] text-[#F3F0EA]'
-                        : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                        ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    Todas
+                    {t('skills.allAreas')}
                   </button>
                   {categoriasPresentes.map((cat) => (
                     <button
                       key={cat}
                       type="button"
                       onClick={() => setCategoriaActiva(cat)}
-                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                         categoriaActiva === cat
-                          ? 'bg-[#D33636] text-[#F3F0EA]'
-                          : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                          ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      {CATEGORIA_LABELS[cat] || cat}
+                      {t(`areas.${cat}`, { defaultValue: cat })}
                     </button>
                   ))}
                 </div>
               )}
 
               {tiposPresentes.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#222222] pt-3">
-                  <span className="mr-1 text-xs font-medium tracking-wider text-[#B5AFA4] uppercase">
-                    Tipo:
+                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                    {t('skills.typeLabel')}:
                   </span>
                   <button
                     type="button"
                     onClick={() => setTipoActivo('todos')}
-                    className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
+                    className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
                       tipoActivo === 'todos'
-                        ? 'border border-[#E6B766]/70 bg-[#E6B766]/10 text-[#E6B766]'
-                        : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/40 hover:text-[#F3F0EA]'
+                        ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    Todos
+                    {t('skills.allTypes')}
                   </button>
-                  {tiposPresentes.map((t) => (
+                  {tiposPresentes.map((typeKey) => (
                     <button
-                      key={t}
+                      key={typeKey}
                       type="button"
-                      onClick={() => setTipoActivo(t)}
-                      className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
-                        tipoActivo === t
-                          ? 'border border-[#E6B766]/70 bg-[#E6B766]/10 text-[#E6B766]'
-                          : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/40 hover:text-[#F3F0EA]'
+                      onClick={() => setTipoActivo(typeKey)}
+                      className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                        tipoActivo === typeKey
+                          ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      {TIPO_TECNOLOGIA_LABELS[t] || t}
+                      {t(`techTypes.${typeKey}`, { defaultValue: typeKey })}
                     </button>
                   ))}
                 </div>
               )}
-            </div>
+            </Card>
           )}
 
           {grupos.length === 0 ? (
-            <div className="rounded-xl border border-[#242424] bg-[#171717] p-8 text-center">
-              <p className="text-sm text-[#B5AFA4]">
-                No hay habilidades registradas con esa combinación de Área y Tipo.
-              </p>
-              <button
-                type="button"
+            <Card padding="lg" className="text-center">
+              <p className="text-sm text-[var(--text-secondary)]">{t('skills.noMatch')}</p>
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setCategoriaActiva('todas');
                   setTipoActivo('todos');
                 }}
-                className="mt-4 rounded-lg border border-[#E6B766]/60 px-4 py-1.5 text-xs font-medium text-[#E6B766] transition hover:bg-[#E6B766]/10"
+                className="mt-4"
               >
-                Limpiar filtros
-              </button>
-            </div>
+                {t('skills.clearFilters')}
+              </Button>
+            </Card>
           ) : (
-            <div className="space-y-10">
-              {grupos.map((grupo) => (
-                <section key={grupo.categoria} className="space-y-4">
-                  <div className="flex items-center gap-2 border-b border-[#242424] pb-2">
-                    <Shield className="h-4 w-4 text-[#D33636]" />
-                    <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#E6B766]">
-                      {grupo.label}
-                    </h2>
+            <div className="space-y-12">
+              {grupos.map((grupo, idx) => (
+                <Reveal key={grupo.categoria} delay={Math.min(idx * 0.04, 0.16)}>
+                  <section className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs text-[var(--accent-text)]">
+                        {String(idx + 1).padStart(2, '0')} /
+                      </span>
+                      <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                        {grupo.label}
+                      </h2>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                      {grupo.items.length}
+                    </span>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {grupo.items.map((hab) => (
-                      <div
-                        key={hab.id}
-                        className="flex flex-col justify-between rounded-xl border border-[#242424] bg-[#171717] p-5 transition hover:border-[#E6B766]/50"
-                      >
+                      <Card key={hab.id} padding="md" className="flex flex-col justify-between gap-4">
                         <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-center gap-3">
+                          <div className="flex min-w-0 items-center gap-3">
                             {hab.icono_url && (
                               <img
                                 src={hab.icono_url}
                                 alt=""
+                                width={28}
+                                height={28}
                                 loading="lazy"
-                                className="h-7 w-7 rounded-md border border-[#2A2A2A] bg-[#131313] object-contain p-1"
+                                decoding="async"
+                                className="h-7 w-7 shrink-0 rounded border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                               />
                             )}
-                            <div>
-                              <h3 className="text-base font-medium text-[#F3F0EA]">
+                            <div className="min-w-0">
+                              <h3 className="truncate text-sm font-semibold text-[var(--text-primary)]">
                                 {hab.nombre}
                               </h3>
                               {hab.tipo && (
-                                <span className="mt-1 inline-block rounded-md border border-[#2C2C2C] bg-[#131313] px-2 py-0.5 text-[11px] text-[#B5AFA4]">
-                                  {TIPO_TECNOLOGIA_LABELS[hab.tipo] || hab.tipo}
-                                </span>
+                                <div className="mt-1.5">
+                                  <Badge variant="neutral">
+                                    {t(`techTypes.${hab.tipo}`, { defaultValue: hab.tipo })}
+                                  </Badge>
+                                </div>
                               )}
                             </div>
                           </div>
 
                           {hab.anos_uso !== null && hab.anos_uso !== undefined && (
-                            <span className="shrink-0 text-xs text-[#B5AFA4]">
-                              {hab.anos_uso} {hab.anos_uso === 1 ? 'año' : 'años'}
+                            <span className="shrink-0 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                              {hab.anos_uso}{' '}
+                              {hab.anos_uso === 1
+                                ? t('skills.yearsSingular')
+                                : t('skills.yearsPlural')}
                             </span>
                           )}
                         </div>
 
                         {hab.nivel !== null && hab.nivel !== undefined && (
-                          <div className="mt-4">
-                            <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#B5AFA4]">
-                              <span>Dominio</span>
-                              <span className="text-[#E6B766]">{hab.nivel} / 5</span>
-                            </div>
+                          <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
+                            <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase">
+                              {t('skills.levelLabel')}
+                            </span>
                             <div
-                              className="grid grid-cols-5 gap-1.5"
+                              className="flex items-center gap-1.5"
                               role="progressbar"
-                              aria-label={`Nivel de ${hab.nombre}`}
+                              aria-label={`${hab.nombre} — ${hab.nivel}/5`}
                               aria-valuemin={1}
                               aria-valuemax={5}
                               aria-valuenow={hab.nivel}
@@ -241,31 +245,29 @@ export default function SkillsPage() {
                               {[1, 2, 3, 4, 5].map((step) => (
                                 <span
                                   key={step}
-                                  className="h-1.5 overflow-hidden rounded-full bg-[#2A2A2A]"
-                                >
-                                  {step <= hab.nivel && (
-                                    <motion.span
-                                      initial={{ scaleX: 0 }}
-                                      whileInView={{ scaleX: 1 }}
-                                      viewport={{ once: true, amount: 0.3 }}
-                                      transition={{ duration: 0.3, delay: step * 0.05, ease: 'easeOut' }}
-                                      className="block h-full w-full origin-left rounded-full bg-[#E6B766]"
-                                    />
-                                  )}
-                                </span>
+                                  className={`h-1.5 w-3 rounded-full transition-colors ${
+                                    step <= hab.nivel
+                                      ? 'bg-[var(--accent)]'
+                                      : 'bg-[var(--border-strong)]'
+                                  }`}
+                                />
                               ))}
+                              <span className="ml-1.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+                                {hab.nivel}/5
+                              </span>
                             </div>
                           </div>
                         )}
-                      </div>
+                      </Card>
                     ))}
                   </div>
                 </section>
+                </Reveal>
               ))}
             </div>
           )}
         </div>
       )}
-    </MotionSection>
+    </Reveal>
   );
 }

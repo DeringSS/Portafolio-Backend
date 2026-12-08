@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Award, Calendar, ExternalLink, GraduationCap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { getEducaciones } from '../../lib/api.js';
-import { formatRangoFechas, TIPO_EDUCACION_LABELS } from '../../lib/format.js';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
-import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  PageHeader,
-} from '../../components/ui/StateViews.jsx';
+import { formatRangoFechas } from '../../lib/format.js';
+import { useCurrentLang } from '../../lib/routes.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { EASE_EDITORIAL, Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 export default function EducationPage() {
+  const { t } = useTranslation();
+  const lang = useCurrentLang();
   const [registros, setRegistros] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,14 +27,14 @@ export default function EducationPage() {
       setRegistros(Array.isArray(data) ? data : []);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'No se pudo cargar la formación académica');
+        setError(err.message || t('states.errorMessage'));
       }
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,7 +44,7 @@ export default function EducationPage() {
 
   const tiposDisponibles = useMemo(() => {
     const set = new Set(registros.map((r) => r.tipo).filter(Boolean));
-    return ['certificacion', 'educacion'].filter((t) => set.has(t));
+    return ['certificacion', 'educacion'].filter((item) => set.has(item));
   }, [registros]);
 
   const filtrados = useMemo(() => {
@@ -50,22 +53,21 @@ export default function EducationPage() {
   }, [registros, tipoActivo]);
 
   return (
-    <MotionSection>
-      <PageHeader
-        eyebrow="Formación y credenciales"
-        title="Educación y certificaciones"
-        subtitle="Formación formal y certificaciones técnicas verificables."
+    <Reveal>
+      <SectionHeading
+        as="h1"
+        index="01 /"
+        eyebrow={t('education.eyebrow')}
+        title={t('education.title')}
+        subtitle={t('education.subtitle')}
       />
 
       {loading ? (
-        <LoadingState label="Cargando educación y certificaciones..." />
+        <LoadingState label={t('states.loading')} />
       ) : error ? (
         <ErrorState message={error} onRetry={() => loadEducacion()} />
       ) : registros.length === 0 ? (
-        <EmptyState
-          title="Sin registros académicos"
-          description="La educación y certificaciones aparecerán aquí cuando se publiquen."
-        />
+        <EmptyState title={t('education.emptyTitle')} description={t('education.emptyDesc')} />
       ) : (
         <div className="space-y-8">
           {tiposDisponibles.length > 1 && (
@@ -73,91 +75,110 @@ export default function EducationPage() {
               <button
                 type="button"
                 onClick={() => setTipoActivo('todos')}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   tipoActivo === 'todos'
-                    ? 'bg-[#D33636] text-[#F3F0EA]'
-                    : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                Todos
+                {t('education.all')}
               </button>
               {tiposDisponibles.map((tipo) => (
                 <button
                   key={tipo}
                   type="button"
                   onClick={() => setTipoActivo(tipo)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     tipoActivo === tipo
-                      ? 'bg-[#D33636] text-[#F3F0EA]'
-                      : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                      ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {TIPO_EDUCACION_LABELS[tipo] || tipo}
+                  {t(`eduTypes.${tipo}`, { defaultValue: tipo })}
                 </button>
               ))}
             </div>
           )}
 
           <div className="grid gap-5 md:grid-cols-2">
-            {filtrados.map((item) => {
-              const fechas = formatRangoFechas(item.fecha_inicio, item.fecha_fin);
+            {filtrados.map((item, idx) => {
+              const fechas = formatRangoFechas(item.fecha_inicio, item.fecha_fin, lang);
               const Icono = item.tipo === 'certificacion' ? Award : GraduationCap;
 
               return (
-                <article
+                <motion.div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#242424] bg-[#171717] p-6 transition hover:border-[#E6B766]/60"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.26,
+                    delay: Math.min(idx * 0.045, 0.18),
+                    ease: EASE_EDITORIAL,
+                  }}
+                  className="flex"
+                >
+                <Card
+                  as="article"
+                  interactive
+                  padding="md"
+                  className="flex w-full flex-col justify-between"
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6B766]/40 bg-[#1B1712] px-3 py-1 text-[11px] font-medium text-[#E6B766] uppercase">
-                        <Icono className="h-3.5 w-3.5 text-[#D33636]" />
-                        {TIPO_EDUCACION_LABELS[item.tipo] || item.tipo}
-                      </span>
+                      <Badge variant="accent">
+                        <Icono className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t(`eduTypes.${item.tipo}`, { defaultValue: item.tipo })}</span>
+                      </Badge>
 
                       {item.logo_url && (
                         <img
                           src={item.logo_url}
                           alt={item.institucion}
+                          width={36}
+                          height={36}
                           loading="lazy"
-                          className="h-9 w-9 rounded-md border border-[#2A2A2A] bg-[#131313] object-contain p-1"
+                          decoding="async"
+                          className="h-9 w-9 rounded-md border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                         />
                       )}
                     </div>
 
-                    <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#F3F0EA]">
+                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                       {item.titulo}
                     </h2>
 
-                    <p className="mt-1.5 text-sm text-[#E6B766]">{item.institucion}</p>
+                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                      {item.institucion}
+                    </p>
 
                     {fechas && (
-                      <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#B5AFA4]">
-                        <Calendar className="h-3.5 w-3.5 text-[#D33636]" />
+                      <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                         {fechas}
                       </p>
                     )}
                   </div>
 
                   {item.credencial_url && (
-                    <div className="mt-5 border-t border-[#222222] pt-4">
+                    <div className="mt-5 border-t border-[var(--border)] pt-4">
                       <a
                         href={item.credencial_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-medium text-[#E6B766] transition hover:underline"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] transition-colors hover:underline"
                       >
-                        <span>Verificar credencial</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>{t('education.verifyCredential')}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   )}
-                </article>
+                </Card>
+                </motion.div>
               );
             })}
           </div>
         </div>
       )}
-    </MotionSection>
+    </Reveal>
   );
 }

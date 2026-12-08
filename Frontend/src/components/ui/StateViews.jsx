@@ -1,59 +1,63 @@
 import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Button } from './Button.jsx';
 
-export function LoadingState({ label = 'Cargando información...' }) {
+export function LoadingState({ label }) {
+  const { t } = useTranslation();
+  const displayLabel = label ?? t('states.loading');
+
   return (
     <div
-      className="flex min-h-[240px] flex-col items-center justify-center gap-3 rounded-xl border border-[#242424] bg-[#171717] p-8 text-center"
+      className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
       role="status"
       aria-live="polite"
     >
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#2a2a2a] border-t-[#E6B766]" />
-      <p className="text-sm text-[#B5AFA4]">{label}</p>
+      <div
+        className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent)]"
+        aria-hidden="true"
+      />
+      <p className="font-mono text-xs text-[var(--text-muted)]">{displayLabel}</p>
     </div>
   );
 }
 
-export function ErrorState({
-  title = 'No se pudo cargar esta sección',
-  message = 'Ocurrió un error al consultar el servidor.',
-  onRetry,
-}) {
+export function ErrorState({ title, message, onRetry }) {
+  const { t } = useTranslation();
+  const displayTitle = title ?? t('states.errorTitle');
+  const displayMessage = message ?? t('states.errorMessage');
+
   return (
     <div
-      className="flex flex-col items-start gap-4 rounded-xl border border-[#D33636]/40 bg-[#1B1414] p-6"
+      className="flex flex-col items-start gap-4 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] p-6"
       role="alert"
     >
-      <div className="flex items-center gap-3 text-[#D33636]">
-        <AlertTriangle className="h-5 w-5 shrink-0" />
-        <h2 className="text-lg font-semibold text-[#F3F0EA]">{title}</h2>
+      <div className="flex items-center gap-2.5 text-[var(--danger)]">
+        <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <h2 className="text-base font-semibold text-[var(--text-primary)]">{displayTitle}</h2>
       </div>
-      <p className="text-sm leading-relaxed text-[#B5AFA4]">{message}</p>
+      <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{displayMessage}</p>
       {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#E6B766]/60 bg-[#191919] px-4 py-2 text-sm font-medium text-[#E6B766] transition hover:bg-[#E6B766]/10"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Reintentar
-        </button>
+        <Button variant="secondary" size="sm" onClick={onRetry}>
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{t('states.retry')}</span>
+        </Button>
       )}
     </div>
   );
 }
 
-export function EmptyState({
-  title = 'Sin elementos publicados',
-  description = 'Aún no hay contenido disponible en esta sección.',
-  action,
-}) {
+export function EmptyState({ title, description, action }) {
+  const { t } = useTranslation();
+  const displayTitle = title ?? t('states.emptyTitle');
+  const displayDesc = description ?? t('states.emptyDesc');
+
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#242424] bg-[#171717] px-6 py-12 text-center">
-      <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#131313] text-[#E6B766]">
-        <Inbox className="h-5 w-5" />
+    <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-6 py-12 text-center">
+      <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]">
+        <Inbox className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h2 className="text-lg font-medium text-[#F3F0EA]">{title}</h2>
-      <p className="max-w-md text-sm text-[#B5AFA4]">{description}</p>
+      <h2 className="text-base font-semibold text-[var(--text-primary)]">{displayTitle}</h2>
+      <p className="max-w-md text-sm text-[var(--text-secondary)]">{displayDesc}</p>
       {action}
     </div>
   );
@@ -61,18 +65,23 @@ export function EmptyState({
 
 export function PageHeader({ eyebrow, title, subtitle }) {
   return (
-    <header className="mb-10 border-b border-[#242424] pb-6">
+    <header className="mb-10 border-b border-[var(--border)] pb-6">
       {eyebrow && (
-        <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#B5AFA4]">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#D33636]" aria-hidden="true" />
+        <div className="mb-2 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+            aria-hidden="true"
+          />
           <span>{eyebrow}</span>
         </div>
       )}
-      <h1 className="text-3xl font-semibold tracking-tight text-[#E6B766] sm:text-4xl">
+      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#B5AFA4]">{subtitle}</p>
+        <p className="mt-3 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)]">
+          {subtitle}
+        </p>
       )}
     </header>
   );

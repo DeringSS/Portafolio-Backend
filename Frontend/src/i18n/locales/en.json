@@ -1,0 +1,250 @@
+{
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Primary navigation",
+    "switchLanguage": "Switch language to Spanish",
+    "toggleThemeToLight": "Switch to light mode",
+    "toggleThemeToDark": "Switch to dark mode"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "label": "Theme"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact",
+    "cv": "Resume"
+  },
+  "footer": {
+    "tagline": "Vulnerability assessment, application security reviews, and secure engineering from Costa Rica.",
+    "navigation": "Navigation",
+    "connect": "Direct channels",
+    "cvLink": "Download Resume (PDF)",
+    "copyright": "All rights reserved."
+  },
+  "hero": {
+    "eyebrow": "Costa Rica · Vulnerability Analyst",
+    "fallbackHeadline": "I identify and mitigate security vulnerabilities before they impact your systems.",
+    "fallbackSubtitle": "IT Engineering student focused on web security assessments, technical risk analysis, and secure software delivery for teams and freelance clients.",
+    "ctaPrimary": "Request an assessment",
+    "ctaSecondary": "View projects",
+    "evidenceHeader": "Verifiable credentials",
+    "evidenceCertLabel": "Credential / Education",
+    "evidenceProjectLabel": "Featured case",
+    "evidenceVerify": "Verify credential",
+    "evidenceViewCase": "View full case",
+    "evidenceNoCert": "No published certifications or education records found yet.",
+    "evidenceNoProject": "No published projects found yet."
+  },
+  "home": {
+    "featuredEyebrow": "01 / Selected work",
+    "featuredTitle": "Featured projects",
+    "viewAll": "View all",
+    "emptyTitle": "No published projects yet",
+    "emptyDesc": "Case studies will appear here once published from the admin panel."
+  },
+  "about": {
+    "eyebrow": "Professional profile",
+    "title": "About",
+    "directLinks": "Direct channels",
+    "downloadCv": "Download Resume (PDF)",
+    "sendMessage": "Request an assessment",
+    "emptyTitle": "Profile unavailable",
+    "emptyDesc": "No profile information has been configured yet.",
+    "bioPendingTitle": "Biography pending",
+    "bioPendingDesc": "The detailed biography has not been completed yet."
+  },
+  "projects": {
+    "eyebrow": "Case studies",
+    "title": "Projects",
+    "subtitle": "Technical assessments, security tooling, and defensive/offensive engineering work.",
+    "searchPlaceholder": "Search by project, category, or technology...",
+    "searchLabel": "Search project or technology",
+    "clearSearch": "Clear search",
+    "filters": "Filters",
+    "categoryLabel": "Category",
+    "all": "All",
+    "technologiesLabel": "Technologies",
+    "multiSelectHint": "(multi-select)",
+    "clearFilters": "Clear filters",
+    "done": "Done",
+    "activeLabel": "Active:",
+    "clearAll": "Clear all",
+    "countSingular": "project",
+    "countPlural": "projects",
+    "emptyTitle": "No published projects",
+    "emptyDesc": "There are no public projects registered yet.",
+    "noMatchTitle": "No matches",
+    "noMatchDesc": "No projects match your current search or selected filters.",
+    "resetFilters": "Reset search & filters",
+    "viewCase": "View full case",
+    "viewRepo": "View repository",
+    "viewDemo": "View live demo",
+    "imageViewer": "Image viewer",
+    "closeImage": "Close image",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "backToProjects": "Back to projects",
+    "notFoundTitle": "Project not found",
+    "notFoundDesc": "The requested project does not exist or has not been published yet.",
+    "stackHeading": "Stack & tools used",
+    "galleryHeading": "Evidence gallery",
+    "solo": "Solo",
+    "team": "Team",
+    "sections": {
+      "descripcion": "Overview",
+      "problema": "Problem & attack surface",
+      "solucion": "Methodology & solution",
+      "resultado": "Results & impact",
+      "retos_tecnicos": "Technical challenges"
+    }
+  },
+  "skills": {
+    "eyebrow": "Technical capabilities",
+    "title": "Skills",
+    "subtitle": "Applied competencies in vulnerability assessment, infrastructure, and secure engineering.",
+    "areaLabel": "Area",
+    "typeLabel": "Type",
+    "allAreas": "All",
+    "allTypes": "All",
+    "levelLabel": "Level",
+    "yearsSingular": "yr",
+    "yearsPlural": "yrs",
+    "emptyTitle": "No skills registered",
+    "emptyDesc": "Skills will appear here once published from the admin panel.",
+    "noMatch": "No skills match that Area and Type combination.",
+    "clearFilters": "Clear filters"
+  },
+  "experience": {
+    "eyebrow": "Track record",
+    "title": "Experience",
+    "subtitle": "Technical engagements, freelance assessments, and engineering delivery.",
+    "all": "All",
+    "keyAchievements": "Key outcomes",
+    "emptyTitle": "No experience records",
+    "emptyDesc": "Work history will appear here once records are added."
+  },
+  "education": {
+    "eyebrow": "Education & credentials",
+    "title": "Education & certifications",
+    "subtitle": "Academic background and verifiable technical credentials.",
+    "all": "All",
+    "verifyCredential": "Verify credential",
+    "emptyTitle": "No academic records",
+    "emptyDesc": "Education and certifications will appear here once published."
+  },
+  "contact": {
+    "eyebrow": "Direct inquiry",
+    "title": "Request an assessment",
+    "subtitle": "Need a vulnerability assessment, web application security review, or freelance engineering support?",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name or company",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@company.com",
+    "messageLabel": "Scope & details",
+    "messagePlaceholder": "Briefly describe the application, scope, or security assessment you need...",
+    "submit": "Send inquiry",
+    "sending": "Sending...",
+    "success": "Message sent successfully. I will respond shortly.",
+    "channelsTitle": "Direct channels",
+    "channelsSubtitle": "You can also reach out directly by email or review my technical profiles.",
+    "validation": {
+      "nameLength": "Name must be between 2 and 100 characters.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageLength": "Message must be between 10 and 2000 characters.",
+      "noHtml": "HTML characters (< or >) are not allowed.",
+      "rateLimit": "Too many messages sent recently. Please wait a few minutes before retrying.",
+      "genericError": "Could not send message."
+    }
+  },
+  "states": {
+    "loading": "Loading...",
+    "loadingView": "Loading view...",
+    "errorTitle": "Could not load this section",
+    "errorMessage": "An error occurred while reaching the server.",
+    "retry": "Retry",
+    "emptyTitle": "Nothing published yet",
+    "emptyDesc": "There is no content available in this section yet."
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "description": "The requested route does not exist or has moved.",
+    "backHome": "Back to home"
+  },
+  "areas": {
+    "ciberseguridad": "Cybersecurity",
+    "fullstack": "Full Stack",
+    "backend": "Backend",
+    "herramientas": "Tooling",
+    "devops": "DevOps",
+    "base_datos": "Databases",
+    "frontend": "Frontend",
+    "movil": "Mobile",
+    "ia": "AI",
+    "otros": "Other"
+  },
+  "techTypes": {
+    "lenguaje": "Language",
+    "framework": "Framework",
+    "libreria": "Library",
+    "base_datos": "Database",
+    "herramienta": "Tool",
+    "plataforma": "Platform",
+    "otros": "Other"
+  },
+  "expTypes": {
+    "laboral": "Employment",
+    "freelance": "Freelance",
+    "personal": "Personal project"
+  },
+  "eduTypes": {
+    "certificacion": "Certification",
+    "educacion": "Education"
+  },
+  "dates": {
+    "present": "Present"
+  },
+  "seo": {
+    "home": {
+      "title": "Dering Salazar | Vulnerability Analyst & AppSec",
+      "description": "Vulnerability assessments, web application security reviews, and secure software engineering from Costa Rica."
+    },
+    "projects": {
+      "title": "Projects & Case Studies | Dering Salazar",
+      "description": "Technical security assessments, security tooling, and full-stack engineering case studies."
+    },
+    "skills": {
+      "title": "Technical Skills | Dering Salazar",
+      "description": "Technical stack across cybersecurity tooling, programming languages, frameworks, and databases."
+    },
+    "experience": {
+      "title": "Experience | Dering Salazar",
+      "description": "Track record across freelance assessments, engineering engagements, and security tooling."
+    },
+    "education": {
+      "title": "Education & Certifications | Dering Salazar",
+      "description": "IT Engineering background and verifiable technical credentials."
+    },
+    "about": {
+      "title": "About | Dering Salazar",
+      "description": "Professional background of Dering Salazar, IT Engineering student and vulnerability analyst."
+    },
+    "contact": {
+      "title": "Request an Assessment | Dering Salazar",
+      "description": "Direct inquiry for vulnerability assessments, web security reviews, and freelance support."
+    },
+    "notFound": {
+      "title": "Page Not Found | Dering Salazar",
+      "description": "The requested route does not exist or has moved."
+    }
+  }
+}

@@ -1,179 +1,329 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import { useSite } from '../../context/SiteContext.jsx';
-import { getProyectos } from '../../lib/api.js';
 import { motion } from 'framer-motion';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
+import { ArrowRight, ArrowUpRight, Award, ExternalLink, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useSite } from '../../context/SiteContext.jsx';
+import { getEducaciones, getProyectos } from '../../lib/api.js';
+import { formatRangoFechas } from '../../lib/format.js';
+import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { ButtonLink } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import {
+  DURATION,
+  EASE_EDITORIAL,
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
+import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
-function renderCta(ctaTexto, ctaLink) {
-  const texto = ctaTexto || 'Contactar';
-  const raw = (ctaLink || '/contacto').trim();
-  const baseClass =
-    'inline-flex items-center gap-2 rounded-lg bg-[#D33636] px-5 py-3 text-sm font-medium text-[#F3F0EA] transition hover:bg-[#b82b2b]';
-
-  if (raw === '#contacto') {
-    return (
-      <Link to="/contacto" className={baseClass}>
-        <span>{texto}</span>
-        <ArrowRight className="h-4 w-4" />
-      </Link>
-    );
-  }
-
-  if (raw.startsWith('/')) {
-    return (
-      <Link to={raw} className={baseClass}>
-        <span>{texto}</span>
-        <ArrowRight className="h-4 w-4" />
-      </Link>
-    );
-  }
-
-  return (
-    <a href={raw} target="_blank" rel="noopener noreferrer" className={baseClass}>
-      <span>{texto}</span>
-      <ArrowRight className="h-4 w-4" />
-    </a>
-  );
-}
-
 export default function HomePage() {
+  const { t } = useTranslation();
+  const lang = useCurrentLang();
   const { perfil, loading: siteLoading, error: siteError, reload } = useSite();
+
   const [proyectos, setProyectos] = useState([]);
-  const [loadingProy, setLoadingProy] = useState(true);
+  const [educaciones, setEducaciones] = useState([]);
+  const [loadingData, setLoadingData] = useState(true);
   const [errorProy, setErrorProy] = useState(null);
 
-  const loadFeatured = useCallback(async (signal) => {
-    setLoadingProy(true);
+  const loadHomeData = useCallback(async (signal) => {
+    setLoadingData(true);
     setErrorProy(null);
+
     try {
-      let lista = await getProyectos({ destacado: true }, signal);
-      if (!Array.isArray(lista) || lista.length === 0) {
-        lista = await getProyectos({}, signal);
+      const [proyRes, eduRes] = await Promise.allSettled([
+        getProyectos({ destacado: true }, signal),
+        getEducaciones(undefined, signal),
+      ]);
+
+      if (proyRes.status === 'fulfilled') {
+        let lista = proyRes.value;
+        if (!Array.isArray(lista) || lista.length === 0) {
+          lista = await getProyectos({}, signal);
+        }
+        setProyectos(Array.isArray(lista) ? lista.slice(0, 3) : []);
+      } else if (proyRes.reason?.name !== 'AbortError') {
+        setErrorProy(proyRes.reason?.message || t('states.errorMessage'));
       }
-      setProyectos((lista || []).slice(0, 3));
+
+      if (eduRes.status === 'fulfilled') {
+        setEducaciones(Array.isArray(eduRes.value) ? eduRes.value : []);
+      }
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setErrorProy(err.message || 'No se pudieron cargar los proyectos');
+        setErrorProy(err.message || t('states.errorMessage'));
       }
     } finally {
       if (!signal?.aborted) {
-        setLoadingProy(false);
+        setLoadingData(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const controller = new AbortController();
-    loadFeatured(controller.signal);
+    loadHomeData(controller.signal);
     return () => controller.abort();
-  }, [loadFeatured]);
+  }, [loadHomeData]);
+
+  const credencialDestacada = useMemo(() => {
+    if (!educaciones.length) return null;
+    return educaciones.find((e) => e.tipo === 'certificacion') || educaciones[0];
+  }, [educaciones]);
+
+  const casoDestacado = proyectos[0] || null;
 
   if (siteLoading && !perfil) {
-    return <LoadingState label="Cargando perfil..." />;
+    return <LoadingState label={t('states.loading')} />;
   }
 
   if (siteError && !perfil) {
     return <ErrorState message={siteError} onRetry={reload} />;
   }
 
+  const eyebrowText =
+    lang === 'es' && perfil?.rol_titulo
+      ? `Costa Rica · ${perfil.rol_titulo}`
+      : t('hero.eyebrow');
+
+  const headline =
+    lang === 'es' && perfil?.frase_diferenciadora
+      ? perfil.frase_diferenciadora
+      : t('hero.fallbackHeadline');
+
+  const subtitle =
+    lang === 'es' && perfil?.bio_corta
+      ? perfil.bio_corta
+      : t('hero.fallbackSubtitle');
+
+  const featuredEyebrow = t('home.featuredEyebrow').replace(/^\d+\s*\/\s*/, '');
+
   return (
-    <div className="space-y-16">
-      <MotionSection>
-        <section className="relative overflow-hidden rounded-2xl border border-[#242424] bg-gradient-to-b from-[#191919] to-[#141414] p-7 sm:p-10">
-          <motion.span
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-transparent via-[#E6B766]/70 to-[#D33636]/50"
-            aria-hidden="true"
-          />
-          {perfil?.rol_titulo && (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2C2C2C] bg-[#131313] px-3.5 py-1.5 text-xs tracking-wider text-[#E6B766] uppercase">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#D33636]" />
-              <span>{perfil.rol_titulo}</span>
-            </div>
-          )}
+    <div className="space-y-16 lg:space-y-24">
+      {/* HERO */}
+      <section aria-labelledby="hero-heading" className="border-b border-[var(--border)] pb-14 lg:pb-20">
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
+          className="mb-8 h-px w-full origin-left bg-[var(--border-strong)]"
+          aria-hidden="true"
+        />
 
-          <h1 className="font-[family-name:var(--font-display)] text-4xl leading-tight font-bold text-[#F3F0EA] sm:text-5xl">
-            {perfil?.nombre || 'Dering Salazar'}
-          </h1>
-
-          {perfil?.frase_diferenciadora && (
-            <p className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-xl leading-relaxed text-[#E6B766] italic sm:text-2xl">
-              “{perfil.frase_diferenciadora}”
-            </p>
-          )}
-
-          {perfil?.bio_corta && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B5AFA4]">
-              {perfil.bio_corta}
-            </p>
-          )}
-
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.12, ease: 'easeOut' }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            {renderCta(perfil?.cta_texto, perfil?.cta_link)}
-            <Link
-              to="/proyectos"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#E6B766]/60 bg-[#141414] px-5 py-3 text-sm font-medium text-[#E6B766] transition hover:bg-[#E6B766]/10"
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Columna izquierda: Propuesta de valor + CTAs */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, ease: EASE_EDITORIAL }}
+              className="mb-5 inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase"
             >
-              <span>Explorar proyectos</span>
-            </Link>
-          </motion.div>
-        </section>
-      </MotionSection>
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              <span>{eyebrowText}</span>
+            </motion.div>
 
-      <MotionSection delay={0.08}>
-        <section aria-labelledby="proyectos-destacados-heading">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#242424] pb-4">
-            <div>
-              <div className="mb-1 flex items-center gap-2 text-xs tracking-[0.2em] text-[#B5AFA4] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D33636]" aria-hidden="true" />
-                <span>Selección</span>
-              </div>
-              <h2
-                id="proyectos-destacados-heading"
-                className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#E6B766] sm:text-3xl"
-              >
-                Proyectos destacados
-              </h2>
-            </div>
-
-            <Link
-              to="/proyectos"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#E6B766] transition hover:underline"
+            <motion.h1
+              id="hero-heading"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, delay: 0.06, ease: EASE_EDITORIAL }}
+              className="text-[clamp(2.15rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)]"
             >
-              <span>Ver todos</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              {headline}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, delay: 0.12, ease: EASE_EDITORIAL }}
+              className="mt-6 max-w-[60ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg"
+            >
+              {subtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, delay: 0.18, ease: EASE_EDITORIAL }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              <ButtonLink to={getRoutePath(lang, 'contact')} variant="primary" size="lg" className="group">
+                <span>{t('hero.ctaPrimary')}</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </ButtonLink>
+
+              <ButtonLink to={getRoutePath(lang, 'projects')} variant="secondary" size="lg">
+                <span>{t('hero.ctaSecondary')}</span>
+              </ButtonLink>
+            </motion.div>
           </div>
 
-          {loadingProy ? (
-            <LoadingState label="Cargando proyectos destacados..." />
+          {/* Columna derecha: Señal de credibilidad verificable above-the-fold */}
+          <motion.aside
+            aria-label={t('hero.evidenceHeader')}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.base, delay: 0.22, ease: EASE_EDITORIAL }}
+            className="lg:col-span-5"
+          >
+            <Card padding="none" className="divide-y divide-[var(--border)]">
+              <div className="flex items-center justify-between px-5 py-3.5">
+                <span className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                  {t('hero.evidenceHeader')}
+                </span>
+                <ShieldCheck className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
+              </div>
+
+              {/* Bloque 1: Certificación o formación real */}
+              <div className="p-5">
+                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <Award className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
+                  <span>{t('hero.evidenceCertLabel')}</span>
+                </div>
+
+                {loadingData ? (
+                  <div className="space-y-2 py-1">
+                    <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    <div className="h-3 w-1/2 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                  </div>
+                ) : credencialDestacada ? (
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                      {credencialDestacada.titulo}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                      {credencialDestacada.institucion}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                      {(credencialDestacada.fecha_inicio || credencialDestacada.fecha_fin) && (
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                          {formatRangoFechas(
+                            credencialDestacada.fecha_inicio,
+                            credencialDestacada.fecha_fin,
+                            lang
+                          )}
+                        </span>
+                      )}
+                      {credencialDestacada.credencial_url && (
+                        <a
+                          href={credencialDestacada.credencial_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
+                        >
+                          <span>{t('hero.evidenceVerify')}</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                    {t('hero.evidenceNoCert')}
+                  </p>
+                )}
+              </div>
+
+              {/* Bloque 2: Caso destacado real */}
+              <div className="p-5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                    {t('hero.evidenceProjectLabel')}
+                  </span>
+                  {casoDestacado?.categoria && (
+                    <Badge variant="accent">{casoDestacado.categoria}</Badge>
+                  )}
+                </div>
+
+                {loadingData ? (
+                  <div className="space-y-2 py-1">
+                    <div className="h-4 w-4/5 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    <div className="h-3 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                  </div>
+                ) : casoDestacado ? (
+                  <div>
+                    <Link
+                      to={getRoutePath(lang, 'projects', { slug: casoDestacado.slug })}
+                      className="text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+                    >
+                      {casoDestacado.titulo}
+                    </Link>
+
+                    {casoDestacado.tecnologias?.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {casoDestacado.tecnologias.slice(0, 3).map((tec) => (
+                          <Badge key={tec.id} variant="neutral">
+                            {tec.nombre}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-3">
+                      <Link
+                        to={getRoutePath(lang, 'projects', { slug: casoDestacado.slug })}
+                        className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
+                      >
+                        <span>{t('hero.evidenceViewCase')}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                    {t('hero.evidenceNoProject')}
+                  </p>
+                )}
+              </div>
+            </Card>
+          </motion.aside>
+        </div>
+      </section>
+
+      {/* PROYECTOS DESTACADOS */}
+      <Reveal>
+        <section aria-labelledby="proyectos-destacados-heading">
+          <SectionHeading
+            index="01 /"
+            eyebrow={featuredEyebrow}
+            title={t('home.featuredTitle')}
+            action={
+              <Link
+                to={getRoutePath(lang, 'projects')}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] transition-colors hover:underline"
+              >
+                <span>{t('home.viewAll')}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+
+          {loadingData ? (
+            <LoadingState label={t('states.loading')} />
           ) : errorProy ? (
-            <ErrorState message={errorProy} onRetry={() => loadFeatured()} />
+            <ErrorState message={errorProy} onRetry={() => loadHomeData()} />
           ) : proyectos.length === 0 ? (
-            <EmptyState
-              title="Aún no hay proyectos publicados"
-              description="Los casos de estudio aparecerán aquí en cuanto se publiquen desde el panel administrativo."
-            />
+            <EmptyState title={t('home.emptyTitle')} description={t('home.emptyDesc')} />
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {proyectos.map((proyecto) => (
-                <ProjectCard key={proyecto.id} proyecto={proyecto} />
+                <StaggerItem key={proyecto.id} className="flex">
+                  <ProjectCard proyecto={proyecto} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           )}
         </section>
-      </MotionSection>
+      </Reveal>
     </div>
   );
 }

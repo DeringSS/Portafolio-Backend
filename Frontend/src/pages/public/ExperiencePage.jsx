@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Briefcase, Calendar } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { getExperiencias } from '../../lib/api.js';
-import { formatRangoFechas, TIPO_EXPERIENCIA_LABELS } from '../../lib/format.js';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
-import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  PageHeader,
-} from '../../components/ui/StateViews.jsx';
+import { formatRangoFechas } from '../../lib/format.js';
+import { useCurrentLang } from '../../lib/routes.js';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { EASE_EDITORIAL, Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 export default function ExperiencePage() {
+  const { t } = useTranslation();
+  const lang = useCurrentLang();
   const [experiencias, setExperiencias] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -24,14 +27,14 @@ export default function ExperiencePage() {
       setExperiencias(Array.isArray(data) ? data : []);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'No se pudo cargar la experiencia');
+        setError(err.message || t('states.errorMessage'));
       }
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,7 +44,7 @@ export default function ExperiencePage() {
 
   const tiposDisponibles = useMemo(() => {
     const set = new Set(experiencias.map((e) => e.tipo).filter(Boolean));
-    return ['laboral', 'freelance', 'personal'].filter((t) => set.has(t));
+    return ['laboral', 'freelance', 'personal'].filter((item) => set.has(item));
   }, [experiencias]);
 
   const filtradas = useMemo(() => {
@@ -50,22 +53,21 @@ export default function ExperiencePage() {
   }, [experiencias, tipoActivo]);
 
   return (
-    <MotionSection>
-      <PageHeader
-        eyebrow="Trayectoria"
-        title="Experiencia"
-        subtitle="Proyectos profesionales, auditorías freelance y desarrollo técnico."
+    <Reveal>
+      <SectionHeading
+        as="h1"
+        index="01 /"
+        eyebrow={t('experience.eyebrow')}
+        title={t('experience.title')}
+        subtitle={t('experience.subtitle')}
       />
 
       {loading ? (
-        <LoadingState label="Cargando experiencia..." />
+        <LoadingState label={t('states.loading')} />
       ) : error ? (
         <ErrorState message={error} onRetry={() => loadExperiencias()} />
       ) : experiencias.length === 0 ? (
-        <EmptyState
-          title="Sin experiencias registradas"
-          description="La trayectoria profesional aparecerá aquí en cuanto se agreguen registros."
-        />
+        <EmptyState title={t('experience.emptyTitle')} description={t('experience.emptyDesc')} />
       ) : (
         <div className="space-y-8">
           {tiposDisponibles.length > 1 && (
@@ -73,100 +75,104 @@ export default function ExperiencePage() {
               <button
                 type="button"
                 onClick={() => setTipoActivo('todas')}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   tipoActivo === 'todas'
-                    ? 'bg-[#D33636] text-[#F3F0EA]'
-                    : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                Todas
+                {t('experience.all')}
               </button>
               {tiposDisponibles.map((tipo) => (
                 <button
                   key={tipo}
                   type="button"
                   onClick={() => setTipoActivo(tipo)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     tipoActivo === tipo
-                      ? 'bg-[#D33636] text-[#F3F0EA]'
-                      : 'border border-[#2A2A2A] bg-[#171717] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                      ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {TIPO_EXPERIENCIA_LABELS[tipo] || tipo}
+                  {t(`expTypes.${tipo}`, { defaultValue: tipo })}
                 </button>
               ))}
             </div>
           )}
 
-          <ol className="relative space-y-6 border-l border-[#2A2A2A] pl-6">
-            {filtradas.map((exp) => (
-              <li
+          <ol className="relative space-y-6 border-l border-[var(--border)] pl-6 sm:pl-8">
+            {filtradas.map((exp, idx) => (
+              <motion.li
                 key={exp.id}
-                className="relative rounded-xl border border-[#242424] bg-[#171717] p-6 transition hover:border-[#E6B766]/50"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(idx * 0.05, 0.2),
+                  ease: EASE_EDITORIAL,
+                }}
+                className="relative"
               >
                 <span
-                  className="absolute top-7 -left-[31px] flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#E6B766] bg-[#131313]"
+                  className="absolute top-7 -left-[29px] h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)] sm:-left-[37px]"
                   aria-hidden="true"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D33636]" />
-                </span>
+                />
 
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[#F3F0EA]">
-                      {exp.rol}
-                    </h2>
-                    <div className="mt-1 flex items-center gap-2 text-sm text-[#E6B766]">
-                      <Briefcase className="h-3.5 w-3.5 shrink-0" />
-                      <span>{exp.empresa_o_proyecto}</span>
+                <Card padding="md" className="space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                        {exp.rol}
+                      </h2>
+                      <div className="mt-1 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+                        <Briefcase className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                        <span>{exp.empresa_o_proyecto}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <Badge variant="accent">
+                        {t(`expTypes.${exp.tipo}`, { defaultValue: exp.tipo })}
+                      </Badge>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        {formatRangoFechas(exp.fecha_inicio, exp.fecha_fin, lang)}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#E6B766]/40 bg-[#1B1712] px-3 py-1 text-[11px] font-medium text-[#E6B766] uppercase">
-                      {TIPO_EXPERIENCIA_LABELS[exp.tipo] || exp.tipo}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#B5AFA4]">
-                      <Calendar className="h-3.5 w-3.5 text-[#D33636]" />
-                      {formatRangoFechas(exp.fecha_inicio, exp.fecha_fin)}
-                    </span>
-                  </div>
-                </div>
-
-                {exp.descripcion && (
-                  <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[#E2DDD4]">
-                    {exp.descripcion}
-                  </p>
-                )}
-
-                {exp.logros && (
-                  <div className="mt-4 rounded-lg border border-[#252525] bg-[#131313] p-4">
-                    <h3 className="mb-1.5 text-xs font-semibold tracking-wider text-[#E6B766] uppercase">
-                      Logros clave
-                    </h3>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-[#CFC9BE]">
-                      {exp.logros}
+                  {exp.descripcion && (
+                    <p className="max-w-[68ch] whitespace-pre-line text-sm leading-[1.65] text-[var(--text-secondary)]">
+                      {exp.descripcion}
                     </p>
-                  </div>
-                )}
+                  )}
 
-                {exp.tecnologias?.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {exp.tecnologias.map((tec) => (
-                      <span
-                        key={tec.id}
-                        className="rounded-md border border-[#2A2A2A] bg-[#131313] px-2.5 py-1 text-xs text-[#CFC9BE]"
-                      >
-                        {tec.nombre}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </li>
+                  {exp.logros && (
+                    <div className="border-l-2 border-[var(--accent)]/60 bg-[var(--surface-subtle)]/60 py-2.5 pr-4 pl-4 rounded-r-md">
+                      <h3 className="mb-1.5 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                        {t('experience.keyAchievements')}
+                      </h3>
+                      <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)]">
+                        {exp.logros}
+                      </p>
+                    </div>
+                  )}
+
+                  {exp.tecnologias?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3.5">
+                      {exp.tecnologias.map((tec) => (
+                        <Badge key={tec.id} variant="neutral">
+                          {tec.nombre}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </Card>
+              </motion.li>
             ))}
           </ol>
         </div>
       )}
-    </MotionSection>
+    </Reveal>
   );
 }

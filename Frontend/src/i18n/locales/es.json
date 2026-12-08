@@ -1,0 +1,250 @@
+{
+  "a11y": {
+    "skipToContent": "Ir al contenido principal",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú",
+    "mainNav": "Navegación principal",
+    "switchLanguage": "Cambiar idioma a inglés",
+    "toggleThemeToLight": "Cambiar a modo claro",
+    "toggleThemeToDark": "Cambiar a modo oscuro"
+  },
+  "theme": {
+    "dark": "Oscuro",
+    "light": "Claro",
+    "label": "Tema"
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "education": "Educación",
+    "contact": "Contacto",
+    "cv": "CV"
+  },
+  "footer": {
+    "tagline": "Análisis de vulnerabilidades, auditoría de aplicaciones y desarrollo seguro desde Costa Rica.",
+    "navigation": "Navegación",
+    "connect": "Canales directos",
+    "cvLink": "Descargar CV (PDF)",
+    "copyright": "Todos los derechos reservados."
+  },
+  "hero": {
+    "eyebrow": "Costa Rica · Analista de Vulnerabilidades",
+    "fallbackHeadline": "Identifico y mitigo vulnerabilidades antes de que comprometan tus sistemas.",
+    "fallbackSubtitle": "Estudiante de Ingeniería en TI especializado en evaluación de seguridad web, análisis de riesgo técnico y desarrollo seguro para equipos y clientes freelance.",
+    "ctaPrimary": "Solicitar una evaluación",
+    "ctaSecondary": "Ver proyectos",
+    "evidenceHeader": "Evidencia verificable",
+    "evidenceCertLabel": "Credencial / Formación",
+    "evidenceProjectLabel": "Caso destacado",
+    "evidenceVerify": "Verificar credencial",
+    "evidenceViewCase": "Ver caso completo",
+    "evidenceNoCert": "Aún no hay certificaciones o formación publicada en la base de datos.",
+    "evidenceNoProject": "Aún no hay proyectos publicados en la base de datos."
+  },
+  "home": {
+    "featuredEyebrow": "01 / Selección",
+    "featuredTitle": "Proyectos destacados",
+    "viewAll": "Ver todos",
+    "emptyTitle": "Aún no hay proyectos publicados",
+    "emptyDesc": "Los casos de estudio aparecerán aquí cuando se publiquen desde el panel administrativo."
+  },
+  "about": {
+    "eyebrow": "Perfil profesional",
+    "title": "Sobre mí",
+    "directLinks": "Canales directos",
+    "downloadCv": "Descargar CV (PDF)",
+    "sendMessage": "Solicitar una evaluación",
+    "emptyTitle": "Perfil no disponible",
+    "emptyDesc": "No se encontró información de perfil configurada.",
+    "bioPendingTitle": "Biografía pendiente",
+    "bioPendingDesc": "La biografía detallada aún no ha sido completada."
+  },
+  "projects": {
+    "eyebrow": "Casos de estudio",
+    "title": "Proyectos",
+    "subtitle": "Auditorías técnicas, herramientas y desarrollos orientados a seguridad defensiva y ofensiva.",
+    "searchPlaceholder": "Buscar por proyecto, categoría o tecnología...",
+    "searchLabel": "Buscar proyecto o tecnología",
+    "clearSearch": "Limpiar búsqueda",
+    "filters": "Filtros",
+    "categoryLabel": "Categoría",
+    "all": "Todas",
+    "technologiesLabel": "Tecnologías",
+    "multiSelectHint": "(selección múltiple)",
+    "clearFilters": "Limpiar filtros",
+    "done": "Listo",
+    "activeLabel": "Activos:",
+    "clearAll": "Quitar todo",
+    "countSingular": "proyecto",
+    "countPlural": "proyectos",
+    "emptyTitle": "Sin proyectos publicados",
+    "emptyDesc": "Aún no hay proyectos públicos registrados en el portafolio.",
+    "noMatchTitle": "Sin coincidencias",
+    "noMatchDesc": "No hay proyectos que coincidan con tu búsqueda o filtros seleccionados.",
+    "resetFilters": "Restablecer búsqueda y filtros",
+    "viewCase": "Ver caso completo",
+    "viewRepo": "Ver repositorio",
+    "viewDemo": "Ver demo en vivo",
+    "imageViewer": "Visor de imagen",
+    "closeImage": "Cerrar imagen",
+    "prevImage": "Imagen anterior",
+    "nextImage": "Imagen siguiente",
+    "backToProjects": "Volver a proyectos",
+    "notFoundTitle": "Proyecto no encontrado",
+    "notFoundDesc": "El proyecto solicitado no existe o aún no ha sido publicado.",
+    "stackHeading": "Stack y herramientas utilizadas",
+    "galleryHeading": "Galería de evidencias",
+    "solo": "Individual",
+    "team": "En equipo",
+    "sections": {
+      "descripcion": "Descripción general",
+      "problema": "Problema y superficie de ataque",
+      "solucion": "Metodología y solución",
+      "resultado": "Resultados e impacto",
+      "retos_tecnicos": "Retos técnicos"
+    }
+  },
+  "skills": {
+    "eyebrow": "Capacidades técnicas",
+    "title": "Habilidades",
+    "subtitle": "Competencias aplicadas en evaluación de vulnerabilidades, infraestructura y desarrollo seguro.",
+    "areaLabel": "Área",
+    "typeLabel": "Tipo",
+    "allAreas": "Todas",
+    "allTypes": "Todos",
+    "levelLabel": "Nivel",
+    "yearsSingular": "año",
+    "yearsPlural": "años",
+    "emptyTitle": "Sin habilidades registradas",
+    "emptyDesc": "Las habilidades aparecerán aquí cuando se publiquen desde el panel.",
+    "noMatch": "No hay habilidades registradas con esa combinación de Área y Tipo.",
+    "clearFilters": "Limpiar filtros"
+  },
+  "experience": {
+    "eyebrow": "Trayectoria",
+    "title": "Experiencia",
+    "subtitle": "Participación técnica, evaluaciones freelance y desarrollo profesional.",
+    "all": "Todas",
+    "keyAchievements": "Logros clave",
+    "emptyTitle": "Sin experiencias registradas",
+    "emptyDesc": "La trayectoria profesional aparecerá aquí en cuanto se agreguen registros."
+  },
+  "education": {
+    "eyebrow": "Formación y credenciales",
+    "title": "Educación y certificaciones",
+    "subtitle": "Formación académica y certificaciones técnicas verificables.",
+    "all": "Todos",
+    "verifyCredential": "Verificar credencial",
+    "emptyTitle": "Sin registros académicos",
+    "emptyDesc": "La educación y certificaciones aparecerán aquí cuando se publiquen."
+  },
+  "contact": {
+    "eyebrow": "Contacto profesional",
+    "title": "Solicitar una evaluación",
+    "subtitle": "¿Necesitas una evaluación de vulnerabilidades, revisión de seguridad web o apoyo técnico freelance?",
+    "nameLabel": "Nombre completo",
+    "namePlaceholder": "Tu nombre o empresa",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "nombre@empresa.com",
+    "messageLabel": "Alcance y detalles",
+    "messagePlaceholder": "Describe brevemente la aplicación, plataforma o evaluación que necesitas...",
+    "submit": "Enviar solicitud",
+    "sending": "Enviando...",
+    "success": "Mensaje enviado correctamente. Responderé a la brevedad.",
+    "channelsTitle": "Canales directos",
+    "channelsSubtitle": "También puedes escribir directamente por correo o revisar mis perfiles técnicos.",
+    "validation": {
+      "nameLength": "El nombre debe tener entre 2 y 100 caracteres.",
+      "emailInvalid": "Ingresa un correo electrónico válido.",
+      "messageLength": "El mensaje debe tener entre 10 y 2000 caracteres.",
+      "noHtml": "No se permiten caracteres HTML (< o >) en el formulario.",
+      "rateLimit": "Has enviado varios mensajes seguidos. Espera unos minutos antes de intentar de nuevo.",
+      "genericError": "No se pudo enviar el mensaje."
+    }
+  },
+  "states": {
+    "loading": "Cargando información...",
+    "loadingView": "Cargando vista...",
+    "errorTitle": "No se pudo cargar esta sección",
+    "errorMessage": "Ocurrió un error al consultar el servidor.",
+    "retry": "Reintentar",
+    "emptyTitle": "Sin elementos publicados",
+    "emptyDesc": "Aún no hay contenido disponible en esta sección."
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Página no encontrada",
+    "description": "La ruta solicitada no existe o fue movida.",
+    "backHome": "Volver al inicio"
+  },
+  "areas": {
+    "ciberseguridad": "Ciberseguridad",
+    "fullstack": "Full Stack",
+    "backend": "Backend",
+    "herramientas": "Herramientas",
+    "devops": "DevOps",
+    "base_datos": "Bases de datos",
+    "frontend": "Frontend",
+    "movil": "Móvil",
+    "ia": "IA",
+    "otros": "Otros"
+  },
+  "techTypes": {
+    "lenguaje": "Lenguaje",
+    "framework": "Framework",
+    "libreria": "Librería",
+    "base_datos": "Base de datos",
+    "herramienta": "Herramienta",
+    "plataforma": "Plataforma",
+    "otros": "Otros"
+  },
+  "expTypes": {
+    "laboral": "Laboral",
+    "freelance": "Freelance",
+    "personal": "Proyecto personal"
+  },
+  "eduTypes": {
+    "certificacion": "Certificación",
+    "educacion": "Educación"
+  },
+  "dates": {
+    "present": "Actualidad"
+  },
+  "seo": {
+    "home": {
+      "title": "Dering Salazar | Analista de Vulnerabilidades y Seguridad Web",
+      "description": "Evaluación de vulnerabilidades, auditoría de seguridad en aplicaciones web y desarrollo seguro desde Costa Rica."
+    },
+    "projects": {
+      "title": "Proyectos y Casos de Estudio | Dering Salazar",
+      "description": "Auditorías técnicas, herramientas de seguridad y proyectos full-stack orientados a defensa y mitigación."
+    },
+    "skills": {
+      "title": "Habilidades Técnicas | Dering Salazar",
+      "description": "Stack técnico, herramientas de ciberseguridad, lenguajes, frameworks y bases de datos."
+    },
+    "experience": {
+      "title": "Experiencia Profesional | Dering Salazar",
+      "description": "Trayectoria técnica en desarrollo seguro, análisis de vulnerabilidades y proyectos freelance."
+    },
+    "education": {
+      "title": "Educación y Certificaciones | Dering Salazar",
+      "description": "Formación universitaria en Ingeniería en TI y certificaciones técnicas verificables."
+    },
+    "about": {
+      "title": "Sobre mí | Dering Salazar",
+      "description": "Perfil profesional de Dering Salazar, estudiante de Ingeniería en TI y analista de vulnerabilidades."
+    },
+    "contact": {
+      "title": "Solicitar una Evaluación | Dering Salazar",
+      "description": "Contacto profesional para evaluaciones de vulnerabilidades, auditorías web o consultoría freelance."
+    },
+    "notFound": {
+      "title": "Página no encontrada | Dering Salazar",
+      "description": "La ruta solicitada no existe o fue movida."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,39 @@
       name="description"
       content="Portafolio profesional de ciberseguridad y análisis de vulnerabilidades."
     />
-    <meta name="theme-color" content="#131313" />
+    <meta name="theme-color" content="#0B0D10" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio_theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#FAFAFA');
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131313'/%3E%3Cpath d='M32 8L12 16v15c0 13.5 8.5 24.4 20 28 11.5-3.6 20-14.5 20-28V16L32 8z' fill='none' stroke='%23E6B766' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='31' r='5' fill='%23D33636'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D10'/%3E%3Cpath d='M32 10L14 17v14c0 12.5 7.8 22.8 18 26 10.2-3.2 18-13.5 18-26V17L32 10z' fill='none' stroke='%233B82F6' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23F1F5F9'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#131313] text-[#F3F0EA] antialiased">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

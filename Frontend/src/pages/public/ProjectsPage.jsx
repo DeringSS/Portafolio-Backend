@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getProyectos } from '../../lib/api.js';
-import { MotionSection } from '../../components/ui/MotionSection.jsx';
-import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
 import {
-  EmptyState,
-  ErrorState,
-  LoadingState,
-  PageHeader,
-} from '../../components/ui/StateViews.jsx';
+  DURATION,
+  EASE_EDITORIAL,
+  Reveal,
+} from '../../components/ui/MotionPrimitives.jsx';
+import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
+import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
+import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 function normalizeText(value) {
   return String(value || '')
@@ -19,6 +22,7 @@ function normalizeText(value) {
 }
 
 export default function ProjectsPage() {
+  const { t } = useTranslation();
   const [proyectos, setProyectos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -36,14 +40,14 @@ export default function ProjectsPage() {
       setProyectos(Array.isArray(data) ? data : []);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'No se pudieron cargar los proyectos');
+        setError(err.message || t('states.errorMessage'));
       }
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
       }
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,8 +63,8 @@ export default function ProjectsPage() {
   const tecnologiasDisponibles = useMemo(() => {
     const map = new Map();
     proyectos.forEach((p) => {
-      (p.tecnologias || []).forEach((t) => {
-        if (!map.has(t.id)) map.set(t.id, t);
+      (p.tecnologias || []).forEach((tec) => {
+        if (!map.has(tec.id)) map.set(tec.id, tec);
       });
     });
     return Array.from(map.values()).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -68,7 +72,7 @@ export default function ProjectsPage() {
 
   const techMap = useMemo(() => {
     const map = new Map();
-    tecnologiasDisponibles.forEach((t) => map.set(t.id, t));
+    tecnologiasDisponibles.forEach((tec) => map.set(tec.id, tec));
     return map;
   }, [tecnologiasDisponibles]);
 
@@ -92,13 +96,13 @@ export default function ProjectsPage() {
       if (!matchCat) return false;
 
       if (techsActivas.length > 0) {
-        const idsProyecto = new Set((p.tecnologias || []).map((t) => t.id));
+        const idsProyecto = new Set((p.tecnologias || []).map((tec) => tec.id));
         const matchAllTechs = techsActivas.every((id) => idsProyecto.has(id));
         if (!matchAllTechs) return false;
       }
 
       if (query) {
-        const techNames = (p.tecnologias || []).map((t) => t.nombre).join(' ');
+        const techNames = (p.tecnologias || []).map((tec) => tec.nombre).join(' ');
         const haystack = normalizeText(
           `${p.titulo} ${p.descripcion_corta} ${p.categoria} ${techNames}`
         );
@@ -114,47 +118,46 @@ export default function ProjectsPage() {
   const hayCualquierFiltro = cantidadFiltrosPanel > 0 || busqueda.trim() !== '';
 
   return (
-    <MotionSection>
-      <PageHeader
-        eyebrow="Casos de estudio"
-        title="Proyectos"
-        subtitle="Auditorías, herramientas y desarrollos enfocados en seguridad ofensiva y defensa."
+    <Reveal>
+      <SectionHeading
+        as="h1"
+        index="01 /"
+        eyebrow={t('projects.eyebrow')}
+        title={t('projects.title')}
+        subtitle={t('projects.subtitle')}
       />
 
       {loading ? (
-        <LoadingState label="Cargando proyectos..." />
+        <LoadingState label={t('states.loading')} />
       ) : error ? (
         <ErrorState message={error} onRetry={() => loadProyectos()} />
       ) : proyectos.length === 0 ? (
-        <EmptyState
-          title="Sin proyectos publicados"
-          description="Aún no hay proyectos públicos registrados en el portafolio."
-        />
+        <EmptyState title={t('projects.emptyTitle')} description={t('projects.emptyDesc')} />
       ) : (
         <div className="space-y-6">
-          {/* Barra compacta: Buscador + Botón Filtros + Contador */}
+          {/* Barra compacta: buscador + botón filtros + contador */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8E887E]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar proyecto o tecnología (ej. JWT, React, Blender)..."
-                aria-label="Buscar proyecto o tecnología"
-                className="w-full rounded-lg border border-[#262626] bg-[#171717] py-2.5 pr-9 pl-10 text-sm text-[#F3F0EA] placeholder-[#757068] transition focus:border-[#E6B766] focus:outline-none"
+                placeholder={t('projects.searchPlaceholder')}
+                aria-label={t('projects.searchLabel')}
+                className="h-10 w-full rounded-md border border-[var(--border)] bg-[var(--surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
               />
               {busqueda && (
                 <button
                   type="button"
                   onClick={() => setBusqueda('')}
-                  aria-label="Limpiar búsqueda"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#8E887E] transition hover:text-[#F3F0EA]"
+                  aria-label={t('projects.clearSearch')}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -164,24 +167,26 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setFiltrosAbiertos((prev) => !prev)}
                 aria-expanded={filtrosAbiertos}
-                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition ${
+                className={`inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors ${
                   filtrosAbiertos || cantidadFiltrosPanel > 0
-                    ? 'border-[#E6B766]/70 bg-[#1B1712] text-[#E6B766]'
-                    : 'border-[#262626] bg-[#171717] text-[#CFC9BE] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                    ? 'border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <SlidersHorizontal className="h-4 w-4" />
-                <span>Filtros</span>
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                <span>{t('projects.filters')}</span>
                 {cantidadFiltrosPanel > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D33636] px-1.5 text-[11px] font-semibold text-[#F3F0EA]">
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--cta-bg)] px-1.5 font-mono text-[11px] font-medium text-[var(--cta-text)]">
                     {cantidadFiltrosPanel}
                   </span>
                 )}
               </button>
 
-              <span className="text-xs whitespace-nowrap text-[#8E887E]">
+              <span className="font-mono text-xs whitespace-nowrap text-[var(--text-muted)] tabular-nums">
                 {proyectosFiltrados.length}{' '}
-                {proyectosFiltrados.length === 1 ? 'proyecto' : 'proyectos'}
+                {proyectosFiltrados.length === 1
+                  ? t('projects.countSingular')
+                  : t('projects.countPlural')}
               </span>
             </div>
           </div>
@@ -193,36 +198,36 @@ export default function ProjectsPage() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
                 className="overflow-hidden"
               >
-                <div className="space-y-4 rounded-xl border border-[#262626] bg-[#171717] p-5">
+                <Card padding="md" className="space-y-5">
                   {categorias.length > 0 && (
                     <div>
-                      <p className="mb-2.5 text-xs font-medium tracking-wider text-[#E6B766] uppercase">
-                        Categoría
+                      <p className="mb-2.5 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                        {t('projects.categoryLabel')}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() => setCategoriaActiva('todas')}
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                             categoriaActiva === 'todas'
-                              ? 'bg-[#D33636] text-[#F3F0EA]'
-                              : 'border border-[#2A2A2A] bg-[#131313] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                              : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                           }`}
                         >
-                          Todas
+                          {t('projects.all')}
                         </button>
                         {categorias.map((cat) => (
                           <button
                             key={cat}
                             type="button"
                             onClick={() => setCategoriaActiva(cat)}
-                            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                               categoriaActiva === cat
-                                ? 'bg-[#D33636] text-[#F3F0EA]'
-                                : 'border border-[#2A2A2A] bg-[#131313] text-[#B5AFA4] hover:border-[#E6B766]/50 hover:text-[#F3F0EA]'
+                                ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                                : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                             }`}
                           >
                             {cat}
@@ -233,9 +238,12 @@ export default function ProjectsPage() {
                   )}
 
                   {tecnologiasDisponibles.length > 0 && (
-                    <div className="border-t border-[#222222] pt-4">
-                      <p className="mb-2.5 text-xs font-medium tracking-wider text-[#E6B766] uppercase">
-                        Tecnologías <span className="text-[#8E887E] lowercase">(selección múltiple)</span>
+                    <div className="border-t border-[var(--border)] pt-4">
+                      <p className="mb-2.5 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                        {t('projects.technologiesLabel')}{' '}
+                        <span className="text-[var(--text-muted)] normal-case">
+                          {t('projects.multiSelectHint')}
+                        </span>
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {tecnologiasDisponibles.map((tec) => {
@@ -245,10 +253,10 @@ export default function ProjectsPage() {
                               key={tec.id}
                               type="button"
                               onClick={() => toggleTech(tec.id)}
-                              className={`rounded-md px-2.5 py-1 text-xs transition ${
+                              className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
                                 active
-                                  ? 'border border-[#E6B766] bg-[#E6B766]/15 text-[#E6B766]'
-                                  : 'border border-[#262626] bg-[#131313] text-[#B5AFA4] hover:border-[#3A3A3A] hover:text-[#F3F0EA]'
+                                  ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                                  : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                               }`}
                             >
                               {tec.nombre}
@@ -259,40 +267,40 @@ export default function ProjectsPage() {
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-[#222222] pt-3 text-xs">
+                  <div className="flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs">
                     <button
                       type="button"
                       onClick={limpiarTodo}
                       disabled={!hayCualquierFiltro}
-                      className="text-[#D33636] transition hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+                      className="font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] hover:underline disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      Limpiar filtros
+                      {t('projects.clearFilters')}
                     </button>
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() => setFiltrosAbiertos(false)}
-                      className="rounded-md border border-[#2C2C2C] bg-[#131313] px-3 py-1.5 text-[#F3F0EA] transition hover:border-[#E6B766]"
                     >
-                      Listo
-                    </button>
+                      {t('projects.done')}
+                    </Button>
                   </div>
-                </div>
+                </Card>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Chips activos removibles cuando hay filtros aplicados */}
+          {/* Chips activos removibles */}
           {cantidadFiltrosPanel > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[#8E887E]">Activos:</span>
+              <span className="font-mono text-[var(--text-muted)]">{t('projects.activeLabel')}</span>
               {categoriaActiva !== 'todas' && (
                 <button
                   type="button"
                   onClick={() => setCategoriaActiva('todas')}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#D33636]/50 bg-[#1F1414] px-3 py-1 text-[#F3F0EA] transition hover:border-[#D33636]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                 >
                   <span>{categoriaActiva}</span>
-                  <X className="h-3 w-3 text-[#D33636]" />
+                  <X className="h-3 w-3" aria-hidden="true" />
                 </button>
               )}
               {techsActivas.map((id) => {
@@ -303,19 +311,19 @@ export default function ProjectsPage() {
                     key={id}
                     type="button"
                     onClick={() => toggleTech(id)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E6B766]/50 bg-[#1B1712] px-2.5 py-1 text-[#E6B766] transition hover:border-[#E6B766]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[var(--text-primary)] transition-colors hover:border-[var(--text-muted)]"
                   >
                     <span>{tec.nombre}</span>
-                    <X className="h-3 w-3" />
+                    <X className="h-3 w-3 text-[var(--text-muted)]" aria-hidden="true" />
                   </button>
                 );
               })}
               <button
                 type="button"
                 onClick={limpiarTodo}
-                className="ml-1 text-[#B5AFA4] underline hover:text-[#F3F0EA]"
+                className="ml-1 text-[var(--text-secondary)] underline transition-colors hover:text-[var(--text-primary)]"
               >
-                Quitar todo
+                {t('projects.clearAll')}
               </button>
             </div>
           )}
@@ -323,27 +331,35 @@ export default function ProjectsPage() {
           {/* Resultados */}
           {proyectosFiltrados.length === 0 ? (
             <EmptyState
-              title="Sin coincidencias"
-              description="No hay proyectos que coincidan con tu búsqueda o filtros seleccionados."
+              title={t('projects.noMatchTitle')}
+              description={t('projects.noMatchDesc')}
               action={
-                <button
-                  type="button"
-                  onClick={limpiarTodo}
-                  className="mt-2 rounded-lg border border-[#E6B766]/60 px-4 py-2 text-xs font-medium text-[#E6B766] hover:bg-[#E6B766]/10"
-                >
-                  Restablecer búsqueda y filtros
-                </button>
+                <Button variant="secondary" size="sm" onClick={limpiarTodo} className="mt-2">
+                  {t('projects.resetFilters')}
+                </Button>
               }
             />
           ) : (
-            <div className="grid gap-6 md:grid-cols-2">
-              {proyectosFiltrados.map((proyecto) => (
-                <ProjectCard key={proyecto.id} proyecto={proyecto} />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {proyectosFiltrados.map((proyecto, idx) => (
+                <motion.div
+                  key={proyecto.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.24,
+                    delay: Math.min(idx * 0.035, 0.21),
+                    ease: EASE_EDITORIAL,
+                  }}
+                  className="flex"
+                >
+                  <ProjectCard proyecto={proyecto} />
+                </motion.div>
               ))}
             </div>
           )}
         </div>
       )}
-    </MotionSection>
+    </Reveal>
   );
 }
