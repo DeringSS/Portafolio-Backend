@@ -2,7 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import app from '../src/app.js';
+import { env } from '../src/config/env.js';
 import { supabase } from '../src/config/supabaseClient.js';
+import {
+  BUCKET_IMAGES,
+  BUCKET_CV,
+  extractStoragePath,
+  cleanupStorageUrls,
+  cleanupReplacedUrl,
+} from '../src/services/upload.services.js';
 import { validateImageFile, validatePdfFile } from '../src/utils/fileValidation.js';
 
 let server;
@@ -246,8 +254,8 @@ test('RLS anónimo bloquea escritura en todas las tablas núcleo y lectura de da
   const { data: mensajesAnon, error: errMsgs } = await supabase
     .from('mensaje_contacto')
     .select('id');
-  assert.equal(errMsgs, null);
-  assert.deepEqual(mensajesAnon, [], 'anon no debe leer mensajes privados');
+  assert.equal(errMsgs?.code, '42501', 'anon no debe tener permiso SELECT en mensaje_contacto');
+  assert.equal(mensajesAnon, null, 'anon no debe recibir mensajes privados');
 
   const { data: borradoresAnon, error: errBorr } = await supabase
     .from('proyecto')
@@ -278,4 +286,73 @@ test('Token JWT forjado o inválido es rechazado con 401 en rutas admin', async 
     });
     assert.equal(res.status, 401, `${method} ${path} con token falso devolvió ${res.status}`);
   }
+});
+
+test('Limpieza automática de Storage valida origen, bucket y rutas antes de eliminar', async () => {
+  const origin = new URL(env.supabaseUrl).origin;
+  const imgUrl1 = `${origin}/storage/v1/object/public/${BUCKET_IMAGES}/tecnologia/abc-123.png`;
+  const imgUrl2 = `${origin}/storage/v1/object/public/${BUCKET_IMAGES}/proyecto/mi%20foto.webp?v=1`;
+  const cvUrl = `${origin}/storage/v1/object/public/${BUCKET_CV}/cv/hoja.pdf`;
+
+  assert.equal(extractStoragePath(imgUrl1, BUCKET_IMAGES), 'tecnologia/abc-123.png');
+  assert.equal(extractStoragePath(imgUrl2, BUCKET_IMAGES), 'proyecto/mi foto.webp');
+  assert.equal(extractStoragePath(cvUrl, BUCKET_CV), 'cv/hoja.pdf');
+
+  assert.equal(extractStoragePath(imgUrl1, BUCKET_CV), null);
+  assert.equal(extractStoragePath('https://cdn.ejemplo.com/storage/v1/object/public/portfolio-images/a.png', BUCKET_IMAGES), null);
+  assert.equal(extractStoragePath(`${origin}/storage/v1/object/public/${BUCKET_IMAGES}/tecnologia/../secret.png`, BUCKET_IMAGES), null);
+  assert.equal(extractStoragePath(`${origin}/storage/v1/object/public/${BUCKET_IMAGES}/tecnologia/%2e%2e/secret.png`, BUCKET_IMAGES), null);
+  assert.equal(extractStoragePath('', BUCKET_IMAGES), null);
+  assert.equal(extractStoragePath(null, BUCKET_IMAGES), null);
+
+  const removedCalls = [];
+  const fakeClient = {
+    storage: {
+      from(bucket) {
+        return {
+          async remove(paths) {
+            removedCalls.push({ bucket, paths });
+            return { data: paths, error: null };
+          },
+        };
+      },
+    },
+  };
+
+  const deleted = await cleanupStorageUrls(fakeClient, BUCKET_IMAGES, [
+    imgUrl1,
+    imgUrl1,
+    imgUrl2,
+    'https://external.example.com/logo.png',
+    null,
+  ]);
+  assert.deepEqual(deleted, ['tecnologia/abc-123.png', 'proyecto/mi foto.webp']);
+  assert.deepEqual(removedCalls, [
+    {
+      bucket: BUCKET_IMAGES,
+      paths: ['tecnologia/abc-123.png', 'proyecto/mi foto.webp'],
+    },
+  ]);
+
+  const skippedSame = await cleanupReplacedUrl(fakeClient, BUCKET_IMAGES, imgUrl1, imgUrl1);
+  assert.deepEqual(skippedSame, []);
+  assert.equal(removedCalls.length, 1);
+
+  const cleared = await cleanupReplacedUrl(fakeClient, BUCKET_IMAGES, imgUrl1, null);
+  assert.deepEqual(cleared, ['tecnologia/abc-123.png']);
+  assert.equal(removedCalls.length, 2);
+
+  const failingClient = {
+    storage: {
+      from() {
+        return {
+          async remove() {
+            return { data: null, error: new Error('Storage temporalmente no disponible') };
+          },
+        };
+      },
+    },
+  };
+  const graceful = await cleanupStorageUrls(failingClient, BUCKET_IMAGES, [imgUrl1]);
+  assert.deepEqual(graceful, []);
 });

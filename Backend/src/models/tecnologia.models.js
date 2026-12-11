@@ -22,8 +22,8 @@ export async function getTecnologiasModel(filtros = {}) {
   return data;
 }
 
-export async function getTecnologiaByIdModel(id) {
-  const { data, error } = await supabase
+export async function getTecnologiaByIdModel(id, client = supabase) {
+  const { data, error } = await client
     .from('tecnologia')
     .select('*')
     .eq('id', id)
@@ -61,7 +61,7 @@ export async function deleteTecnologiaModel(supabaseClient, id) {
     .from('tecnologia')
     .delete()
     .eq('id', id)
-    .select('id')
+    .select('id, icono_url')
     .maybeSingle();
 
   if (error) throw error;

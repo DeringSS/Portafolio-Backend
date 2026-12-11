@@ -55,7 +55,7 @@ export async function deleteEducacionModel(supabaseClient, id) {
     .from('educacion_certificacion')
     .delete()
     .eq('id', id)
-    .select('id')
+    .select('id, logo_url')
     .maybeSingle();
 
   if (error) throw error;

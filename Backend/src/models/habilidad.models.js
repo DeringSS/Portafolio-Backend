@@ -22,8 +22,8 @@ export async function getHabilidadesModel(filtros = {}) {
   return data;
 }
 
-export async function getHabilidadByIdModel(id) {
-  const { data, error } = await supabase
+export async function getHabilidadByIdModel(id, client = supabase) {
+  const { data, error } = await client
     .from('habilidad')
     .select('*')
     .eq('id', id)
@@ -61,7 +61,7 @@ export async function deleteHabilidadModel(supabaseClient, id) {
     .from('habilidad')
     .delete()
     .eq('id', id)
-    .select('id')
+    .select('id, icono_url')
     .maybeSingle();
 
   if (error) throw error;

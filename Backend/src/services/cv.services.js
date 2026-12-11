@@ -8,21 +8,8 @@ import {
   deleteCvModel,
   syncPerfilCvUrlModel,
 } from '../models/cv.models.js';
-import { removeFileModel } from '../models/upload.models.js';
-import { BUCKET_CV } from './upload.services.js';
+import { BUCKET_CV, cleanupStorageUrls } from './upload.services.js';
 import { AppError } from '../utils/appError.js';
-
-function extraerStoragePath(archivoUrl, bucket) {
-  try {
-    const marker = `/storage/v1/object/public/${bucket}/`;
-    const idx = archivoUrl.indexOf(marker);
-    if (idx === -1) return null;
-    const rawPath = archivoUrl.slice(idx + marker.length).split('?')[0];
-    return decodeURIComponent(rawPath) || null;
-  } catch {
-    return null;
-  }
-}
 
 export async function getCvActivoService() {
   const cv = await getCvActivoModel();
@@ -73,14 +60,7 @@ export async function deleteCvService(supabaseClient, id) {
     await syncPerfilCvUrlModel(supabaseClient, null);
   }
 
-  const storagePath = extraerStoragePath(eliminado.archivo_url, BUCKET_CV);
-  if (storagePath) {
-    try {
-      await removeFileModel(supabaseClient, BUCKET_CV, storagePath);
-    } catch {
-      // No bloqueamos la eliminación del registro si el objeto ya no estaba en Storage
-    }
-  }
+  await cleanupStorageUrls(supabaseClient, BUCKET_CV, [eliminado.archivo_url]);
 
   return true;
 }

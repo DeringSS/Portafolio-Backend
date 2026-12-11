@@ -31,3 +31,14 @@ export async function removeFileModel(supabaseClient, bucket, path) {
   if (error) throw error;
   return true;
 }
+
+export async function removeFilesModel(supabaseClient, bucket, paths) {
+  const uniquePaths = [
+    ...new Set((paths || []).filter((p) => typeof p === 'string' && p.length > 0)),
+  ];
+  if (uniquePaths.length === 0) return false;
+
+  const { error } = await supabaseClient.storage.from(bucket).remove(uniquePaths);
+  if (error) throw error;
+  return true;
+}

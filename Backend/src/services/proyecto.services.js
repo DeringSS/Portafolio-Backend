@@ -9,10 +9,12 @@ import {
   deleteProyectoModel,
   getTecnologiasExistentesModel,
   replaceProyectoTecnologiasModel,
+  getProyectoImagenByIdModel,
   createProyectoImagenModel,
   updateProyectoImagenModel,
   deleteProyectoImagenModel,
 } from '../models/proyecto.models.js';
+import { BUCKET_IMAGES, cleanupReplacedUrl, cleanupStorageUrls } from './upload.services.js';
 import { AppError } from '../utils/appError.js';
 
 function normalizarProyecto(row) {
@@ -96,8 +98,14 @@ export async function updateProyectoService(supabaseClient, id, payload) {
       ? await validarTecnologiasExisten(supabaseClient, tecnologia_ids)
       : undefined;
 
-  if (cambios.fecha_inicio !== undefined || cambios.fecha_fin !== undefined) {
-    const actual = await getProyectoByIdModel(supabaseClient, id);
+  let actual = null;
+  if (
+    cambios.fecha_inicio !== undefined ||
+    cambios.fecha_fin !== undefined ||
+    cambios.og_image_url !== undefined ||
+    cambios.gif_demo_url !== undefined
+  ) {
+    actual = await getProyectoByIdModel(supabaseClient, id);
     if (!actual) {
       throw new AppError('Proyecto no encontrado', 404);
     }
@@ -125,15 +133,47 @@ export async function updateProyectoService(supabaseClient, id, payload) {
     await replaceProyectoTecnologiasModel(supabaseClient, id, idsValidados);
   }
 
+  if (actual && (cambios.og_image_url !== undefined || cambios.gif_demo_url !== undefined)) {
+    const nextOg =
+      cambios.og_image_url !== undefined ? cambios.og_image_url : actual.og_image_url;
+    const nextGif =
+      cambios.gif_demo_url !== undefined ? cambios.gif_demo_url : actual.gif_demo_url;
+    const activeUrls = new Set(
+      [nextOg, nextGif, ...(actual.proyecto_imagen || []).map((img) => img.url)].filter(Boolean)
+    );
+
+    const urlsToRemove = [];
+    if (cambios.og_image_url !== undefined && actual.og_image_url && !activeUrls.has(actual.og_image_url)) {
+      urlsToRemove.push(actual.og_image_url);
+    }
+    if (cambios.gif_demo_url !== undefined && actual.gif_demo_url && !activeUrls.has(actual.gif_demo_url)) {
+      urlsToRemove.push(actual.gif_demo_url);
+    }
+    await cleanupStorageUrls(supabaseClient, BUCKET_IMAGES, urlsToRemove);
+  }
+
   const completo = await getProyectoByIdModel(supabaseClient, id);
   return normalizarProyecto(completo);
 }
 
 export async function deleteProyectoService(supabaseClient, id) {
+  const actual = await getProyectoByIdModel(supabaseClient, id);
+  if (!actual) {
+    throw new AppError('Proyecto no encontrado', 404);
+  }
+
   const eliminado = await deleteProyectoModel(supabaseClient, id);
   if (!eliminado) {
     throw new AppError('Proyecto no encontrado', 404);
   }
+
+  const urlsToRemove = [
+    actual.og_image_url,
+    actual.gif_demo_url,
+    ...(actual.proyecto_imagen || []).map((img) => img.url),
+  ];
+  await cleanupStorageUrls(supabaseClient, BUCKET_IMAGES, urlsToRemove);
+
   return true;
 }
 
@@ -152,6 +192,11 @@ export async function updateProyectoImagenService(
   imagenId,
   cambios
 ) {
+  const anterior =
+    cambios.url !== undefined
+      ? await getProyectoImagenByIdModel(supabaseClient, proyectoId, imagenId)
+      : null;
+
   const actualizada = await updateProyectoImagenModel(
     supabaseClient,
     proyectoId,
@@ -161,6 +206,11 @@ export async function updateProyectoImagenService(
   if (!actualizada) {
     throw new AppError('Imagen no encontrada para este proyecto', 404);
   }
+
+  if (cambios.url !== undefined) {
+    await cleanupReplacedUrl(supabaseClient, BUCKET_IMAGES, anterior?.url, actualizada.url);
+  }
+
   return actualizada;
 }
 
@@ -169,5 +219,7 @@ export async function deleteProyectoImagenService(supabaseClient, proyectoId, im
   if (!eliminada) {
     throw new AppError('Imagen no encontrada para este proyecto', 404);
   }
+
+  await cleanupStorageUrls(supabaseClient, BUCKET_IMAGES, [eliminada.url]);
   return true;
 }

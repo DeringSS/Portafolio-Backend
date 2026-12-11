@@ -14,7 +14,7 @@ export async function getPerfilModel() {
 export async function getPerfilIdModel(supabaseClient) {
   const { data, error } = await supabaseClient
     .from('perfil')
-    .select('id')
+    .select('id, foto_url')
     .limit(1)
     .maybeSingle();
 

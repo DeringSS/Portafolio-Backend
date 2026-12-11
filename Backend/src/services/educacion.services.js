@@ -5,6 +5,7 @@ import {
   updateEducacionModel,
   deleteEducacionModel,
 } from '../models/educacion.models.js';
+import { BUCKET_IMAGES, cleanupReplacedUrl, cleanupStorageUrls } from './upload.services.js';
 import { AppError } from '../utils/appError.js';
 
 export async function getEducacionesService(tipo) {
@@ -24,8 +25,13 @@ export async function createEducacionService(supabaseClient, datos) {
 }
 
 export async function updateEducacionService(supabaseClient, id, cambios) {
-  if (cambios.fecha_inicio !== undefined || cambios.fecha_fin !== undefined) {
-    const actual = await getEducacionByIdModel(id, supabaseClient);
+  let actual = null;
+  if (
+    cambios.fecha_inicio !== undefined ||
+    cambios.fecha_fin !== undefined ||
+    cambios.logo_url !== undefined
+  ) {
+    actual = await getEducacionByIdModel(id, supabaseClient);
     if (!actual) {
       throw new AppError('Registro de educación no encontrado', 404);
     }
@@ -41,6 +47,11 @@ export async function updateEducacionService(supabaseClient, id, cambios) {
   if (!actualizado) {
     throw new AppError('Registro de educación no encontrado', 404);
   }
+
+  if (cambios.logo_url !== undefined) {
+    await cleanupReplacedUrl(supabaseClient, BUCKET_IMAGES, actual.logo_url, actualizado.logo_url);
+  }
+
   return actualizado;
 }
 
@@ -49,5 +60,7 @@ export async function deleteEducacionService(supabaseClient, id) {
   if (!eliminado) {
     throw new AppError('Registro de educación no encontrado', 404);
   }
+
+  await cleanupStorageUrls(supabaseClient, BUCKET_IMAGES, [eliminado.logo_url]);
   return true;
 }

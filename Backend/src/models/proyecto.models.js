@@ -183,6 +183,18 @@ export async function replaceProyectoTecnologiasModel(
   return rows;
 }
 
+export async function getProyectoImagenByIdModel(supabaseClient, proyectoId, imagenId) {
+  const { data, error } = await supabaseClient
+    .from('proyecto_imagen')
+    .select('id, proyecto_id, url')
+    .eq('id', imagenId)
+    .eq('proyecto_id', proyectoId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
 export async function createProyectoImagenModel(supabaseClient, proyectoId, datos) {
   const { data, error } = await supabaseClient
     .from('proyecto_imagen')
@@ -218,7 +230,7 @@ export async function deleteProyectoImagenModel(supabaseClient, proyectoId, imag
     .delete()
     .eq('id', imagenId)
     .eq('proyecto_id', proyectoId)
-    .select('id')
+    .select('id, url')
     .maybeSingle();
 
   if (error) throw error;
