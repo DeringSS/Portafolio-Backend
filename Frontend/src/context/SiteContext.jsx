@@ -14,21 +14,23 @@ export function SiteProvider({ children }) {
     setError(null);
 
     try {
-      const [perfilRes, cvRes] = await Promise.allSettled([
-        getPerfil(signal),
-        getCvActivo(signal),
-      ]);
+      const perfilData = await getPerfil(signal);
+      setPerfil(perfilData);
 
-      if (perfilRes.status === 'fulfilled') {
-        setPerfil(perfilRes.value);
-      } else if (perfilRes.reason?.name !== 'AbortError') {
-        setError(perfilRes.reason?.message || 'No se pudo cargar el perfil');
-      }
-
-      if (cvRes.status === 'fulfilled') {
-        setCvActivo(cvRes.value);
+      if (perfilData?.cv_url_activo) {
+        try {
+          const cvData = await getCvActivo(signal);
+          setCvActivo(cvData);
+        } catch (cvErr) {
+          if (cvErr.name === 'AbortError') throw cvErr;
+          setCvActivo(null);
+        }
       } else {
         setCvActivo(null);
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        setError(err.message || 'No se pudo cargar el perfil');
       }
     } finally {
       if (!signal?.aborted) {

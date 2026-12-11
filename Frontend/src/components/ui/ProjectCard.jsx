@@ -22,6 +22,8 @@ export function ProjectCard({ proyecto }) {
           <img
             src={portada}
             alt={proyecto.titulo}
+            width={640}
+            height={360}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

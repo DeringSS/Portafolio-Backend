@@ -5,6 +5,7 @@ export async function uploadFileModel(supabaseClient, bucket, path, buffer, cont
     .from(bucket)
     .upload(path, buffer, {
       contentType,
+      cacheControl: '31536000',
       upsert: false,
     });
 

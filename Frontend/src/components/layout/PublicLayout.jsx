@@ -81,7 +81,7 @@ export function PublicLayout() {
       <main
         id="contenido-principal"
         tabIndex={-1}
-        className="flex-1 focus:outline-none"
+        className="min-h-[75vh] flex-1 focus:outline-none"
       >
         <Container className="py-10 sm:py-14 lg:py-16">
           <AnimatePresence

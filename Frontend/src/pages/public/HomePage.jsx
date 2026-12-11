@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Award, ExternalLink, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
@@ -11,15 +10,13 @@ import { Badge } from '../../components/ui/Badge.jsx';
 import { ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import {
-  DURATION,
-  EASE_EDITORIAL,
   Reveal,
   StaggerContainer,
   StaggerItem,
 } from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
-import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
+import { EmptyState, ErrorState } from '../../components/ui/StateViews.jsx';
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -78,13 +75,11 @@ export default function HomePage() {
 
   const casoDestacado = proyectos[0] || null;
 
-  if (siteLoading && !perfil) {
-    return <LoadingState label={t('states.loading')} />;
-  }
-
   if (siteError && !perfil) {
     return <ErrorState message={siteError} onRetry={reload} />;
   }
+
+  const isHeroLoading = siteLoading && !perfil;
 
   const eyebrowText =
     lang === 'es' && perfil?.rol_titulo
@@ -107,52 +102,47 @@ export default function HomePage() {
     <div className="space-y-16 lg:space-y-24">
       {/* HERO */}
       <section aria-labelledby="hero-heading" className="border-b border-[var(--border)] pb-14 lg:pb-20">
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-          className="mb-8 h-px w-full origin-left bg-[var(--border-strong)]"
-          aria-hidden="true"
-        />
+        <div className="mb-8 h-px w-full bg-[var(--border-strong)]" aria-hidden="true" />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Columna izquierda: Propuesta de valor + CTAs */}
           <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: DURATION.base, ease: EASE_EDITORIAL }}
-              className="mb-5 inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase"
-            >
+            <div className="mb-5 flex min-h-[1.25rem] items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-              <span>{eyebrowText}</span>
-            </motion.div>
+              {isHeroLoading ? (
+                <span className="h-3.5 w-52 animate-pulse rounded bg-[var(--surface-subtle)]" />
+              ) : (
+                <span>{eyebrowText}</span>
+              )}
+            </div>
 
-            <motion.h1
+            <h1
               id="hero-heading"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: DURATION.base, delay: 0.06, ease: EASE_EDITORIAL }}
-              className="text-[clamp(2.15rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)]"
+              className="min-h-[6.5rem] text-[clamp(2.15rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)]"
             >
-              {headline}
-            </motion.h1>
+              {isHeroLoading ? (
+                <span className="block space-y-3 py-1" aria-hidden="true">
+                  <span className="block h-10 w-11/12 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                  <span className="block h-10 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                </span>
+              ) : (
+                headline
+              )}
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: DURATION.base, delay: 0.12, ease: EASE_EDITORIAL }}
-              className="mt-6 max-w-[60ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg"
-            >
-              {subtitle}
-            </motion.p>
+            <p className="mt-6 min-h-[5.5rem] max-w-[60ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg">
+              {isHeroLoading ? (
+                <span className="block space-y-2.5 py-1" aria-hidden="true">
+                  <span className="block h-4 w-full animate-pulse rounded bg-[var(--surface-subtle)]" />
+                  <span className="block h-4 w-5/6 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                  <span className="block h-4 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                </span>
+              ) : (
+                subtitle
+              )}
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: DURATION.base, delay: 0.18, ease: EASE_EDITORIAL }}
-              className="mt-8 flex flex-wrap items-center gap-3"
-            >
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink to={getRoutePath(lang, 'contact')} variant="primary" size="lg" className="group">
                 <span>{t('hero.ctaPrimary')}</span>
                 <ArrowRight
@@ -164,17 +154,11 @@ export default function HomePage() {
               <ButtonLink to={getRoutePath(lang, 'projects')} variant="secondary" size="lg">
                 <span>{t('hero.ctaSecondary')}</span>
               </ButtonLink>
-            </motion.div>
+            </div>
           </div>
 
           {/* Columna derecha: Señal de credibilidad verificable above-the-fold */}
-          <motion.aside
-            aria-label={t('hero.evidenceHeader')}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.base, delay: 0.22, ease: EASE_EDITORIAL }}
-            className="lg:col-span-5"
-          >
+          <aside aria-label={t('hero.evidenceHeader')} className="lg:col-span-5">
             <Card padding="none" className="divide-y divide-[var(--border)]">
               <div className="flex items-center justify-between px-5 py-3.5">
                 <span className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
@@ -190,47 +174,49 @@ export default function HomePage() {
                   <span>{t('hero.evidenceCertLabel')}</span>
                 </div>
 
-                {loadingData ? (
-                  <div className="space-y-2 py-1">
-                    <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                    <div className="h-3 w-1/2 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                  </div>
-                ) : credencialDestacada ? (
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
-                      {credencialDestacada.titulo}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                      {credencialDestacada.institucion}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                      {(credencialDestacada.fecha_inicio || credencialDestacada.fecha_fin) && (
-                        <span className="font-mono text-xs text-[var(--text-muted)]">
-                          {formatRangoFechas(
-                            credencialDestacada.fecha_inicio,
-                            credencialDestacada.fecha_fin,
-                            lang
-                          )}
-                        </span>
-                      )}
-                      {credencialDestacada.credencial_url && (
-                        <a
-                          href={credencialDestacada.credencial_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
-                        >
-                          <span>{t('hero.evidenceVerify')}</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      )}
+                <div className="min-h-[5.25rem]">
+                  {loadingData ? (
+                    <div className="space-y-2 py-1">
+                      <div className="h-4 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                      <div className="h-3 w-1/2 animate-pulse rounded bg-[var(--surface-subtle)]" />
                     </div>
-                  </div>
-                ) : (
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                    {t('hero.evidenceNoCert')}
-                  </p>
-                )}
+                  ) : credencialDestacada ? (
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">
+                        {credencialDestacada.titulo}
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                        {credencialDestacada.institucion}
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                        {(credencialDestacada.fecha_inicio || credencialDestacada.fecha_fin) && (
+                          <span className="font-mono text-xs text-[var(--text-muted)]">
+                            {formatRangoFechas(
+                              credencialDestacada.fecha_inicio,
+                              credencialDestacada.fecha_fin,
+                              lang
+                            )}
+                          </span>
+                        )}
+                        {credencialDestacada.credencial_url && (
+                          <a
+                            href={credencialDestacada.credencial_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
+                          >
+                            <span>{t('hero.evidenceVerify')}</span>
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                      {t('hero.evidenceNoCert')}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {/* Bloque 2: Caso destacado real */}
@@ -244,48 +230,50 @@ export default function HomePage() {
                   )}
                 </div>
 
-                {loadingData ? (
-                  <div className="space-y-2 py-1">
-                    <div className="h-4 w-4/5 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                    <div className="h-3 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                  </div>
-                ) : casoDestacado ? (
-                  <div>
-                    <Link
-                      to={getRoutePath(lang, 'projects', { slug: casoDestacado.slug })}
-                      className="text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
-                    >
-                      {casoDestacado.titulo}
-                    </Link>
-
-                    {casoDestacado.tecnologias?.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {casoDestacado.tecnologias.slice(0, 3).map((tec) => (
-                          <Badge key={tec.id} variant="neutral">
-                            {tec.nombre}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-3">
+                <div className="min-h-[6.5rem]">
+                  {loadingData ? (
+                    <div className="space-y-2 py-1">
+                      <div className="h-4 w-4/5 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                      <div className="h-3 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    </div>
+                  ) : casoDestacado ? (
+                    <div>
                       <Link
                         to={getRoutePath(lang, 'projects', { slug: casoDestacado.slug })}
-                        className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
+                        className="text-sm font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
                       >
-                        <span>{t('hero.evidenceViewCase')}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        {casoDestacado.titulo}
                       </Link>
+
+                      {casoDestacado.tecnologias?.length > 0 && (
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {casoDestacado.tecnologias.slice(0, 3).map((tec) => (
+                            <Badge key={tec.id} variant="neutral">
+                              {tec.nombre}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="mt-3">
+                        <Link
+                          to={getRoutePath(lang, 'projects', { slug: casoDestacado.slug })}
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-text)] hover:underline"
+                        >
+                          <span>{t('hero.evidenceViewCase')}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                ) : (
-                  <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                    {t('hero.evidenceNoProject')}
-                  </p>
-                )}
+                  ) : (
+                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                      {t('hero.evidenceNoProject')}
+                    </p>
+                  )}
+                </div>
               </div>
             </Card>
-          </motion.aside>
+          </aside>
         </div>
       </section>
 
@@ -308,7 +296,29 @@ export default function HomePage() {
           />
 
           {loadingData ? (
-            <LoadingState label={t('states.loading')} />
+            <div
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              aria-busy="true"
+              aria-label={t('states.loading')}
+            >
+              {[0, 1, 2].map((idx) => (
+                <Card key={idx} padding="none" className="flex flex-col overflow-hidden">
+                  <div className="aspect-video w-full animate-pulse border-b border-[var(--border)] bg-[var(--surface-subtle)]" />
+                  <div className="flex min-h-[13.5rem] flex-1 flex-col p-6">
+                    <div className="h-5 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    <div className="mt-3 space-y-2">
+                      <div className="h-3.5 w-full animate-pulse rounded bg-[var(--surface-subtle)]" />
+                      <div className="h-3.5 w-5/6 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                      <div className="h-3.5 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    </div>
+                    <div className="mt-4 flex gap-1.5">
+                      <div className="h-5 w-14 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                      <div className="h-5 w-16 animate-pulse rounded bg-[var(--surface-subtle)]" />
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
           ) : errorProy ? (
             <ErrorState message={errorProy} onRetry={() => loadHomeData()} />
           ) : proyectos.length === 0 ? (
