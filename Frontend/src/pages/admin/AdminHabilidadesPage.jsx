@@ -32,10 +32,10 @@ import {
 
 const EMPTY_FORM = {
   nombre: '',
-  categoria: 'ciberseguridad',
+  categoria: 'frontend',
   tipo: 'herramienta',
-  nivel: '4',
-  anos_uso: '1',
+  nivel: '',
+  anos_uso: '',
   orden: '0',
   icono_url: '',
 };

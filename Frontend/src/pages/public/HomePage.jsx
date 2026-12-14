@@ -81,9 +81,10 @@ export default function HomePage() {
 
   const isHeroLoading = siteLoading && !perfil;
 
+  const locationLabel = perfil?.ubicacion || 'Costa Rica';
   const eyebrowText =
     lang === 'es' && perfil?.rol_titulo
-      ? `Costa Rica · ${perfil.rol_titulo}`
+      ? `${locationLabel} · ${perfil.rol_titulo}`
       : t('hero.eyebrow');
 
   const headline =
@@ -182,12 +183,28 @@ export default function HomePage() {
                     </div>
                   ) : credencialDestacada ? (
                     <div>
-                      <p className="text-sm font-semibold text-[var(--text-primary)]">
-                        {credencialDestacada.titulo}
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-semibold text-[var(--text-primary)]">
+                          {credencialDestacada.titulo}
+                        </p>
+                        {credencialDestacada.estado && (
+                          <Badge
+                            variant={credencialDestacada.estado === 'en_curso' ? 'accent' : 'neutral'}
+                          >
+                            {t(`eduStates.${credencialDestacada.estado}`, {
+                              defaultValue: credencialDestacada.estado,
+                            })}
+                          </Badge>
+                        )}
+                      </div>
                       <p className="mt-1 text-xs text-[var(--text-secondary)]">
                         {credencialDestacada.institucion}
                       </p>
+                      {credencialDestacada.nota_estado && (
+                        <p className="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                          {credencialDestacada.nota_estado}
+                        </p>
+                      )}
                       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                         {(credencialDestacada.fecha_inicio || credencialDestacada.fecha_fin) && (
                           <span className="font-mono text-xs text-[var(--text-muted)]">
@@ -226,7 +243,11 @@ export default function HomePage() {
                     {t('hero.evidenceProjectLabel')}
                   </span>
                   {casoDestacado?.categoria && (
-                    <Badge variant="accent">{casoDestacado.categoria}</Badge>
+                    <Badge variant="accent">
+                      {t(`projectCategories.${casoDestacado.categoria}`, {
+                        defaultValue: casoDestacado.categoria,
+                      })}
+                    </Badge>
                   )}
                 </div>
 

@@ -124,11 +124,21 @@ export default function EducationPage() {
                   className="flex w-full flex-col justify-between"
                 >
                   <div>
-                    <div className="mb-4 flex items-center justify-between gap-3">
-                      <Badge variant="accent">
-                        <Icono className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{t(`eduTypes.${item.tipo}`, { defaultValue: item.tipo })}</span>
-                      </Badge>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="accent">
+                          <Icono className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t(`eduTypes.${item.tipo}`, { defaultValue: item.tipo })}</span>
+                        </Badge>
+
+                        {item.estado && (
+                          <Badge
+                            variant={item.estado === 'en_curso' ? 'accent' : 'neutral'}
+                          >
+                            {t(`eduStates.${item.estado}`, { defaultValue: item.estado })}
+                          </Badge>
+                        )}
+                      </div>
 
                       {item.logo_url && (
                         <img
@@ -150,6 +160,12 @@ export default function EducationPage() {
                     <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                       {item.institucion}
                     </p>
+
+                    {item.nota_estado && (
+                      <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
+                        {item.nota_estado}
+                      </p>
+                    )}
 
                     {fechas && (
                       <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">

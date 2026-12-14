@@ -24,17 +24,17 @@
     "cv": "CV"
   },
   "footer": {
-    "tagline": "Análisis de vulnerabilidades, auditoría de aplicaciones y desarrollo seguro desde Costa Rica.",
+    "tagline": "Desarrollo web full stack, arquitecturas limpias y buenas prácticas de seguridad desde Costa Rica.",
     "navigation": "Navegación",
     "connect": "Canales directos",
     "cvLink": "Descargar CV (PDF)",
     "copyright": "Todos los derechos reservados."
   },
   "hero": {
-    "eyebrow": "Costa Rica · Analista de Vulnerabilidades",
-    "fallbackHeadline": "Identifico y mitigo vulnerabilidades antes de que comprometan tus sistemas.",
-    "fallbackSubtitle": "Estudiante de Ingeniería en TI especializado en evaluación de seguridad web, análisis de riesgo técnico y desarrollo seguro para equipos y clientes freelance.",
-    "ctaPrimary": "Solicitar una evaluación",
+    "eyebrow": "Costa Rica · Desarrollador Full Stack",
+    "fallbackHeadline": "Desarrollo soluciones web funcionales y seguras, de principio a fin.",
+    "fallbackSubtitle": "Estudiante de Ingeniería en Tecnologías de Información y desarrollador full stack junior enfocado en aplicaciones web claras, mantenibles y con buenas prácticas de seguridad.",
+    "ctaPrimary": "Contactar",
     "ctaSecondary": "Ver proyectos",
     "evidenceHeader": "Evidencia verificable",
     "evidenceCertLabel": "Credencial / Formación",
@@ -56,7 +56,7 @@
     "title": "Sobre mí",
     "directLinks": "Canales directos",
     "downloadCv": "Descargar CV (PDF)",
-    "sendMessage": "Solicitar una evaluación",
+    "sendMessage": "Enviar mensaje",
     "emptyTitle": "Perfil no disponible",
     "emptyDesc": "No se encontró información de perfil configurada.",
     "bioPendingTitle": "Biografía pendiente",
@@ -65,7 +65,7 @@
   "projects": {
     "eyebrow": "Casos de estudio",
     "title": "Proyectos",
-    "subtitle": "Auditorías técnicas, herramientas y desarrollos orientados a seguridad defensiva y ofensiva.",
+    "subtitle": "Proyectos web, plataformas académicas y desarrollo freelance con enfoque práctico.",
     "searchPlaceholder": "Buscar por proyecto, categoría o tecnología...",
     "searchLabel": "Buscar proyecto o tecnología",
     "clearSearch": "Limpiar búsqueda",
@@ -99,18 +99,20 @@
     "galleryHeading": "Galería de evidencias",
     "solo": "Individual",
     "team": "En equipo",
+    "clientLabel": "Cliente",
+    "roleLabel": "Rol",
     "sections": {
       "descripcion": "Descripción general",
-      "problema": "Problema y superficie de ataque",
-      "solucion": "Metodología y solución",
-      "resultado": "Resultados e impacto",
+      "problema": "Contexto y problema",
+      "solucion": "Solución implementada",
+      "resultado": "Resultados",
       "retos_tecnicos": "Retos técnicos"
     }
   },
   "skills": {
     "eyebrow": "Capacidades técnicas",
     "title": "Habilidades",
-    "subtitle": "Competencias aplicadas en evaluación de vulnerabilidades, infraestructura y desarrollo seguro.",
+    "subtitle": "Lenguajes, frameworks, bases de datos y herramientas aplicadas en desarrollo web y modelado 3D.",
     "areaLabel": "Área",
     "typeLabel": "Tipo",
     "allAreas": "Todas",
@@ -126,7 +128,7 @@
   "experience": {
     "eyebrow": "Trayectoria",
     "title": "Experiencia",
-    "subtitle": "Participación técnica, evaluaciones freelance y desarrollo profesional.",
+    "subtitle": "Experiencia en proyectos universitarios y trabajos freelance.",
     "all": "Todas",
     "keyAchievements": "Logros clave",
     "emptyTitle": "Sin experiencias registradas",
@@ -143,14 +145,14 @@
   },
   "contact": {
     "eyebrow": "Contacto profesional",
-    "title": "Solicitar una evaluación",
-    "subtitle": "¿Necesitas una evaluación de vulnerabilidades, revisión de seguridad web o apoyo técnico freelance?",
+    "title": "Contacto",
+    "subtitle": "¿Necesitas apoyo en desarrollo web full stack, frontend, backend o un proyecto freelance?",
     "nameLabel": "Nombre completo",
     "namePlaceholder": "Tu nombre o empresa",
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "nombre@empresa.com",
-    "messageLabel": "Alcance y detalles",
-    "messagePlaceholder": "Describe brevemente la aplicación, plataforma o evaluación que necesitas...",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Cuéntame brevemente sobre el proyecto, puesto o colaboración...",
     "submit": "Enviar solicitud",
     "sending": "Enviando...",
     "success": "Mensaje enviado correctamente. Responderé a la brevedad.",
@@ -181,13 +183,14 @@
     "backHome": "Volver al inicio"
   },
   "areas": {
-    "ciberseguridad": "Ciberseguridad",
-    "fullstack": "Full Stack",
+    "frontend": "Frontend",
     "backend": "Backend",
+    "fullstack": "Full Stack",
+    "base_datos": "Bases de datos",
+    "diseno_3d": "Diseño 3D",
     "herramientas": "Herramientas",
     "devops": "DevOps",
-    "base_datos": "Bases de datos",
-    "frontend": "Frontend",
+    "ciberseguridad": "Ciberseguridad",
     "movil": "Móvil",
     "ia": "IA",
     "otros": "Otros"
@@ -201,46 +204,56 @@
     "plataforma": "Plataforma",
     "otros": "Otros"
   },
+  "projectCategories": {
+    "Laboral": "Laboral",
+    "Freelance": "Freelance",
+    "Universidad": "Universidad"
+  },
   "expTypes": {
     "laboral": "Laboral",
     "freelance": "Freelance",
-    "personal": "Proyecto personal"
+    "universidad": "Universidad"
   },
   "eduTypes": {
     "certificacion": "Certificación",
     "educacion": "Educación"
+  },
+  "eduStates": {
+    "obtenido": "Obtenido",
+    "pendiente_titulacion": "Plan aprobado · título pendiente",
+    "en_curso": "En curso"
   },
   "dates": {
     "present": "Actualidad"
   },
   "seo": {
     "home": {
-      "title": "Dering Salazar | Analista de Vulnerabilidades y Seguridad Web",
-      "description": "Evaluación de vulnerabilidades, auditoría de seguridad en aplicaciones web y desarrollo seguro desde Costa Rica."
+      "title": "Dering Salazar | Desarrollador Full Stack",
+      "description": "Portafolio profesional de desarrollo web full stack junior desde Costa Rica."
     },
     "projects": {
-      "title": "Proyectos y Casos de Estudio | Dering Salazar",
-      "description": "Auditorías técnicas, herramientas de seguridad y proyectos full-stack orientados a defensa y mitigación."
+      "title": "Proyectos | Dering Salazar",
+      "description": "Proyectos web universitarios y freelance desarrollados en frontend, backend y modelado 3D."
     },
     "skills": {
       "title": "Habilidades Técnicas | Dering Salazar",
-      "description": "Stack técnico, herramientas de ciberseguridad, lenguajes, frameworks y bases de datos."
+      "description": "Stack técnico en frontend, backend, bases de datos, diseño 3D y herramientas."
     },
     "experience": {
-      "title": "Experiencia Profesional | Dering Salazar",
-      "description": "Trayectoria técnica en desarrollo seguro, análisis de vulnerabilidades y proyectos freelance."
+      "title": "Experiencia | Dering Salazar",
+      "description": "Experiencia en proyectos universitarios y colaboraciones freelance."
     },
     "education": {
       "title": "Educación y Certificaciones | Dering Salazar",
-      "description": "Formación universitaria en Ingeniería en TI y certificaciones técnicas verificables."
+      "description": "Formación académica en Ingeniería en Tecnologías de Información y educación técnica."
     },
     "about": {
       "title": "Sobre mí | Dering Salazar",
-      "description": "Perfil profesional de Dering Salazar, estudiante de Ingeniería en TI y analista de vulnerabilidades."
+      "description": "Perfil profesional de Dering Salazar, estudiante de Ingeniería en TI y desarrollador full stack junior."
     },
     "contact": {
-      "title": "Solicitar una Evaluación | Dering Salazar",
-      "description": "Contacto profesional para evaluaciones de vulnerabilidades, auditorías web o consultoría freelance."
+      "title": "Contacto | Dering Salazar",
+      "description": "Contacto profesional para oportunidades junior y proyectos de desarrollo web."
     },
     "notFound": {
       "title": "Página no encontrada | Dering Salazar",

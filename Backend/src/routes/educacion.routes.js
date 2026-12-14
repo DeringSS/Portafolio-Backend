@@ -3,9 +3,11 @@ import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
 import {
+  ESTADOS_EDUCACION,
   idParamSchema,
   nullableIsoDateSchema,
   nullableSafeUrlSchema,
+  nullableTextSchema,
 } from '../utils/validators.js';
 import {
   getEducacionesController,
@@ -31,6 +33,12 @@ const educacionBaseShape = {
   fecha_fin: nullableIsoDateSchema,
   credencial_url: nullableSafeUrlSchema,
   logo_url: nullableSafeUrlSchema,
+  estado: z
+    .enum(ESTADOS_EDUCACION, {
+      error: `estado debe ser uno de: ${ESTADOS_EDUCACION.join(', ')}`,
+    })
+    .optional(),
+  nota_estado: nullableTextSchema(300, 'nota_estado'),
   orden: z.coerce.number().int().min(0).max(9999).optional(),
 };
 
@@ -53,6 +61,8 @@ const updateEducacionSchema = z
     fecha_fin: nullableIsoDateSchema,
     credencial_url: nullableSafeUrlSchema,
     logo_url: nullableSafeUrlSchema,
+    estado: educacionBaseShape.estado,
+    nota_estado: nullableTextSchema(300, 'nota_estado'),
     orden: educacionBaseShape.orden,
   })
   .refine((data) => Object.keys(data).length > 0, {

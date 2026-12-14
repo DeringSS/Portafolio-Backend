@@ -12,6 +12,7 @@ import {
   updateProyecto,
   updateProyectoImagen,
 } from '../../lib/api.js';
+import { CATEGORIAS_PROYECTO } from '../../lib/format.js';
 import {
   adminPrimaryBtnClass,
   ConfirmDeleteModal,
@@ -32,10 +33,12 @@ import {
 const EMPTY_FORM = {
   titulo: '',
   slug: '',
-  categoria: 'Ciberseguridad',
+  categoria: 'Universidad',
+  cliente: '',
+  rol: '',
   estado: 'borrador',
   destacado: false,
-  tipo_equipo: 'solo',
+  tipo_equipo: '',
   tiempo_desarrollo: '',
   orden: '0',
   fecha_inicio: '',
@@ -136,10 +139,12 @@ export default function AdminProyectosPage() {
     setForm({
       titulo: p.titulo || '',
       slug: p.slug || '',
-      categoria: p.categoria || '',
+      categoria: p.categoria || 'Universidad',
+      cliente: p.cliente || '',
+      rol: p.rol || '',
       estado: p.estado || 'borrador',
       destacado: Boolean(p.destacado),
-      tipo_equipo: p.tipo_equipo || 'solo',
+      tipo_equipo: p.tipo_equipo || '',
       tiempo_desarrollo: p.tiempo_desarrollo || '',
       orden: p.orden ?? 0,
       fecha_inicio: p.fecha_inicio || '',
@@ -180,9 +185,11 @@ export default function AdminProyectosPage() {
         titulo: form.titulo.trim(),
         slug: form.slug.trim(),
         categoria: form.categoria.trim(),
+        cliente: form.cliente || null,
+        rol: form.rol || null,
         estado: form.estado,
         destacado: Boolean(form.destacado),
-        tipo_equipo: form.tipo_equipo,
+        tipo_equipo: form.tipo_equipo || null,
         tiempo_desarrollo: form.tiempo_desarrollo || null,
         orden: form.orden === '' ? 0 : Number(form.orden),
         fecha_inicio: form.fecha_inicio || null,
@@ -394,14 +401,18 @@ export default function AdminProyectosPage() {
 
             <div className="grid gap-4 sm:grid-cols-4">
               <FormField label="Categoría" required>
-                <input
-                  type="text"
+                <select
                   required
-                  maxLength={100}
                   value={form.categoria}
                   onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
-                  className={inputClass}
-                />
+                  className={selectClass}
+                >
+                  {CATEGORIAS_PROYECTO.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="Estado">
@@ -421,6 +432,7 @@ export default function AdminProyectosPage() {
                   onChange={(e) => setForm((p) => ({ ...p, tipo_equipo: e.target.value }))}
                   className={selectClass}
                 >
+                  <option value="">Sin especificar</option>
                   <option value="solo">Individual</option>
                   <option value="equipo">En equipo</option>
                 </select>
@@ -433,6 +445,30 @@ export default function AdminProyectosPage() {
                   max={9999}
                   value={form.orden}
                   onChange={(e) => setForm((p) => ({ ...p, orden: e.target.value }))}
+                  className={inputClass}
+                />
+              </FormField>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormField label="Cliente">
+                <input
+                  type="text"
+                  maxLength={200}
+                  value={form.cliente}
+                  onChange={(e) => setForm((p) => ({ ...p, cliente: e.target.value }))}
+                  placeholder="Ej. Municipalidad de Cañas"
+                  className={inputClass}
+                />
+              </FormField>
+
+              <FormField label="Mi rol">
+                <input
+                  type="text"
+                  maxLength={150}
+                  value={form.rol}
+                  onChange={(e) => setForm((p) => ({ ...p, rol: e.target.value }))}
+                  placeholder="Ej. Desarrollador Backend"
                   className={inputClass}
                 />
               </FormField>

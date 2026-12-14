@@ -26,26 +26,28 @@ export function formatRangoFechas(inicio, fin, lang = 'es') {
 }
 
 export const CATEGORIA_LABELS = {
-  ciberseguridad: 'Ciberseguridad',
-  fullstack: 'Full Stack',
+  frontend: 'Frontend',
   backend: 'Backend',
+  fullstack: 'Full Stack',
+  base_datos: 'Bases de datos',
+  diseno_3d: 'Diseño 3D',
   herramientas: 'Herramientas',
   devops: 'DevOps',
-  base_datos: 'Bases de datos',
-  frontend: 'Frontend',
+  ciberseguridad: 'Ciberseguridad',
   movil: 'Móvil',
   ia: 'IA',
   otros: 'Otros',
 };
 
 export const CATEGORIA_ORDER = [
-  'ciberseguridad',
-  'fullstack',
+  'frontend',
   'backend',
+  'fullstack',
+  'base_datos',
+  'diseno_3d',
   'herramientas',
   'devops',
-  'base_datos',
-  'frontend',
+  'ciberseguridad',
   'movil',
   'ia',
   'otros',
@@ -71,15 +73,23 @@ export const TIPO_TECNOLOGIA_ORDER = [
   'otros',
 ];
 
+export const CATEGORIAS_PROYECTO = ['Laboral', 'Freelance', 'Universidad'];
+
 export const TIPO_EXPERIENCIA_LABELS = {
   laboral: 'Laboral',
   freelance: 'Freelance',
-  personal: 'Proyecto personal',
+  universidad: 'Universidad',
 };
 
 export const TIPO_EDUCACION_LABELS = {
   certificacion: 'Certificación',
   educacion: 'Educación',
+};
+
+export const ESTADO_EDUCACION_LABELS = {
+  obtenido: 'Obtenido',
+  pendiente_titulacion: 'Plan aprobado · título pendiente',
+  en_curso: 'En curso',
 };
 
 export function getInitials(name = 'Dering Salazar') {

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getProyectos } from '../../lib/api.js';
+import { CATEGORIAS_PROYECTO } from '../../lib/format.js';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import {
@@ -57,7 +58,9 @@ export default function ProjectsPage() {
 
   const categorias = useMemo(() => {
     const set = new Set(proyectos.map((p) => p.categoria).filter(Boolean));
-    return Array.from(set);
+    const ordered = CATEGORIAS_PROYECTO.filter((c) => set.has(c));
+    const extras = Array.from(set).filter((c) => !CATEGORIAS_PROYECTO.includes(c));
+    return [...ordered, ...extras];
   }, [proyectos]);
 
   const tecnologiasDisponibles = useMemo(() => {
@@ -230,7 +233,7 @@ export default function ProjectsPage() {
                                 : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                             }`}
                           >
-                            {cat}
+                            {t(`projectCategories.${cat}`, { defaultValue: cat })}
                           </button>
                         ))}
                       </div>
@@ -299,7 +302,9 @@ export default function ProjectsPage() {
                   onClick={() => setCategoriaActiva('todas')}
                   className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                 >
-                  <span>{categoriaActiva}</span>
+                  <span>
+                    {t(`projectCategories.${categoriaActiva}`, { defaultValue: categoriaActiva })}
+                  </span>
                   <X className="h-3 w-3" aria-hidden="true" />
                 </button>
               )}

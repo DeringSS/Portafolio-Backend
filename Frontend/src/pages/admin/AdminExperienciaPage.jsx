@@ -30,7 +30,7 @@ import {
 const EMPTY_FORM = {
   empresa_o_proyecto: '',
   rol: '',
-  tipo: 'freelance',
+  tipo: 'universidad',
   fecha_inicio: '',
   fecha_fin: '',
   orden: '0',
@@ -205,7 +205,7 @@ export default function AdminExperienciaPage() {
               >
                 <option value="laboral">Laboral</option>
                 <option value="freelance">Freelance</option>
-                <option value="personal">Proyecto personal</option>
+                <option value="universidad">Universidad</option>
               </select>
             </FormField>
           </div>

@@ -16,6 +16,7 @@ import { ErrorState, LoadingState, PageHeader } from '../../components/ui/StateV
 const INITIAL_FORM = {
   nombre: '',
   rol_titulo: '',
+  ubicacion: '',
   frase_diferenciadora: '',
   bio_corta: '',
   bio_larga: '',
@@ -45,6 +46,7 @@ export default function AdminPerfilPage() {
       setForm({
         nombre: p.nombre || '',
         rol_titulo: p.rol_titulo || '',
+        ubicacion: p.ubicacion || '',
         frase_diferenciadora: p.frase_diferenciadora || '',
         bio_corta: p.bio_corta || '',
         bio_larga: p.bio_larga || '',
@@ -79,6 +81,7 @@ export default function AdminPerfilPage() {
       await updatePerfil(token, {
         nombre: form.nombre.trim(),
         rol_titulo: form.rol_titulo.trim(),
+        ubicacion: form.ubicacion || null,
         frase_diferenciadora: form.frase_diferenciadora || null,
         bio_corta: form.bio_corta || null,
         bio_larga: form.bio_larga || null,
@@ -124,7 +127,7 @@ export default function AdminPerfilPage() {
           onClose={() => setFeedback(null)}
         />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-3">
           <FormField label="Nombre" required>
             <input
               type="text"
@@ -141,6 +144,17 @@ export default function AdminPerfilPage() {
               required
               value={form.rol_titulo}
               onChange={(e) => setField('rol_titulo', e.target.value)}
+              className={inputClass}
+            />
+          </FormField>
+
+          <FormField label="Ubicación">
+            <input
+              type="text"
+              maxLength={150}
+              value={form.ubicacion}
+              onChange={(e) => setField('ubicacion', e.target.value)}
+              placeholder="Costa Rica"
               className={inputClass}
             />
           </FormField>

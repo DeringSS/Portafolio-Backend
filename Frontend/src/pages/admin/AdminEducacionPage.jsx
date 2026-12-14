@@ -7,7 +7,11 @@ import {
   getEducaciones,
   updateEducacion,
 } from '../../lib/api.js';
-import { formatRangoFechas, TIPO_EDUCACION_LABELS } from '../../lib/format.js';
+import {
+  ESTADO_EDUCACION_LABELS,
+  formatRangoFechas,
+  TIPO_EDUCACION_LABELS,
+} from '../../lib/format.js';
 import {
   adminPrimaryBtnClass,
   ConfirmDeleteModal,
@@ -26,9 +30,11 @@ import {
 } from '../../components/ui/StateViews.jsx';
 
 const EMPTY_FORM = {
-  tipo: 'certificacion',
+  tipo: 'educacion',
   institucion: '',
   titulo: '',
+  estado: 'obtenido',
+  nota_estado: '',
   fecha_inicio: '',
   fecha_fin: '',
   credencial_url: '',
@@ -81,6 +87,8 @@ export default function AdminEducacionPage() {
         tipo: form.tipo,
         institucion: form.institucion.trim(),
         titulo: form.titulo.trim(),
+        estado: form.estado,
+        nota_estado: form.nota_estado || null,
         fecha_inicio: form.fecha_inicio || null,
         fecha_fin: form.fecha_fin || null,
         credencial_url: form.credencial_url || null,
@@ -191,6 +199,31 @@ export default function AdminEducacionPage() {
             </FormField>
           </div>
 
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label="Estado académico" required>
+              <select
+                value={form.estado}
+                onChange={(e) => setForm((p) => ({ ...p, estado: e.target.value }))}
+                className={selectClass}
+              >
+                <option value="obtenido">Obtenido</option>
+                <option value="pendiente_titulacion">Plan aprobado · título pendiente</option>
+                <option value="en_curso">En curso</option>
+              </select>
+            </FormField>
+
+            <FormField label="Nota de estado / graduación">
+              <input
+                type="text"
+                maxLength={300}
+                value={form.nota_estado}
+                onChange={(e) => setForm((p) => ({ ...p, nota_estado: e.target.value }))}
+                placeholder="Ej. Inicio: 2024 · Graduación prevista en 2027"
+                className={inputClass}
+              />
+            </FormField>
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-4">
             <FormField label="Fecha inicio">
               <input
@@ -268,10 +301,15 @@ export default function AdminEducacionPage() {
                 className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="accent">
                       {TIPO_EDUCACION_LABELS[item.tipo] || item.tipo}
                     </Badge>
+                    {item.estado && (
+                      <Badge variant={item.estado === 'en_curso' ? 'accent' : 'neutral'}>
+                        {ESTADO_EDUCACION_LABELS[item.estado] || item.estado}
+                      </Badge>
+                    )}
                     <span className="font-mono text-xs text-[var(--text-muted)]">
                       {formatRangoFechas(item.fecha_inicio, item.fecha_fin)}
                     </span>
@@ -280,6 +318,11 @@ export default function AdminEducacionPage() {
                     {item.titulo}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">{item.institucion}</p>
+                  {item.nota_estado && (
+                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
+                      {item.nota_estado}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -292,6 +335,8 @@ export default function AdminEducacionPage() {
                         tipo: item.tipo,
                         institucion: item.institucion,
                         titulo: item.titulo,
+                        estado: item.estado || 'obtenido',
+                        nota_estado: item.nota_estado || '',
                         fecha_inicio: item.fecha_inicio || '',
                         fecha_fin: item.fecha_fin || '',
                         credencial_url: item.credencial_url || '',

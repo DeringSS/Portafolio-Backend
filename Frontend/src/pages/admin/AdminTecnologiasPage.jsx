@@ -32,7 +32,7 @@ import {
 
 const EMPTY_FORM = {
   nombre: '',
-  categoria: 'ciberseguridad',
+  categoria: 'frontend',
   tipo: 'herramienta',
   icono_url: '',
 };

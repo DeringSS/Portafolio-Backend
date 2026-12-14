@@ -82,12 +82,19 @@ export const AREAS_CLASIFICACION = [
   'fullstack',
   'devops',
   'base_datos',
+  'diseno_3d',
   'herramientas',
   'ciberseguridad',
   'movil',
   'ia',
   'otros',
 ];
+
+export const CATEGORIAS_PROYECTO = ['Laboral', 'Freelance', 'Universidad'];
+
+export const TIPOS_EXPERIENCIA = ['laboral', 'freelance', 'universidad'];
+
+export const ESTADOS_EDUCACION = ['obtenido', 'pendiente_titulacion', 'en_curso'];
 
 export const TIPOS_TECNOLOGIA = [
   'lenguaje',

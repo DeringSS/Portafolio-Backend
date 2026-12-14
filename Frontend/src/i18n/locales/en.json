@@ -24,17 +24,17 @@
     "cv": "Resume"
   },
   "footer": {
-    "tagline": "Vulnerability assessment, application security reviews, and secure engineering from Costa Rica.",
+    "tagline": "Full-stack web development, clean architecture, and security-minded engineering from Costa Rica.",
     "navigation": "Navigation",
     "connect": "Direct channels",
     "cvLink": "Download Resume (PDF)",
     "copyright": "All rights reserved."
   },
   "hero": {
-    "eyebrow": "Costa Rica · Vulnerability Analyst",
-    "fallbackHeadline": "I identify and mitigate security vulnerabilities before they impact your systems.",
-    "fallbackSubtitle": "IT Engineering student focused on web security assessments, technical risk analysis, and secure software delivery for teams and freelance clients.",
-    "ctaPrimary": "Request an assessment",
+    "eyebrow": "Costa Rica · Full-Stack Developer",
+    "fallbackHeadline": "I build functional, reliable, and secure web solutions from end to end.",
+    "fallbackSubtitle": "IT Engineering student and junior full-stack developer focused on maintainable web applications across frontend, backend, and 3D assets.",
+    "ctaPrimary": "Get in touch",
     "ctaSecondary": "View projects",
     "evidenceHeader": "Verifiable credentials",
     "evidenceCertLabel": "Credential / Education",
@@ -56,7 +56,7 @@
     "title": "About",
     "directLinks": "Direct channels",
     "downloadCv": "Download Resume (PDF)",
-    "sendMessage": "Request an assessment",
+    "sendMessage": "Send message",
     "emptyTitle": "Profile unavailable",
     "emptyDesc": "No profile information has been configured yet.",
     "bioPendingTitle": "Biography pending",
@@ -65,7 +65,7 @@
   "projects": {
     "eyebrow": "Case studies",
     "title": "Projects",
-    "subtitle": "Technical assessments, security tooling, and defensive/offensive engineering work.",
+    "subtitle": "Web applications, university engagements, and freelance engineering work.",
     "searchPlaceholder": "Search by project, category, or technology...",
     "searchLabel": "Search project or technology",
     "clearSearch": "Clear search",
@@ -99,18 +99,20 @@
     "galleryHeading": "Evidence gallery",
     "solo": "Solo",
     "team": "Team",
+    "clientLabel": "Client",
+    "roleLabel": "Role",
     "sections": {
       "descripcion": "Overview",
-      "problema": "Problem & attack surface",
-      "solucion": "Methodology & solution",
-      "resultado": "Results & impact",
+      "problema": "Context & problem",
+      "solucion": "Implemented solution",
+      "resultado": "Results",
       "retos_tecnicos": "Technical challenges"
     }
   },
   "skills": {
     "eyebrow": "Technical capabilities",
     "title": "Skills",
-    "subtitle": "Applied competencies in vulnerability assessment, infrastructure, and secure engineering.",
+    "subtitle": "Languages, frameworks, databases, and tooling used across web development and 3D modeling.",
     "areaLabel": "Area",
     "typeLabel": "Type",
     "allAreas": "All",
@@ -126,7 +128,7 @@
   "experience": {
     "eyebrow": "Track record",
     "title": "Experience",
-    "subtitle": "Technical engagements, freelance assessments, and engineering delivery.",
+    "subtitle": "Hands-on experience across university projects and freelance work.",
     "all": "All",
     "keyAchievements": "Key outcomes",
     "emptyTitle": "No experience records",
@@ -143,14 +145,14 @@
   },
   "contact": {
     "eyebrow": "Direct inquiry",
-    "title": "Request an assessment",
-    "subtitle": "Need a vulnerability assessment, web application security review, or freelance engineering support?",
+    "title": "Contact",
+    "subtitle": "Looking for support on a full-stack web application, frontend, backend, or freelance project?",
     "nameLabel": "Full name",
     "namePlaceholder": "Your name or company",
     "emailLabel": "Email address",
     "emailPlaceholder": "name@company.com",
-    "messageLabel": "Scope & details",
-    "messagePlaceholder": "Briefly describe the application, scope, or security assessment you need...",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Briefly describe the role, project, or collaboration you have in mind...",
     "submit": "Send inquiry",
     "sending": "Sending...",
     "success": "Message sent successfully. I will respond shortly.",
@@ -181,13 +183,14 @@
     "backHome": "Back to home"
   },
   "areas": {
-    "ciberseguridad": "Cybersecurity",
-    "fullstack": "Full Stack",
+    "frontend": "Frontend",
     "backend": "Backend",
+    "fullstack": "Full Stack",
+    "base_datos": "Databases",
+    "diseno_3d": "3D Design",
     "herramientas": "Tooling",
     "devops": "DevOps",
-    "base_datos": "Databases",
-    "frontend": "Frontend",
+    "ciberseguridad": "Cybersecurity",
     "movil": "Mobile",
     "ia": "AI",
     "otros": "Other"
@@ -201,46 +204,56 @@
     "plataforma": "Platform",
     "otros": "Other"
   },
+  "projectCategories": {
+    "Laboral": "Employment",
+    "Freelance": "Freelance",
+    "Universidad": "University"
+  },
   "expTypes": {
     "laboral": "Employment",
     "freelance": "Freelance",
-    "personal": "Personal project"
+    "universidad": "University"
   },
   "eduTypes": {
     "certificacion": "Certification",
     "educacion": "Education"
+  },
+  "eduStates": {
+    "obtenido": "Completed",
+    "pendiente_titulacion": "Coursework completed · degree pending",
+    "en_curso": "In progress"
   },
   "dates": {
     "present": "Present"
   },
   "seo": {
     "home": {
-      "title": "Dering Salazar | Vulnerability Analyst & AppSec",
-      "description": "Vulnerability assessments, web application security reviews, and secure software engineering from Costa Rica."
+      "title": "Dering Salazar | Full-Stack Developer",
+      "description": "Portfolio of Dering Salazar, junior full-stack web developer and IT Engineering student from Costa Rica."
     },
     "projects": {
-      "title": "Projects & Case Studies | Dering Salazar",
-      "description": "Technical security assessments, security tooling, and full-stack engineering case studies."
+      "title": "Projects | Dering Salazar",
+      "description": "University and freelance web engineering and 3D modeling projects."
     },
     "skills": {
       "title": "Technical Skills | Dering Salazar",
-      "description": "Technical stack across cybersecurity tooling, programming languages, frameworks, and databases."
+      "description": "Technical stack across frontend, backend, databases, 3D design, and tooling."
     },
     "experience": {
       "title": "Experience | Dering Salazar",
-      "description": "Track record across freelance assessments, engineering engagements, and security tooling."
+      "description": "Track record across university projects and freelance web development."
     },
     "education": {
       "title": "Education & Certifications | Dering Salazar",
-      "description": "IT Engineering background and verifiable technical credentials."
+      "description": "IT Engineering degree progress and technical education background."
     },
     "about": {
       "title": "About | Dering Salazar",
-      "description": "Professional background of Dering Salazar, IT Engineering student and vulnerability analyst."
+      "description": "Professional background of Dering Salazar, IT Engineering student and junior full-stack developer."
     },
     "contact": {
-      "title": "Request an Assessment | Dering Salazar",
-      "description": "Direct inquiry for vulnerability assessments, web security reviews, and freelance support."
+      "title": "Contact | Dering Salazar",
+      "description": "Direct inquiry for junior full-stack opportunities and web development projects."
     },
     "notFound": {
       "title": "Page Not Found | Dering Salazar",

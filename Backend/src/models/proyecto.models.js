@@ -4,6 +4,8 @@ const PROYECTO_COLUMNS = [
   'id',
   'slug',
   'categoria',
+  'cliente',
+  'rol',
   'titulo',
   'descripcion_corta',
   'descripcion',

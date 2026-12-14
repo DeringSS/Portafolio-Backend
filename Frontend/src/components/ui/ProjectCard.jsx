@@ -36,7 +36,9 @@ export function ProjectCard({ proyecto }) {
         {proyecto.categoria && (
           <div className="absolute top-3 left-3">
             <Badge variant="neutral" className="bg-[var(--bg)]/90 backdrop-blur-xs">
-              {proyecto.categoria}
+              {t(`projectCategories.${proyecto.categoria}`, {
+                defaultValue: proyecto.categoria,
+              })}
             </Badge>
           </div>
         )}
@@ -48,6 +50,12 @@ export function ProjectCard({ proyecto }) {
             {proyecto.titulo}
           </h3>
         </Link>
+
+        {(proyecto.rol || proyecto.cliente) && (
+          <p className="mt-1.5 font-mono text-xs text-[var(--accent-text)]">
+            {[proyecto.rol, proyecto.cliente].filter(Boolean).join(' · ')}
+          </p>
+        )}
 
         {proyecto.descripcion_corta && (
           <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">

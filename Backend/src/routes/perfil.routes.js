@@ -13,6 +13,7 @@ const updatePerfilSchema = z
   .object({
     nombre: z.string().trim().min(1, 'nombre no puede estar vacío').max(150).optional(),
     rol_titulo: z.string().trim().min(1, 'rol_titulo no puede estar vacío').max(150).optional(),
+    ubicacion: nullableTextSchema(150, 'ubicacion'),
     frase_diferenciadora: nullableTextSchema(300, 'frase_diferenciadora'),
     bio_corta: nullableTextSchema(600, 'bio_corta'),
     bio_larga: nullableTextSchema(5000, 'bio_larga'),

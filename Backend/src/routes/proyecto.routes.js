@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
 import {
+  CATEGORIAS_PROYECTO,
   idParamSchema,
   nullableIsoDateSchema,
   nullableSafeUrlSchema,
@@ -51,15 +52,19 @@ const booleanQuerySchema = z
   .transform((val) => val === 'true')
   .optional();
 
+const categoriaProyectoSchema = z.enum(CATEGORIAS_PROYECTO, {
+  error: `categoria debe ser una de: ${CATEGORIAS_PROYECTO.join(', ')}`,
+});
+
 const listPublicQuerySchema = z.object({
   destacado: booleanQuerySchema,
-  categoria: z.string().trim().min(1).max(100).optional(),
+  categoria: categoriaProyectoSchema.optional(),
 });
 
 const listAdminQuerySchema = z.object({
   estado: z.enum(ESTADOS_PROYECTO).optional(),
   destacado: booleanQuerySchema,
-  categoria: z.string().trim().min(1).max(100).optional(),
+  categoria: categoriaProyectoSchema.optional(),
 });
 
 const tecnologiaIdsSchema = z
@@ -70,7 +75,9 @@ const tecnologiaIdsSchema = z
 const createProyectoSchema = z
   .object({
     slug: slugSchema,
-    categoria: z.string().trim().min(1, 'categoria es requerida').max(100),
+    categoria: categoriaProyectoSchema,
+    cliente: nullableTextSchema(200, 'cliente'),
+    rol: nullableTextSchema(150, 'rol'),
     titulo: z.string().trim().min(1, 'titulo es requerido').max(200),
     descripcion_corta: z
       .string()
@@ -86,11 +93,15 @@ const createProyectoSchema = z
     demo_url: nullableSafeUrlSchema,
     gif_demo_url: nullableSafeUrlSchema,
     tiempo_desarrollo: nullableTextSchema(100, 'tiempo_desarrollo'),
-    tipo_equipo: z
-      .enum(TIPOS_EQUIPO, {
-        error: `tipo_equipo debe ser uno de: ${TIPOS_EQUIPO.join(', ')}`,
-      })
-      .optional(),
+    tipo_equipo: z.preprocess(
+      (val) => (val === '' ? null : val),
+      z
+        .enum(TIPOS_EQUIPO, {
+          error: `tipo_equipo debe ser uno de: ${TIPOS_EQUIPO.join(', ')}`,
+        })
+        .nullable()
+        .optional()
+    ),
     destacado: z.boolean().optional(),
     estado: z
       .enum(ESTADOS_PROYECTO, {
@@ -116,7 +127,9 @@ const createProyectoSchema = z
 const updateProyectoSchema = z
   .object({
     slug: slugSchema.optional(),
-    categoria: z.string().trim().min(1, 'categoria no puede estar vacía').max(100).optional(),
+    categoria: categoriaProyectoSchema.optional(),
+    cliente: nullableTextSchema(200, 'cliente'),
+    rol: nullableTextSchema(150, 'rol'),
     titulo: z.string().trim().min(1, 'titulo no puede estar vacío').max(200).optional(),
     descripcion_corta: z
       .string()
@@ -133,11 +146,7 @@ const updateProyectoSchema = z
     demo_url: nullableSafeUrlSchema,
     gif_demo_url: nullableSafeUrlSchema,
     tiempo_desarrollo: nullableTextSchema(100, 'tiempo_desarrollo'),
-    tipo_equipo: z
-      .enum(TIPOS_EQUIPO, {
-        error: `tipo_equipo debe ser uno de: ${TIPOS_EQUIPO.join(', ')}`,
-      })
-      .optional(),
+    tipo_equipo: createProyectoSchema.shape.tipo_equipo,
     destacado: z.boolean().optional(),
     estado: z
       .enum(ESTADOS_PROYECTO, {

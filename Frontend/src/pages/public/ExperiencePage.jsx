@@ -44,7 +44,7 @@ export default function ExperiencePage() {
 
   const tiposDisponibles = useMemo(() => {
     const set = new Set(experiencias.map((e) => e.tipo).filter(Boolean));
-    return ['laboral', 'freelance', 'personal'].filter((item) => set.has(item));
+    return ['laboral', 'freelance', 'universidad'].filter((item) => set.has(item));
   }, [experiencias]);
 
   const filtradas = useMemo(() => {

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { validate } from '../middleware/validate.middleware.js';
 import {
+  TIPOS_EXPERIENCIA,
   idParamSchema,
   isoDateSchema,
   nullableIsoDateSchema,
@@ -17,10 +18,10 @@ import {
   deleteExperienciaController,
 } from '../controllers/experiencia.controllers.js';
 
-const TIPOS_EXPERIENCIA = ['laboral', 'freelance', 'personal'];
-
 const listExperienciaQuerySchema = z.object({
-  tipo: z.enum(TIPOS_EXPERIENCIA).optional(),
+  tipo: z.enum(TIPOS_EXPERIENCIA, {
+    error: `tipo debe ser uno de: ${TIPOS_EXPERIENCIA.join(', ')}`,
+  }).optional(),
 });
 
 const tecnologiaIdsSchema = z

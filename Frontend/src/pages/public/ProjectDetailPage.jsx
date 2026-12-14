@@ -22,7 +22,7 @@ import { Card } from '../../components/ui/Card.jsx';
 import { DURATION, EASE_EDITORIAL, Reveal } from '../../components/ui/MotionPrimitives.jsx';
 import { ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
-const DEFAULT_TITLE = 'Dering Salazar | Analista de Vulnerabilidades';
+const DEFAULT_TITLE = 'Dering Salazar | Desarrollador Full Stack';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
@@ -189,7 +189,13 @@ export default function ProjectDetailPage() {
 
         <header className="space-y-5 border-b border-[var(--border)] pb-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
-            {proyecto.categoria && <Badge variant="accent">{proyecto.categoria}</Badge>}
+            {proyecto.categoria && (
+              <Badge variant="accent">
+                {t(`projectCategories.${proyecto.categoria}`, {
+                  defaultValue: proyecto.categoria,
+                })}
+              </Badge>
+            )}
             {rangoFechas && (
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
@@ -218,6 +224,27 @@ export default function ProjectDetailPage() {
             <p className="max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg">
               {proyecto.descripcion_corta}
             </p>
+          )}
+
+          {(proyecto.cliente || proyecto.rol) && (
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 font-mono text-xs text-[var(--text-secondary)]">
+              {proyecto.cliente && (
+                <div>
+                  <span className="text-[var(--text-muted)] uppercase">
+                    {t('projects.clientLabel')}:{' '}
+                  </span>
+                  <span className="text-[var(--text-primary)]">{proyecto.cliente}</span>
+                </div>
+              )}
+              {proyecto.rol && (
+                <div>
+                  <span className="text-[var(--text-muted)] uppercase">
+                    {t('projects.roleLabel')}:{' '}
+                  </span>
+                  <span className="text-[var(--text-primary)]">{proyecto.rol}</span>
+                </div>
+              )}
+            </div>
           )}
 
           {(proyecto.repo_url || proyecto.demo_url) && (

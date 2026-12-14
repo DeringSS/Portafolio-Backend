@@ -71,7 +71,9 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="text-base font-semibold text-[var(--text-primary)]">{nombre}</p>
-                <p className="font-mono text-xs text-[var(--text-muted)]">Costa Rica · UTC-6</p>
+                <p className="font-mono text-xs text-[var(--text-muted)]">
+                  {perfil.ubicacion || 'Costa Rica'} · UTC-6
+                </p>
               </div>
             </div>
 

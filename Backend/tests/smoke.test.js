@@ -145,6 +145,57 @@ test('Filtros por tipo y nuevas áreas en tecnologia y habilidad', async () => {
   }
 });
 
+test('Categorías Laboral/Freelance/Universidad, diseno_3d y estados educativos funcionan vía API', async () => {
+  const proyUniRes = await fetch(`${baseUrl}/api/proyecto?categoria=Universidad`);
+  assert.equal(proyUniRes.status, 200);
+  const proyUni = await proyUniRes.json();
+  assert.equal(proyUni.length, 2);
+
+  const proyFreeRes = await fetch(`${baseUrl}/api/proyecto?categoria=Freelance`);
+  assert.equal(proyFreeRes.status, 200);
+  const proyFree = await proyFreeRes.json();
+  assert.equal(proyFree.length, 1);
+
+  const proyLabRes = await fetch(`${baseUrl}/api/proyecto?categoria=Laboral`);
+  assert.equal(proyLabRes.status, 200);
+  assert.deepEqual(await proyLabRes.json(), []);
+
+  const proyInvRes = await fetch(`${baseUrl}/api/proyecto?categoria=Invalida`);
+  assert.equal(proyInvRes.status, 400);
+
+  const expUniRes = await fetch(`${baseUrl}/api/experiencia?tipo=universidad`);
+  assert.equal(expUniRes.status, 200);
+  assert.equal((await expUniRes.json()).length, 2);
+
+  const expFreeRes = await fetch(`${baseUrl}/api/experiencia?tipo=freelance`);
+  assert.equal(expFreeRes.status, 200);
+  assert.equal((await expFreeRes.json()).length, 1);
+
+  const expLabRes = await fetch(`${baseUrl}/api/experiencia?tipo=laboral`);
+  assert.equal(expLabRes.status, 200);
+  assert.deepEqual(await expLabRes.json(), []);
+
+  const expOldRes = await fetch(`${baseUrl}/api/experiencia?tipo=personal`);
+  assert.equal(expOldRes.status, 400);
+
+  const hab3dRes = await fetch(`${baseUrl}/api/habilidad?categoria=diseno_3d`);
+  assert.equal(hab3dRes.status, 200);
+  const hab3d = await hab3dRes.json();
+  assert.equal(hab3d.length, 1);
+  assert.equal(hab3d[0].nombre, 'Blender');
+  assert.equal(hab3d[0].nivel, null);
+  assert.equal(hab3d[0].anos_uso, null);
+
+  const eduRes = await fetch(`${baseUrl}/api/educacion`);
+  assert.equal(eduRes.status, 200);
+  const edu = await eduRes.json();
+  assert.equal(edu.length, 4);
+  assert.deepEqual(
+    edu.map((item) => item.estado),
+    ['obtenido', 'obtenido', 'pendiente_titulacion', 'en_curso']
+  );
+});
+
 test('RLS anónimo bloquea escritura en cv y en buckets de Storage', async () => {
   const { error: cvInsertErr } = await supabase
     .from('cv')
