@@ -31,7 +31,7 @@ Monorepo de mi portafolio profesional y su panel administrativo (CMS), construid
 | **Frontend** | React 19, Vite 6, Tailwind CSS v4, React Router v7, Framer Motion 12, i18next, Lucide React |
 | **Backend** | Node.js (ESM), Express 5, Supabase (`@supabase/supabase-js`), Zod v4, Helmet, CORS, Multer, Morgan, express-rate-limit |
 | **Base de datos y servicios** | PostgreSQL (Supabase + migraciones SQL + RLS), Supabase Auth & Storage, Resend (notificaciones por correo) |
-| **Despliegue** | Vercel (Frontend) + servidor Node.js (Backend) |
+| **Despliegue** | Vercel (Frontend) + Render (Backend) |
 
 ---
 
