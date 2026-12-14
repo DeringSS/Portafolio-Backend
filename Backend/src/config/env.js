@@ -3,6 +3,9 @@ import { z } from 'zod';
 
 const DEFAULT_DEV_ORIGINS = ['http://localhost:5173', 'http://localhost:3000'];
 
+const optionalEnvString = (schema) =>
+  z.preprocess((val) => (typeof val === 'string' && val.trim() === '' ? undefined : val), schema.optional());
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
@@ -20,6 +23,11 @@ const envSchema = z.object({
     .min(1, 'SUPABASE_ANON_KEY no puede estar vacía'),
   CORS_ORIGIN: z.string().optional(),
   TRUST_PROXY: z.string().optional(),
+  RESEND_API_KEY: optionalEnvString(z.string().trim().min(1)),
+  CONTACT_NOTIFY_EMAIL: optionalEnvString(
+    z.string().trim().email('CONTACT_NOTIFY_EMAIL debe ser un email válido')
+  ),
+  CONTACT_NOTIFY_FROM: optionalEnvString(z.string().trim().min(3).max(200)),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -88,4 +96,7 @@ export const env = {
   supabaseAnonKey: data.SUPABASE_ANON_KEY,
   allowedOrigins: parseCorsOrigins(data.CORS_ORIGIN, data.NODE_ENV),
   trustProxy: parseTrustProxy(data.TRUST_PROXY, data.NODE_ENV),
+  resendApiKey: data.RESEND_API_KEY || null,
+  contactNotifyEmail: data.CONTACT_NOTIFY_EMAIL || null,
+  contactNotifyFrom: data.CONTACT_NOTIFY_FROM || 'Portafolio <onboarding@resend.dev>',
 };

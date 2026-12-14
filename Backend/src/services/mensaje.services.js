@@ -5,6 +5,7 @@ import {
   updateMensajeModel,
   deleteMensajeModel,
 } from '../models/mensaje.models.js';
+import { notifyNewContactMessage } from './notification.services.js';
 import { AppError } from '../utils/appError.js';
 
 const MENSAJE_CONFIRMACION = 'Mensaje enviado correctamente';
@@ -16,6 +17,12 @@ export async function createMensajePublicoService(payload) {
   }
 
   await createMensajePublicoModel({
+    nombre: payload.nombre,
+    email: payload.email,
+    mensaje: payload.mensaje,
+  });
+
+  await notifyNewContactMessage({
     nombre: payload.nombre,
     email: payload.email,
     mensaje: payload.mensaje,

@@ -4,7 +4,6 @@ node_modules/
 # Variables de entorno (¡muy importante, nunca subir credenciales!)
 .env
 .env.*
-!.env.example
 
 # Supabase
 supabase/.temp/

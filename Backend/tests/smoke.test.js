@@ -11,6 +11,7 @@ import {
   cleanupStorageUrls,
   cleanupReplacedUrl,
 } from '../src/services/upload.services.js';
+import { escapeHtml, notifyNewContactMessage } from '../src/services/notification.services.js';
 import { validateImageFile, validatePdfFile } from '../src/utils/fileValidation.js';
 
 let server;
@@ -406,4 +407,76 @@ test('Limpieza automática de Storage valida origen, bucket y rutas antes de eli
   };
   const graceful = await cleanupStorageUrls(failingClient, BUCKET_IMAGES, [imgUrl1]);
   assert.deepEqual(graceful, []);
+});
+
+test('Notificación de contacto por Resend valida configuración, escapa HTML y maneja errores sin romper', async () => {
+  assert.equal(escapeHtml('<script>"alert\'&</script>'), '&lt;script&gt;&quot;alert&#39;&amp;&lt;/script&gt;');
+
+  let called = false;
+  const skipped = await notifyNewContactMessage(
+    { nombre: 'Ana', email: 'ana@ejemplo.com', mensaje: 'Hola desde el formulario' },
+    {
+      apiKey: null,
+      to: 'dest@ejemplo.com',
+      fetchImpl: async () => {
+        called = true;
+        return { ok: true, status: 200 };
+      },
+    }
+  );
+  assert.deepEqual(skipped, { sent: false, reason: 'not_configured' });
+  assert.equal(called, false);
+
+  const requests = [];
+  const okResult = await notifyNewContactMessage(
+    {
+      nombre: 'Ana\r\nInyectada <b\u003e',
+      email: 'ana@ejemplo.com',
+      mensaje: 'Hola <script>xss()</script>\nSegunda línea',
+    },
+    {
+      apiKey: 're_test_key',
+      to: 'dering@ejemplo.com',
+      from: 'Portafolio <onboarding@resend.dev>',
+      fetchImpl: async (url, init) => {
+        requests.push({ url, init });
+        return { ok: true, status: 200 };
+      },
+    }
+  );
+  assert.deepEqual(okResult, { sent: true });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, 'https://api.resend.com/emails');
+  assert.equal(requests[0].init.method, 'POST');
+  assert.equal(requests[0].init.headers.Authorization, 'Bearer re_test_key');
+
+  const sentBody = JSON.parse(requests[0].init.body);
+  assert.equal(sentBody.from, 'Portafolio <onboarding@resend.dev>');
+  assert.deepEqual(sentBody.to, ['dering@ejemplo.com']);
+  assert.equal(sentBody.reply_to, 'ana@ejemplo.com');
+  assert.ok(!/[\r\n]/.test(sentBody.subject));
+  assert.ok(sentBody.html.includes('&lt;script&gt;xss()&lt;/script&gt;<br />Segunda línea'));
+  assert.ok(!sentBody.html.includes('<script>'));
+
+  const httpErrResult = await notifyNewContactMessage(
+    { nombre: 'Ana', email: 'ana@ejemplo.com', mensaje: 'Prueba error HTTP' },
+    {
+      apiKey: 're_test_key',
+      to: 'dering@ejemplo.com',
+      fetchImpl: async () => ({ ok: false, status: 500 }),
+    }
+  );
+  assert.deepEqual(httpErrResult, { sent: false, status: 500 });
+
+  const netErrResult = await notifyNewContactMessage(
+    { nombre: 'Ana', email: 'ana@ejemplo.com', mensaje: 'Prueba error red' },
+    {
+      apiKey: 're_test_key',
+      to: 'dering@ejemplo.com',
+      fetchImpl: async () => {
+        throw new Error('Timeout');
+      },
+    }
+  );
+  assert.deepEqual(netErrResult, { sent: false, reason: 'network_error' });
 });
