@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Lock, Moon, ShieldAlert, Sun } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
+import { Logo } from '../../components/Logo.jsx';
 import { adminPrimaryBtnClass, inputClass } from '../../components/admin/AdminUi.jsx';
 
 export default function AdminLoginPage() {
@@ -41,12 +42,13 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
-      <div className="w-full max-w-md space-y-6">
+    <div className="relative isolate flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
+      <div className="page-atmosphere pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+      <div className="relative z-10 w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--gold-text)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Volver al portafolio</span>
@@ -57,7 +59,7 @@ export default function AdminLoginPage() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-pressed={isDark}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -67,20 +69,26 @@ export default function AdminLoginPage() {
           </button>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-8">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent-text)]">
-              <Lock className="h-4 w-4" aria-hidden="true" />
+        <div className="card-elevated card-evidence-glow overflow-hidden rounded-lg border border-[var(--gold-border)]">
+          <div
+            className="h-[3px] w-full bg-gradient-to-r from-[var(--gold-bright)] via-[var(--gold)] to-[var(--accent)]"
+            aria-hidden="true"
+          />
+          <div className="p-7 sm:p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--gold-border)] bg-[var(--gold-soft)]">
+                <Logo variant="mark" size={24} title="" />
+              </div>
+              <div>
+                <h1 className="text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+                  Acceso administrativo
+                </h1>
+                <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                  <Lock className="h-3 w-3 text-[var(--gold-text)]" aria-hidden="true" />
+                  <span>Panel de gestión del portafolio</span>
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
-                Acceso administrativo
-              </h1>
-              <p className="font-mono text-xs text-[var(--text-muted)]">
-                Panel de gestión del portafolio
-              </p>
-            </div>
-          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -139,6 +147,7 @@ export default function AdminLoginPage() {
               {submitting ? 'Ingresando...' : 'Iniciar sesión'}
             </button>
           </form>
+          </div>
         </div>
       </div>
     </div>

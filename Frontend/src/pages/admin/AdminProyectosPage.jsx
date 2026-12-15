@@ -324,10 +324,10 @@ export default function AdminProyectosPage() {
                 key={est}
                 type="button"
                 onClick={() => setEstadoFiltro(est)}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize transition-colors ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${
                   estadoFiltro === est
-                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                    ? 'cta-primary-glow border border-white/15 text-[var(--cta-text)]'
+                    : 'card-elevated border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--gold-border)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {est}
@@ -350,7 +350,7 @@ export default function AdminProyectosPage() {
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="space-y-5 rounded-lg border border-[var(--accent)]/40 bg-[var(--surface)] p-6"
+            className="card-elevated space-y-5 rounded-lg border border-[var(--gold-border)] p-6"
           >
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
@@ -702,7 +702,7 @@ export default function AdminProyectosPage() {
             {filtrados.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                className="card-elevated card-interactive-glow flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -719,7 +719,7 @@ export default function AdminProyectosPage() {
                       {p.categoria}
                     </span>
                     {p.destacado && (
-                      <span className="font-mono text-[11px] font-medium text-[var(--accent-text)]">
+                      <span className="font-mono text-[11px] font-medium text-[var(--gold-text)]">
                         ★ Destacado
                       </span>
                     )}

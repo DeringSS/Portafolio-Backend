@@ -119,7 +119,7 @@ export default function AdminPerfilPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
+        className="card-elevated space-y-6 rounded-lg border border-[var(--border)] p-6"
       >
         <FeedbackBanner
           type={feedback?.type}

@@ -40,11 +40,15 @@ function AdminSidebarContent({ onNavigate }) {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <div className="flex h-full flex-col justify-between px-4 py-5">
+    <div className="relative flex h-full flex-col justify-between px-4 py-5">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--gold-bright)] via-[var(--gold)] to-[var(--accent)]"
+        aria-hidden="true"
+      />
       <div>
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--gold-border)] bg-[var(--bg)]/80 text-[var(--text-primary)] shadow-[0_0_18px_-8px_var(--gold-glow)]">
               <Logo variant="mark" size={24} title="" />
             </div>
             <div className="min-w-0">
@@ -63,7 +67,7 @@ function AdminSidebarContent({ onNavigate }) {
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-pressed={isDark}
             title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] lg:inline-flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)] lg:inline-flex"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -84,10 +88,10 @@ function AdminSidebarContent({ onNavigate }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
+                      `relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all ${
                         isActive
-                          ? 'bg-[var(--accent-soft)] font-medium text-[var(--accent-text)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
+                          ? 'border border-[var(--gold-border)] bg-[var(--gold-soft)] font-medium text-[var(--gold-text)] shadow-[0_0_18px_-8px_var(--gold-glow)]'
+                          : 'border border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
                       }`
                     }
                   >
@@ -95,7 +99,7 @@ function AdminSidebarContent({ onNavigate }) {
                       <>
                         {isActive && (
                           <span
-                            className="absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-r bg-[var(--accent)]"
+                            className="absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-r bg-gradient-to-b from-[var(--gold-bright)] to-[var(--accent)]"
                             aria-hidden="true"
                           />
                         )}
@@ -114,7 +118,7 @@ function AdminSidebarContent({ onNavigate }) {
       <div className="mt-6 space-y-2 border-t border-[var(--border)] pt-4">
         <Link
           to="/"
-          className="flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border-strong)] hover:text-[var(--gold-text)]"
         >
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Ver portafolio público</span>
@@ -153,8 +157,9 @@ export function AdminLayout() {
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-[var(--border)] lg:bg-[var(--surface)]">
+    <div className="relative isolate min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
+      <div className="page-atmosphere pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+      <aside className="card-elevated hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-[var(--border)]">
         <AdminSidebarContent />
       </aside>
 
@@ -172,7 +177,7 @@ export function AdminLayout() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-pressed={isDark}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -209,13 +214,13 @@ export function AdminLayout() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-              className="relative z-10 h-full w-64 max-w-[85vw] overflow-y-auto border-r border-[var(--border)] bg-[var(--surface)]"
+              className="card-elevated relative z-10 h-full w-64 max-w-[85vw] overflow-y-auto border-r border-[var(--border)]"
             >
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Cerrar menú"
-                className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="absolute top-3 right-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -225,7 +230,7 @@ export function AdminLayout() {
         )}
       </AnimatePresence>
 
-      <main className="lg:pl-64">
+      <main className="relative z-10 lg:pl-64">
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
           <Outlet />
         </div>

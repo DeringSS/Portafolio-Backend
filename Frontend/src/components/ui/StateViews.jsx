@@ -8,12 +8,12 @@ export function LoadingState({ label }) {
 
   return (
     <div
-      className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
+      className="card-elevated flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] p-8 text-center"
       role="status"
       aria-live="polite"
     >
       <div
-        className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent)]"
+        className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--gold-bright)]"
         aria-hidden="true"
       />
       <p className="font-mono text-xs text-[var(--text-muted)]">{displayLabel}</p>
@@ -52,8 +52,8 @@ export function EmptyState({ title, description, action }) {
   const displayDesc = description ?? t('states.emptyDesc');
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-6 py-12 text-center">
-      <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-muted)]">
+    <div className="card-elevated flex flex-col items-center justify-center gap-3 rounded-lg border border-[var(--border)] px-6 py-12 text-center">
+      <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-text)]">
         <Inbox className="h-5 w-5" aria-hidden="true" />
       </div>
       <h2 className="text-base font-semibold text-[var(--text-primary)]">{displayTitle}</h2>
@@ -67,17 +67,23 @@ export function PageHeader({ eyebrow, title, subtitle }) {
   return (
     <header className="mb-10 border-b border-[var(--border)] pb-6">
       {eyebrow && (
-        <div className="mb-2 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+        <div className="mb-2 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
           <span
-            className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+            className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--gold-bright)] shadow-[0_0_8px_var(--gold-bright)]"
             aria-hidden="true"
           />
           <span>{eyebrow}</span>
         </div>
       )}
-      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
-        {title}
-      </h1>
+      <div className="inline-block max-w-full">
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
+          {title}
+        </h1>
+        <div
+          className="mt-3 h-[2px] w-full rounded-full bg-gradient-to-r from-[var(--gold-bright)] to-[var(--accent)]"
+          aria-hidden="true"
+        />
+      </div>
       {subtitle && (
         <p className="mt-3 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)]">
           {subtitle}

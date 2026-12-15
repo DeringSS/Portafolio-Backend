@@ -129,7 +129,7 @@ export default function AdminTecnologiasPage() {
       <div className="space-y-8">
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
+          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
@@ -227,7 +227,7 @@ export default function AdminTecnologiasPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
+                className="card-elevated card-interactive-glow flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {item.icono_url && (
