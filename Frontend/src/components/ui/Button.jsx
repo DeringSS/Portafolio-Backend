@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 
 const VARIANTS = {
   primary:
-    'bg-[var(--cta-bg)] text-[var(--cta-text)] border border-transparent hover:bg-[var(--cta-hover)]',
+    'cta-primary-glow text-[var(--cta-text)] border border-white/15',
   secondary:
-    'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:border-[var(--gold-border)]',
+    'bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:border-[var(--gold-border-strong)] hover:text-[var(--gold-text)]',
   ghost:
     'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]',
 };
@@ -17,7 +17,7 @@ const SIZES = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
 
 export function Button({
   variant = 'primary',

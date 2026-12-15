@@ -21,6 +21,10 @@ export function SectionHeading({
         <HeadingTag className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
           {title}
         </HeadingTag>
+        <div
+          className="mt-3 h-[2px] w-14 rounded-full bg-gradient-to-r from-[var(--gold-bright)] to-[var(--accent)]"
+          aria-hidden="true"
+        />
         {subtitle && (
           <p className="mt-2.5 max-w-[65ch] text-base leading-[1.65] text-[var(--text-secondary)]">
             {subtitle}

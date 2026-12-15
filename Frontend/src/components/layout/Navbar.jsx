@@ -68,7 +68,7 @@ export function Navbar() {
         {/* Marca */}
         <Link
           to={getRoutePath(lang, 'home')}
-          className="inline-flex min-w-0 items-center gap-2.5 rounded-md py-1 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+          className="inline-flex min-w-0 items-center gap-2.5 rounded-md py-1 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--gold-text)]"
         >
           <Logo variant="mark" size={28} title="" />
           <span className="truncate">{nombre}</span>
@@ -95,7 +95,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="navbar-active-indicator"
                       transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-                      className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-[var(--accent)]"
+                      className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-gradient-to-r from-[var(--gold-bright)] to-[var(--accent)] shadow-[0_0_10px_var(--gold-glow)]"
                       aria-hidden="true"
                     />
                   )}
@@ -135,7 +135,7 @@ export function Navbar() {
                   aria-pressed={active}
                   className={`rounded px-2 py-1 uppercase transition-colors ${
                     active
-                      ? 'bg-[var(--surface-subtle)] font-medium text-[var(--text-primary)]'
+                      ? 'bg-[var(--gold-soft)] font-semibold text-[var(--gold-text)] ring-1 ring-inset ring-[var(--gold-border)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -152,7 +152,7 @@ export function Navbar() {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (

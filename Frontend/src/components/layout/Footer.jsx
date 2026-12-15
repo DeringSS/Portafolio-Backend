@@ -24,14 +24,18 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)]/40 py-12 lg:py-14">
+    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--surface)]/45 py-12 lg:py-14">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--gold-border-strong)] to-transparent"
+        aria-hidden="true"
+      />
       <Container>
         <div className="grid gap-10 md:grid-cols-12">
           {/* Identidad */}
           <div className="space-y-3 md:col-span-5">
             <Link
               to={getRoutePath(lang, 'home')}
-              className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+              className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--gold-text)]"
             >
               <Logo variant="mark" size={24} title="" />
               <span>{nombre}</span>
@@ -44,7 +48,7 @@ export function Footer() {
 
           {/* Navegación y CV */}
           <div className="space-y-3 md:col-span-4">
-            <p className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+            <p className="font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
               {t('footer.navigation')}
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -76,7 +80,7 @@ export function Footer() {
 
           {/* Canales directos */}
           <div className="space-y-3 md:col-span-3">
-            <p className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+            <p className="font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
               {t('footer.connect')}
             </p>
             <div className="flex flex-col gap-2.5 text-sm">

@@ -16,8 +16,8 @@ export function Card({
   children,
   ...props
 }) {
-  const baseClass = `rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 ${
-    interactive ? 'hover:border-[var(--gold-border)]' : ''
+  const baseClass = `card-elevated rounded-lg border border-[var(--border)] transition-[border-color,box-shadow,background-color] duration-200 ${
+    interactive ? 'card-interactive-glow' : ''
   } ${PADDING[padding] ?? PADDING.md} ${className}`;
 
   if (interactive) {

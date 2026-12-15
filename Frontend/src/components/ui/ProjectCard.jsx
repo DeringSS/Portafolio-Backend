@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ExternalLink, FolderGit2, Shield } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FolderGit2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
+import { Logo } from '../Logo.jsx';
 import { Badge } from './Badge.jsx';
 import { Card } from './Card.jsx';
 
@@ -11,9 +12,12 @@ export function ProjectCard({ proyecto }) {
 
   const portada = proyecto.og_image_url || proyecto.imagenes?.[0]?.url || null;
   const detailPath = getRoutePath(lang, 'projects', { slug: proyecto.slug });
+  const isGoldCategory =
+    proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral';
+  const coverLabel = proyecto.rol || proyecto.cliente || proyecto.categoria;
 
   return (
-    <Card as="article" interactive padding="none" className="group flex flex-col overflow-hidden">
+    <Card as="article" interactive padding="none" className="group flex w-full flex-col overflow-hidden">
       <Link
         to={detailPath}
         className="relative block aspect-video w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)]"
@@ -29,20 +33,43 @@ export function ProjectCard({ proyecto }) {
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[var(--surface-subtle)] text-[var(--text-muted)]">
-            <Shield className="h-9 w-9" aria-hidden="true" />
+          <div
+            className={`relative flex h-full w-full flex-col items-center justify-center gap-2.5 overflow-hidden px-4 ${
+              isGoldCategory ? 'project-cover-gold' : 'project-cover-cobalt'
+            }`}
+          >
+            <div
+              className={`relative z-10 rounded-xl border bg-[var(--bg)]/55 p-3 shadow-lg backdrop-blur-xs transition-transform duration-300 group-hover:scale-[1.04] ${
+                isGoldCategory
+                  ? 'border-[var(--gold-border)]'
+                  : 'border-[var(--accent)]/40'
+              }`}
+            >
+              <Logo variant="mark" size={38} title="" />
+            </div>
+            {coverLabel && (
+              <span
+                className={`relative z-10 max-w-full truncate font-mono text-[11px] tracking-[0.06em] uppercase ${
+                  isGoldCategory ? 'text-[var(--gold-text)]' : 'text-[var(--accent-text)]'
+                }`}
+              >
+                {coverLabel}
+              </span>
+            )}
+            <div
+              className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent to-transparent ${
+                isGoldCategory ? 'via-[var(--gold-bright)]/80' : 'via-[var(--accent)]/80'
+              }`}
+              aria-hidden="true"
+            />
           </div>
         )}
         {proyecto.categoria && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-20">
             <Badge
-              variant={
-                proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
-                  ? 'goldSolid'
-                  : 'accent'
-              }
+              variant={isGoldCategory ? 'goldSolid' : 'accent'}
               className={
-                proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
+                isGoldCategory
                   ? 'shadow-xs'
                   : 'bg-[var(--bg)]/90 backdrop-blur-xs'
               }
@@ -57,7 +84,13 @@ export function ProjectCard({ proyecto }) {
 
       <div className="flex flex-1 flex-col p-6">
         <Link to={detailPath} className="group/title block">
-          <h3 className="text-lg leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)]">
+          <h3
+            className={`text-lg leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors ${
+              isGoldCategory
+                ? 'group-hover/title:text-[var(--gold-text)]'
+                : 'group-hover/title:text-[var(--accent-text)]'
+            }`}
+          >
             {proyecto.titulo}
           </h3>
         </Link>

@@ -24,7 +24,7 @@ function renderHighlightedHeadline(text) {
   return (
     <>
       {match[1]}
-      <span className="text-[var(--gold-bright)]">{match[2]}</span>
+      <span className="text-glow-gold text-[var(--gold-bright)]">{match[2]}</span>
     </>
   );
 }
@@ -131,16 +131,18 @@ export default function HomePage() {
       {/* HERO */}
       <section aria-labelledby="hero-heading" className="relative border-b border-[var(--border)] pb-14 lg:pb-20">
         <div
-          className="hero-ambient-glow pointer-events-none absolute -inset-x-8 -top-12 bottom-0 -z-10"
+          className="mb-8 h-px w-full bg-gradient-to-r from-[var(--gold-bright)] via-[var(--accent)]/60 to-transparent"
           aria-hidden="true"
         />
-        <div className="mb-8 h-px w-full bg-[var(--border-strong)]" aria-hidden="true" />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Columna izquierda: Propuesta de valor + CTAs */}
           <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex min-h-[1.75rem] items-center gap-2 rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-3.5 py-1 font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold-bright)]" aria-hidden="true" />
+            <div className="mb-5 inline-flex min-h-[1.75rem] items-center gap-2 rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-3.5 py-1 font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase shadow-[0_0_24px_-6px_var(--gold-glow)]">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[var(--gold-bright)] shadow-[0_0_8px_var(--gold-bright)]"
+                aria-hidden="true"
+              />
               {isHeroLoading ? (
                 <span className="h-3.5 w-52 animate-pulse rounded bg-[var(--surface-subtle)]" />
               ) : (
@@ -191,13 +193,18 @@ export default function HomePage() {
 
           {/* Columna derecha: Señal de credibilidad verificable above-the-fold */}
           <aside aria-label={t('hero.evidenceHeader')} className="lg:col-span-5">
-            <Card padding="none" className="divide-y divide-[var(--border)] overflow-hidden border-t-2 border-t-[var(--gold)]">
-              <div className="flex items-center justify-between px-5 py-3.5">
-                <span className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  {t('hero.evidenceHeader')}
-                </span>
-                <ShieldCheck className="h-4 w-4 text-[var(--gold-bright)]" aria-hidden="true" />
-              </div>
+            <Card padding="none" className="card-evidence-glow overflow-hidden border-[var(--gold-border)]">
+              <div
+                className="h-[3px] w-full bg-gradient-to-r from-[var(--gold-bright)] via-[var(--gold)] to-[var(--accent)]"
+                aria-hidden="true"
+              />
+              <div className="divide-y divide-[var(--border)]">
+                <div className="flex items-center justify-between bg-[var(--gold-soft)]/50 px-5 py-3.5">
+                  <span className="font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
+                    {t('hero.evidenceHeader')}
+                  </span>
+                  <ShieldCheck className="h-4 w-4 text-[var(--gold-bright)]" aria-hidden="true" />
+                </div>
 
               {/* Bloque 1: Certificación o formación real */}
               <div className="p-5">
@@ -342,6 +349,7 @@ export default function HomePage() {
                     </p>
                   )}
                 </div>
+              </div>
               </div>
             </Card>
           </aside>

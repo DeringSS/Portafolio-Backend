@@ -68,7 +68,8 @@ export function PublicLayout() {
   }, [location.pathname, validLang, lang, t]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+    <div className="relative isolate flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+      <div className="page-atmosphere pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
       <a
         href="#contenido-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--cta-bg)] focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--cta-text)]"
@@ -81,7 +82,7 @@ export function PublicLayout() {
       <main
         id="contenido-principal"
         tabIndex={-1}
-        className="min-h-[75vh] flex-1 focus:outline-none"
+        className="relative z-10 min-h-[75vh] flex-1 focus:outline-none"
       >
         <Container className="py-10 sm:py-14 lg:py-16">
           <AnimatePresence
