@@ -17,7 +17,7 @@ export function Card({
   ...props
 }) {
   const baseClass = `rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 ${
-    interactive ? 'hover:border-[var(--border-strong)]' : ''
+    interactive ? 'hover:border-[var(--gold-border)]' : ''
   } ${PADDING[padding] ?? PADDING.md} ${className}`;
 
   if (interactive) {

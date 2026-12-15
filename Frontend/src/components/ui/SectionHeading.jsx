@@ -14,7 +14,7 @@ export function SectionHeading({
       <div className="min-w-0">
         {(index || eyebrow) && (
           <div className="mb-2 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
-            {index && <span className="text-[var(--accent-text)]">{index}</span>}
+            {index && <span className="text-[var(--gold-text)]">{index}</span>}
             {eyebrow && <span>{eyebrow}</span>}
           </div>
         )}

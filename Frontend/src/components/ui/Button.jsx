@@ -5,7 +5,7 @@ const VARIANTS = {
   primary:
     'bg-[var(--cta-bg)] text-[var(--cta-text)] border border-transparent hover:bg-[var(--cta-hover)]',
   secondary:
-    'bg-transparent text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:border-[var(--text-muted)]',
+    'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:border-[var(--gold-border)]',
   ghost:
     'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]',
 };

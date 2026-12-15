@@ -2,7 +2,11 @@ const BADGE_VARIANTS = {
   neutral:
     'border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]',
   accent:
-    'border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent-text)]',
+    'border border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent-text)]',
+  gold:
+    'border border-[var(--gold-border)] bg-[var(--gold-soft)] text-[var(--gold-text)]',
+  goldSolid:
+    'border border-transparent bg-[var(--gold-bright)] font-semibold text-[var(--gold-ink)]',
   outline:
     'border border-[var(--border-strong)] bg-transparent text-[var(--text-secondary)]',
 };

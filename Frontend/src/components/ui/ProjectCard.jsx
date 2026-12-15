@@ -35,7 +35,18 @@ export function ProjectCard({ proyecto }) {
         )}
         {proyecto.categoria && (
           <div className="absolute top-3 left-3">
-            <Badge variant="neutral" className="bg-[var(--bg)]/90 backdrop-blur-xs">
+            <Badge
+              variant={
+                proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
+                  ? 'goldSolid'
+                  : 'accent'
+              }
+              className={
+                proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
+                  ? 'shadow-xs'
+                  : 'bg-[var(--bg)]/90 backdrop-blur-xs'
+              }
+            >
               {t(`projectCategories.${proyecto.categoria}`, {
                 defaultValue: proyecto.categoria,
               })}

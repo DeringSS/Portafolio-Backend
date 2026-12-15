@@ -133,7 +133,13 @@ export default function EducationPage() {
 
                         {item.estado && (
                           <Badge
-                            variant={item.estado === 'en_curso' ? 'accent' : 'neutral'}
+                            variant={
+                              item.estado === 'obtenido'
+                                ? 'gold'
+                                : item.estado === 'en_curso'
+                                ? 'accent'
+                                : 'outline'
+                            }
                           >
                             {t(`eduStates.${item.estado}`, { defaultValue: item.estado })}
                           </Badge>

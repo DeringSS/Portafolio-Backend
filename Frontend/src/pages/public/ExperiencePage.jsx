@@ -114,7 +114,11 @@ export default function ExperiencePage() {
                 className="relative"
               >
                 <span
-                  className="absolute top-7 -left-[29px] h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-4 ring-[var(--bg)] sm:-left-[37px]"
+                  className={`absolute top-7 -left-[29px] h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg)] sm:-left-[37px] ${
+                    exp.tipo === 'freelance' || exp.tipo === 'laboral'
+                      ? 'bg-[var(--gold-bright)]'
+                      : 'bg-[var(--accent)]'
+                  }`}
                   aria-hidden="true"
                 />
 
@@ -131,7 +135,13 @@ export default function ExperiencePage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <Badge variant="accent">
+                      <Badge
+                        variant={
+                          exp.tipo === 'freelance' || exp.tipo === 'laboral'
+                            ? 'goldSolid'
+                            : 'accent'
+                        }
+                      >
                         {t(`expTypes.${exp.tipo}`, { defaultValue: exp.tipo })}
                       </Badge>
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">

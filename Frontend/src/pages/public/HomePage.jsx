@@ -18,6 +18,17 @@ import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState } from '../../components/ui/StateViews.jsx';
 
+function renderHighlightedHeadline(text) {
+  const match = /^([\s\S]*?)(\b3D\.?)$/i.exec(String(text || '').trim());
+  if (!match) return text;
+  return (
+    <>
+      {match[1]}
+      <span className="text-[var(--gold-bright)]">{match[2]}</span>
+    </>
+  );
+}
+
 export default function HomePage() {
   const { t } = useTranslation();
   const lang = useCurrentLang();
@@ -70,10 +81,26 @@ export default function HomePage() {
 
   const credencialDestacada = useMemo(() => {
     if (!educaciones.length) return null;
-    return educaciones.find((e) => e.tipo === 'certificacion') || educaciones[0];
+    return (
+      educaciones.find((e) => e.tipo === 'certificacion') ||
+      educaciones.find(
+        (e) =>
+          e.estado === 'obtenido' &&
+          /t[eé]cnico|diplomado|bachillerato|licenciatura|ingenier/i.test(e.titulo || '')
+      ) ||
+      educaciones.find((e) => e.estado === 'obtenido') ||
+      educaciones[0]
+    );
   }, [educaciones]);
 
-  const casoDestacado = proyectos[0] || null;
+  const casoDestacado = useMemo(() => {
+    if (!proyectos.length) return null;
+    return (
+      proyectos.find((p) => p.categoria === 'Laboral') ||
+      proyectos.find((p) => p.categoria === 'Freelance') ||
+      proyectos[0]
+    );
+  }, [proyectos]);
 
   if (siteError && !perfil) {
     return <ErrorState message={siteError} onRetry={reload} />;
@@ -102,14 +129,18 @@ export default function HomePage() {
   return (
     <div className="space-y-16 lg:space-y-24">
       {/* HERO */}
-      <section aria-labelledby="hero-heading" className="border-b border-[var(--border)] pb-14 lg:pb-20">
+      <section aria-labelledby="hero-heading" className="relative border-b border-[var(--border)] pb-14 lg:pb-20">
+        <div
+          className="hero-ambient-glow pointer-events-none absolute -inset-x-8 -top-12 bottom-0 -z-10"
+          aria-hidden="true"
+        />
         <div className="mb-8 h-px w-full bg-[var(--border-strong)]" aria-hidden="true" />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Columna izquierda: Propuesta de valor + CTAs */}
           <div className="lg:col-span-7">
-            <div className="mb-5 flex min-h-[1.25rem] items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <div className="mb-5 inline-flex min-h-[1.75rem] items-center gap-2 rounded-full border border-[var(--gold-border)] bg-[var(--gold-soft)] px-3.5 py-1 font-mono text-xs tracking-[0.08em] text-[var(--gold-text)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold-bright)]" aria-hidden="true" />
               {isHeroLoading ? (
                 <span className="h-3.5 w-52 animate-pulse rounded bg-[var(--surface-subtle)]" />
               ) : (
@@ -127,7 +158,7 @@ export default function HomePage() {
                   <span className="block h-10 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
                 </span>
               ) : (
-                headline
+                renderHighlightedHeadline(headline)
               )}
             </h1>
 
@@ -160,18 +191,18 @@ export default function HomePage() {
 
           {/* Columna derecha: Señal de credibilidad verificable above-the-fold */}
           <aside aria-label={t('hero.evidenceHeader')} className="lg:col-span-5">
-            <Card padding="none" className="divide-y divide-[var(--border)]">
+            <Card padding="none" className="divide-y divide-[var(--border)] overflow-hidden border-t-2 border-t-[var(--gold)]">
               <div className="flex items-center justify-between px-5 py-3.5">
                 <span className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
                   {t('hero.evidenceHeader')}
                 </span>
-                <ShieldCheck className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-[var(--gold-bright)]" aria-hidden="true" />
               </div>
 
               {/* Bloque 1: Certificación o formación real */}
               <div className="p-5">
                 <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-                  <Award className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" />
+                  <Award className="h-3.5 w-3.5 text-[var(--gold-text)]" aria-hidden="true" />
                   <span>{t('hero.evidenceCertLabel')}</span>
                 </div>
 
@@ -189,7 +220,13 @@ export default function HomePage() {
                         </p>
                         {credencialDestacada.estado && (
                           <Badge
-                            variant={credencialDestacada.estado === 'en_curso' ? 'accent' : 'neutral'}
+                            variant={
+                              credencialDestacada.estado === 'obtenido'
+                                ? 'gold'
+                                : credencialDestacada.estado === 'en_curso'
+                                ? 'accent'
+                                : 'outline'
+                            }
                           >
                             {t(`eduStates.${credencialDestacada.estado}`, {
                               defaultValue: credencialDestacada.estado,
@@ -243,7 +280,14 @@ export default function HomePage() {
                     {t('hero.evidenceProjectLabel')}
                   </span>
                   {casoDestacado?.categoria && (
-                    <Badge variant="accent">
+                    <Badge
+                      variant={
+                        casoDestacado.categoria === 'Freelance' ||
+                        casoDestacado.categoria === 'Laboral'
+                          ? 'goldSolid'
+                          : 'accent'
+                      }
+                    >
                       {t(`projectCategories.${casoDestacado.categoria}`, {
                         defaultValue: casoDestacado.categoria,
                       })}
@@ -265,6 +309,12 @@ export default function HomePage() {
                       >
                         {casoDestacado.titulo}
                       </Link>
+
+                      {casoDestacado.rol && (
+                        <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                          {casoDestacado.rol}
+                        </p>
+                      )}
 
                       {casoDestacado.tecnologias?.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">

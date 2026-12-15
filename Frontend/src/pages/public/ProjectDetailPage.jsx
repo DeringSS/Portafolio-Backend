@@ -190,7 +190,13 @@ export default function ProjectDetailPage() {
         <header className="space-y-5 border-b border-[var(--border)] pb-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
             {proyecto.categoria && (
-              <Badge variant="accent">
+              <Badge
+                variant={
+                  proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
+                    ? 'goldSolid'
+                    : 'accent'
+                }
+              >
                 {t(`projectCategories.${proyecto.categoria}`, {
                   defaultValue: proyecto.categoria,
                 })}
