@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { DURATION, EASE_EDITORIAL } from './MotionPrimitives.jsx';
 
 const PADDING = {
@@ -21,7 +21,7 @@ export function Card({
   } ${PADDING[padding] ?? PADDING.md} ${className}`;
 
   if (interactive) {
-    const MotionTag = as === 'article' ? motion.article : motion.div;
+    const MotionTag = as === 'article' ? m.article : m.div;
     return (
       <MotionTag
         whileHover={{ y: -2 }}

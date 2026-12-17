@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ShieldAlert, Upload, X } from 'lucide-react';
 import { uploadCvPdf, uploadImagen } from '../../lib/api.js';
+import { optimizeImageBeforeUpload } from '../../lib/imageOptimize.js';
 
 export const inputClass =
   'w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--gold-border-strong)] focus:ring-2 focus:ring-[var(--gold-soft)] focus:outline-none';
@@ -154,9 +155,13 @@ export function FileUploadField({
     setUploading(true);
     setUploadError(null);
     try {
-      const res = isPdf
-        ? await uploadCvPdf(token, file)
-        : await uploadImagen(token, file, carpeta);
+      let res;
+      if (isPdf) {
+        res = await uploadCvPdf(token, file);
+      } else {
+        const optimizedFile = await optimizeImageBeforeUpload(file, carpeta);
+        res = await uploadImagen(token, optimizedFile, carpeta);
+      }
       onChange(res.url);
     } catch (err) {
       setUploadError(err.message || 'No se pudo subir el archivo');

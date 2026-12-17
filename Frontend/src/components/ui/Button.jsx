@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const VARIANTS = {
   primary:
@@ -28,7 +28,7 @@ export function Button({
   ...props
 }) {
   return (
-    <motion.button
+    <m.button
       type={type}
       whileTap={{ scale: 0.985 }}
       transition={{ duration: 0.12 }}
@@ -36,7 +36,7 @@ export function Button({
       {...props}
     >
       {children}
-    </motion.button>
+    </m.button>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
@@ -92,8 +92,9 @@ export function Navbar() {
                 <>
                   <span>{t(item.labelKey)}</span>
                   {isActive && (
-                    <motion.span
-                      layoutId="navbar-active-indicator"
+                    <m.span
+                      initial={{ opacity: 0, scaleX: 0.4 }}
+                      animate={{ opacity: 1, scaleX: 1 }}
                       transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
                       className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-gradient-to-r from-[var(--gold-bright)] to-[var(--accent)] shadow-[0_0_10px_var(--gold-glow)]"
                       aria-hidden="true"
@@ -156,7 +157,7 @@ export function Navbar() {
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
-                <motion.span
+                <m.span
                   key="sun"
                   initial={{ opacity: 0, rotate: -20, scale: 0.9 }}
                   animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -165,9 +166,9 @@ export function Navbar() {
                   className="inline-flex"
                 >
                   <Sun className="h-4 w-4" aria-hidden="true" />
-                </motion.span>
+                </m.span>
               ) : (
-                <motion.span
+                <m.span
                   key="moon"
                   initial={{ opacity: 0, rotate: 20, scale: 0.9 }}
                   animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -176,7 +177,7 @@ export function Navbar() {
                   className="inline-flex"
                 >
                   <Moon className="h-4 w-4" aria-hidden="true" />
-                </motion.span>
+                </m.span>
               )}
             </AnimatePresence>
           </button>
@@ -202,7 +203,7 @@ export function Navbar() {
       {/* Menú móvil */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -261,7 +262,7 @@ export function Navbar() {
                 </div>
               )}
             </Container>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

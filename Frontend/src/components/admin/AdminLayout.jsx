@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Award,
   Briefcase,
@@ -201,7 +201,7 @@ export function AdminLayout() {
       <AnimatePresence>
         {mobileOpen && (
           <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -209,7 +209,7 @@ export function AdminLayout() {
               onClick={() => setMobileOpen(false)}
               className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             />
-            <motion.aside
+            <m.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -225,7 +225,7 @@ export function AdminLayout() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
               <AdminSidebarContent onNavigate={() => setMobileOpen(false)} />
-            </motion.aside>
+            </m.aside>
           </div>
         )}
       </AnimatePresence>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Briefcase, Calendar } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { getExperiencias } from '../../lib/api.js';
 import { formatRangoFechas } from '../../lib/format.js';
@@ -102,7 +102,7 @@ export default function ExperiencePage() {
 
           <ol className="relative space-y-6 border-l border-[var(--border)] pl-6 sm:pl-8">
             {filtradas.map((exp, idx) => (
-              <motion.li
+              <m.li
                 key={exp.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -178,7 +178,7 @@ export default function ExperiencePage() {
                     </div>
                   )}
                 </Card>
-              </motion.li>
+              </m.li>
             ))}
           </ol>
         </div>

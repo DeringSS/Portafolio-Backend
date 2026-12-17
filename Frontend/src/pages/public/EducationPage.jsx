@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Award, Calendar, ExternalLink, GraduationCap } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { getEducaciones } from '../../lib/api.js';
 import { formatRangoFechas } from '../../lib/format.js';
@@ -106,7 +106,7 @@ export default function EducationPage() {
               const Icono = item.tipo === 'certificacion' ? Award : GraduationCap;
 
               return (
-                <motion.div
+                <m.div
                   key={item.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -195,7 +195,7 @@ export default function EducationPage() {
                     </div>
                   )}
                 </Card>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

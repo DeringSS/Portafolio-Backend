@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getProyectos } from '../../lib/api.js';
@@ -197,7 +197,7 @@ export default function ProjectsPage() {
           {/* Panel desplegable de filtros */}
           <AnimatePresence>
             {filtrosAbiertos && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
@@ -288,7 +288,7 @@ export default function ProjectsPage() {
                     </Button>
                   </div>
                 </Card>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 
@@ -347,7 +347,7 @@ export default function ProjectsPage() {
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {proyectosFiltrados.map((proyecto, idx) => (
-                <motion.div
+                <m.div
                   key={proyecto.id}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -359,7 +359,7 @@ export default function ProjectsPage() {
                   className="flex"
                 >
                   <ProjectCard proyecto={proyecto} />
-                </motion.div>
+                </m.div>
               ))}
             </div>
           )}

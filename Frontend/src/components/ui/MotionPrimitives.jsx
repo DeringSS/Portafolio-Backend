@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
@@ -12,7 +12,7 @@ export function RouteTransition({ children, className = '' }) {
   const reduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: reduced ? 0 : 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: reduced ? 0 : -4 }}
@@ -20,7 +20,7 @@ export function RouteTransition({ children, className = '' }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -28,7 +28,7 @@ export function Reveal({ children, className = '', delay = 0, y = 14 }) {
   const reduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: reduced ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
@@ -40,7 +40,7 @@ export function Reveal({ children, className = '', delay = 0, y = 14 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -48,7 +48,7 @@ export function StaggerContainer({ children, className = '', staggerDelay = 0.06
   const reduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.05 }}
@@ -64,7 +64,7 @@ export function StaggerContainer({ children, className = '', staggerDelay = 0.06
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -72,7 +72,7 @@ export function StaggerItem({ children, className = '', y = 12 }) {
   const reduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       variants={{
         hidden: { opacity: 0, y: reduced ? 0 : y },
         visible: {
@@ -87,6 +87,6 @@ export function StaggerItem({ children, className = '', y = 12 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

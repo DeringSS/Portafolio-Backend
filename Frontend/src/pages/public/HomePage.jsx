@@ -32,7 +32,7 @@ function renderHighlightedHeadline(text) {
 export default function HomePage() {
   const { t } = useTranslation();
   const lang = useCurrentLang();
-  const { perfil, loading: siteLoading, error: siteError, reload } = useSite();
+  const { perfil, error: siteError, reload } = useSite();
 
   const [proyectos, setProyectos] = useState([]);
   const [educaciones, setEducaciones] = useState([]);
@@ -106,8 +106,6 @@ export default function HomePage() {
     return <ErrorState message={siteError} onRetry={reload} />;
   }
 
-  const isHeroLoading = siteLoading && !perfil;
-
   const locationLabel = perfil?.ubicacion || 'Costa Rica';
   const eyebrowText =
     lang === 'es' && perfil?.rol_titulo
@@ -143,37 +141,18 @@ export default function HomePage() {
                 className="h-1.5 w-1.5 rounded-full bg-[var(--gold-bright)] shadow-[0_0_8px_var(--gold-bright)]"
                 aria-hidden="true"
               />
-              {isHeroLoading ? (
-                <span className="h-3.5 w-52 animate-pulse rounded bg-[var(--surface-subtle)]" />
-              ) : (
-                <span>{eyebrowText}</span>
-              )}
+              <span>{eyebrowText}</span>
             </div>
 
             <h1
               id="hero-heading"
-              className="min-h-[6.5rem] text-[clamp(2.15rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)]"
+              className="text-[clamp(2.15rem,4.5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[var(--text-primary)]"
             >
-              {isHeroLoading ? (
-                <span className="block space-y-3 py-1" aria-hidden="true">
-                  <span className="block h-10 w-11/12 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                  <span className="block h-10 w-3/4 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                </span>
-              ) : (
-                renderHighlightedHeadline(headline)
-              )}
+              {renderHighlightedHeadline(headline)}
             </h1>
 
-            <p className="mt-6 min-h-[5.5rem] max-w-[60ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg">
-              {isHeroLoading ? (
-                <span className="block space-y-2.5 py-1" aria-hidden="true">
-                  <span className="block h-4 w-full animate-pulse rounded bg-[var(--surface-subtle)]" />
-                  <span className="block h-4 w-5/6 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                  <span className="block h-4 w-2/3 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                </span>
-              ) : (
-                subtitle
-              )}
+            <p className="mt-6 max-w-[60ch] text-base leading-[1.65] text-[var(--text-secondary)] sm:text-lg">
+              {subtitle}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

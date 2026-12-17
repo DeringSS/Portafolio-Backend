@@ -1,19 +1,18 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
 import { getSavedLanguage } from './i18n/index.js';
 import { getRoutePath } from './lib/routes.js';
 import { PublicLayout } from './components/layout/PublicLayout.jsx';
-import { AdminLayout } from './components/admin/AdminLayout.jsx';
 import { ProtectedRoute } from './components/admin/ProtectedRoute.jsx';
 import { LoadingState } from './components/ui/StateViews.jsx';
+import HomePage from './pages/public/HomePage.jsx';
 import NotFoundPage from './pages/public/NotFoundPage.jsx';
 
-// Sitio público
-const HomePage = lazy(() => import('./pages/public/HomePage.jsx'));
+// Sitio público (HomePage se carga eager para LCP inmediato; resto bajo demanda)
 const AboutPage = lazy(() => import('./pages/public/AboutPage.jsx'));
 const ProjectsPage = lazy(() => import('./pages/public/ProjectsPage.jsx'));
 const ProjectDetailPage = lazy(() => import('./pages/public/ProjectDetailPage.jsx'));
@@ -22,7 +21,10 @@ const SkillsPage = lazy(() => import('./pages/public/SkillsPage.jsx'));
 const EducationPage = lazy(() => import('./pages/public/EducationPage.jsx'));
 const ContactPage = lazy(() => import('./pages/public/ContactPage.jsx'));
 
-// Dashboard administrativo (/admin)
+// Dashboard administrativo (/admin) bajo demanda
+const AdminLayout = lazy(() =>
+  import('./components/admin/AdminLayout.jsx').then((mod) => ({ default: mod.AdminLayout }))
+);
 const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage.jsx'));
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage.jsx'));
 const AdminPerfilPage = lazy(() => import('./pages/admin/AdminPerfilPage.jsx'));
@@ -49,8 +51,9 @@ export default function App() {
   const { t } = useTranslation();
 
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
         <AuthProvider>
           <SiteProvider>
             <Suspense
@@ -128,5 +131,6 @@ export default function App() {
         </AuthProvider>
       </BrowserRouter>
     </MotionConfig>
+    </LazyMotion>
   );
 }

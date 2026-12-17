@@ -31,9 +31,9 @@
     "copyright": "Todos los derechos reservados."
   },
   "hero": {
-    "eyebrow": "Costa Rica · Desarrollador Full Stack",
-    "fallbackHeadline": "Desarrollo soluciones web funcionales y seguras, de principio a fin.",
-    "fallbackSubtitle": "Estudiante de Ingeniería en Tecnologías de Información y desarrollador full stack junior enfocado en aplicaciones web claras, mantenibles y con buenas prácticas de seguridad.",
+    "eyebrow": "Costa Rica · Full-Stack Developer (junior)",
+    "fallbackHeadline": "Full stack junior que también modela en 3D.",
+    "fallbackSubtitle": "Soy estudiante de Ingeniería en Tecnologías de Información en la Universidad Técnica Nacional y desarrollador full stack junior. He trabajado en backend con Node.js y Express, en frontend con React, y en diseño y modelado 3D con Blender.",
     "ctaPrimary": "Contactar",
     "ctaSecondary": "Ver proyectos",
     "evidenceHeader": "Evidencia verificable",
