@@ -261,7 +261,7 @@ export default function AdminExperienciaPage() {
 
           <FormField label={t('admin.experience.associatedTechs')}>
             {tecnologias.length === 0 ? (
-              <div className="rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+              <div className="rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
                 {t('admin.noTechsPrefix')}{' '}
                 <Link
                   to="/admin/tecnologias"
@@ -272,7 +272,7 @@ export default function AdminExperienciaPage() {
                 .
               </div>
             ) : (
-              <div className="flex flex-wrap gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3">
+              <div className="flex flex-wrap gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-3">
                 {tecnologias.map((tec) => (
                   <FilterButton
                     key={tec.id}

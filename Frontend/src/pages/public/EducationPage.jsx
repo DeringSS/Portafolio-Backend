@@ -144,7 +144,7 @@ export default function EducationPage() {
                           height={36}
                           loading="lazy"
                           decoding="async"
-                          className="h-9 w-9 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
+                          className="h-9 w-9 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                         />
                       )}
                     </div>

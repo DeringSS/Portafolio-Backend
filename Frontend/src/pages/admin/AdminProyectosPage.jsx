@@ -651,7 +651,7 @@ export default function AdminProyectosPage() {
 
             <FormField label={t('admin.projects.associatedTechs')}>
               {tecnologias.length === 0 ? (
-                <div className="rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+                <div className="rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
                   {t('admin.noTechsPrefix')}{' '}
                   <Link
                     to="/admin/tecnologias"
@@ -662,7 +662,7 @@ export default function AdminProyectosPage() {
                   .
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3">
+                <div className="flex flex-wrap gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-3">
                   {tecnologias.map((tec) => (
                     <FilterButton
                       key={tec.id}
@@ -810,7 +810,7 @@ export default function AdminProyectosPage() {
 
           <form
             onSubmit={handleAddImage}
-            className="space-y-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4"
+            className="space-y-3 rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-4"
           >
             <FileUploadField
               label={t('admin.projects.imageField')}
@@ -866,13 +866,13 @@ export default function AdminProyectosPage() {
               galleryProyecto?.imagenes?.map((img) => (
                 <div
                   key={img.id}
-                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-3"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <img
                       src={img.url}
                       alt={img.caption || ''}
-                      className="h-14 w-20 shrink-0 rounded-[3px] border border-[var(--border)] object-cover"
+                      className="h-14 w-20 shrink-0 rounded-[2px] border border-[var(--border)] object-cover"
                     />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-medium text-[var(--text-primary)]">

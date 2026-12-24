@@ -45,11 +45,22 @@
     "evidenceNoProject": "Aún no hay proyectos publicados en la base de datos."
   },
   "home": {
-    "featuredEyebrow": "01 / Selección",
+    "featuredEyebrow": "Selección",
     "featuredTitle": "Proyectos destacados",
     "viewAll": "Ver todos",
     "emptyTitle": "Aún no hay proyectos publicados",
-    "emptyDesc": "Los casos de estudio aparecerán aquí cuando se publiquen desde el panel administrativo."
+    "emptyDesc": "Los casos de estudio aparecerán aquí cuando se publiquen desde el panel administrativo.",
+    "specimenSwitcherLabel": "Seleccionar proyecto destacado",
+    "specimenIndexTitle": "Índice de proyectos",
+    "specimenRoleTitle": "Formación y trayectoria",
+    "specimenMoreWork": "Más proyectos",
+    "specimenNoMedia": "Vista de caso de estudio",
+    "specimenViewExperience": "Ver experiencia",
+    "specimenViewEducation": "Ver educación",
+    "specimenColProject": "Proyecto",
+    "specimenColRole": "Rol",
+    "specimenColCategory": "Categoría",
+    "specimenColStack": "Stack"
   },
   "about": {
     "eyebrow": "Perfil profesional",

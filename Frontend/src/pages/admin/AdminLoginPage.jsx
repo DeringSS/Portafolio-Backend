@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
 
           <div className="flex items-center gap-1.5">
             <div
-              className="inline-flex h-9 items-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs"
+              className="inline-flex h-9 items-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs"
               role="group"
               aria-label={t('a11y.switchLanguage')}
             >
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
                     type="button"
                     onClick={() => handleLanguageChange(code)}
                     aria-pressed={active}
-                    className={`inline-flex min-h-7 min-w-7 items-center justify-center rounded-[3px] px-2 py-0.5 font-medium uppercase transition-colors ${
+                    className={`inline-flex min-h-7 min-w-7 items-center justify-center rounded-[2px] px-2 py-0.5 font-medium uppercase transition-colors ${
                       active
                         ? 'bg-[var(--text-primary)] text-[var(--bg)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
               onClick={toggleTheme}
               aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
               aria-pressed={isDark}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
             >
               {isDark ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -111,11 +111,11 @@ export default function AdminLoginPage() {
 
         <Card padding="lg" className="border-[var(--border-strong)]">
           <div className="mb-6 flex items-center gap-3 border-b border-[var(--border)] pb-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]">
               <Logo variant="mark" size={24} title="" />
             </div>
             <div>
-              <h1 className="font-display text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+              <h1 className="ts-heading-admin text-xl text-[var(--text-primary)]">
                 {t('admin.login.title')}
               </h1>
               <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">

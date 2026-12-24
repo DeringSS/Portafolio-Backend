@@ -45,11 +45,22 @@
     "evidenceNoProject": "No published projects found yet."
   },
   "home": {
-    "featuredEyebrow": "01 / Selected work",
+    "featuredEyebrow": "Selected work",
     "featuredTitle": "Featured projects",
     "viewAll": "View all",
     "emptyTitle": "No published projects yet",
-    "emptyDesc": "Case studies will appear here once published from the admin panel."
+    "emptyDesc": "Case studies will appear here once published from the admin panel.",
+    "specimenSwitcherLabel": "Select featured project",
+    "specimenIndexTitle": "Project index",
+    "specimenRoleTitle": "Education & experience",
+    "specimenMoreWork": "More work",
+    "specimenNoMedia": "Case study overview",
+    "specimenViewExperience": "View experience",
+    "specimenViewEducation": "View education",
+    "specimenColProject": "Project",
+    "specimenColRole": "Role",
+    "specimenColCategory": "Category",
+    "specimenColStack": "Stack"
   },
   "about": {
     "eyebrow": "Professional profile",

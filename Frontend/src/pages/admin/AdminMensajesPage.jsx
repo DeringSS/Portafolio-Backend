@@ -139,7 +139,7 @@ export default function AdminMensajesPage() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedId(msg.id)}
-                    className={`w-full rounded-[4px] border p-4 text-left transition-colors ${
+                    className={`w-full rounded-[2px] border p-4 text-left transition-colors ${
                       isSelected
                         ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                         : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)]'
@@ -180,7 +180,7 @@ export default function AdminMensajesPage() {
               <Card padding="md" className="lg:col-span-3">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
                   <div>
-                    <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                    <h2 className="ts-heading-admin text-lg text-[var(--text-primary)]">
                       {selected.nombre}
                     </h2>
                     <a
@@ -207,7 +207,7 @@ export default function AdminMensajesPage() {
                   </Button>
                 </div>
 
-                <div className="my-6 whitespace-pre-line rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-5 text-sm leading-relaxed text-[var(--text-primary)]">
+                <div className="my-6 whitespace-pre-line rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-5 text-sm leading-relaxed text-[var(--text-primary)]">
                   {selected.mensaje}
                 </div>
 

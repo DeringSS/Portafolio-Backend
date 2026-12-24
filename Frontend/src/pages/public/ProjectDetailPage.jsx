@@ -150,7 +150,7 @@ export default function ProjectDetailPage() {
   if (notFound) {
     return (
       <Card padding="lg" className="mx-auto max-w-xl text-center">
-        <p className="font-mono text-xs tracking-[0.12em] text-[var(--accent-text)] uppercase">
+        <p className="font-mono text-xs text-[var(--accent-text)]">
           {t('notFound.code')}
         </p>
         <h1 className="mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
@@ -236,7 +236,7 @@ export default function ProjectDetailPage() {
             )}
           </div>
 
-          <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+          <h1 className="ts-title text-[clamp(2rem,4vw,3.25rem)] text-[var(--text-primary)]">
             {proyecto.titulo}
           </h1>
 
@@ -250,7 +250,7 @@ export default function ProjectDetailPage() {
             <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs text-[var(--text-secondary)]">
               {proyecto.cliente && (
                 <div>
-                  <span className="font-semibold tracking-[0.04em] text-[var(--text-muted)] uppercase">
+                  <span className="font-semibold text-[var(--text-muted)]">
                     {t('projects.clientLabel')}:{' '}
                   </span>
                   <span className="font-medium text-[var(--text-primary)]">{proyecto.cliente}</span>
@@ -258,7 +258,7 @@ export default function ProjectDetailPage() {
               )}
               {proyecto.rol && (
                 <div>
-                  <span className="font-semibold tracking-[0.04em] text-[var(--text-muted)] uppercase">
+                  <span className="font-semibold text-[var(--text-muted)]">
                     {t('projects.roleLabel')}:{' '}
                   </span>
                   <span className="font-medium text-[var(--text-primary)]">{proyecto.rol}</span>
@@ -270,7 +270,7 @@ export default function ProjectDetailPage() {
           {(proyecto.repo_url || proyecto.demo_url) && (
             <div className="flex flex-wrap gap-3 pt-1">
               {proyecto.demo_url && (
-                <ButtonLink href={proyecto.demo_url} external variant="primary" size="md">
+                <ButtonLink href={proyecto.demo_url} external variant="specimen" size="md">
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span>{t('projects.viewDemo')}</span>
                 </ButtonLink>
@@ -286,13 +286,13 @@ export default function ProjectDetailPage() {
         </header>
 
         {heroImage && (
-          <div className="overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface-subtle)] p-2 sm:p-3">
+          <div className="overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-2 sm:p-3">
             <img
               src={heroImage}
               alt={proyecto.titulo}
               fetchPriority="high"
               decoding="async"
-              className="max-h-[520px] w-full rounded-[3px] border border-[var(--border)] bg-[var(--surface-elevated)] object-contain"
+              className="max-h-[520px] w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] object-contain"
             />
           </div>
         )}
@@ -318,14 +318,14 @@ export default function ProjectDetailPage() {
           {proyecto.tecnologias?.length > 0 && (
             <aside className={secciones.length > 0 ? 'lg:col-span-4' : 'lg:col-span-12'}>
               <Card padding="md" className="lg:sticky lg:top-24">
-                <h2 className="mb-4 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                <h2 className="mb-4 font-sans text-xs font-semibold text-[var(--text-muted)]" style={{ fontStretch: '100%' }}>
                   {t('projects.stackHeading')}
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {proyecto.tecnologias.map((tec) => (
                     <span
                       key={tec.id}
-                      className="inline-flex items-center gap-2 rounded-[3px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
+                      className="inline-flex items-center gap-2 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
                     >
                       {tec.icono_url && (
                         <img
@@ -359,7 +359,7 @@ export default function ProjectDetailPage() {
                   key={img.id}
                   type="button"
                   onClick={() => openLightbox(idx)}
-                  className="group overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--border-strong)]"
+                  className="group overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--border-strong)]"
                 >
                   <div className="aspect-video w-full overflow-hidden bg-[var(--surface-subtle)]">
                     <img
@@ -390,7 +390,7 @@ export default function ProjectDetailPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#16181C]/90 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#111513]/92 p-4"
             role="dialog"
             aria-modal="true"
             aria-label={t('projects.imageViewer')}
@@ -406,7 +406,7 @@ export default function ProjectDetailPage() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={t('projects.closeImage')}
-                className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#525866] bg-[#16181C] text-[#F2F0EA] transition-colors hover:border-[#F2F0EA]"
+                className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#435049] bg-[#111513] text-[#EEF2EE] transition-colors hover:border-[#EEF2EE]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -414,11 +414,11 @@ export default function ProjectDetailPage() {
               <img
                 src={proyecto.imagenes[lightboxIdx].url}
                 alt={proyecto.imagenes[lightboxIdx].caption || proyecto.titulo}
-                className="max-h-[80vh] w-auto rounded-[4px] border border-[#3A404C] object-contain"
+                className="max-h-[80vh] w-auto rounded-[2px] border border-[#2B342F] object-contain"
               />
 
               {proyecto.imagenes[lightboxIdx].caption && (
-                <p className="mt-3 text-center text-sm text-[#F2F0EA]">
+                <p className="mt-3 text-center text-sm text-[#EEF2EE]">
                   {proyecto.imagenes[lightboxIdx].caption}
                 </p>
               )}
@@ -433,11 +433,11 @@ export default function ProjectDetailPage() {
                         (lightboxIdx - 1 + proyecto.imagenes.length) % proyecto.imagenes.length
                       )
                     }
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#525866] bg-[#16181C] text-[#F2F0EA] transition-colors hover:border-[#F2F0EA]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#435049] bg-[#111513] text-[#EEF2EE] transition-colors hover:border-[#EEF2EE]"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <span className="font-mono text-xs text-[#C2BFB7] tabular-nums">
+                  <span className="font-mono text-xs text-[#BAC4BE] tabular-nums">
                     {lightboxIdx + 1} / {proyecto.imagenes.length}
                   </span>
                   <button
@@ -446,7 +446,7 @@ export default function ProjectDetailPage() {
                     onClick={() =>
                       setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length)
                     }
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#525866] bg-[#16181C] text-[#F2F0EA] transition-colors hover:border-[#F2F0EA]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#435049] bg-[#111513] text-[#EEF2EE] transition-colors hover:border-[#EEF2EE]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>

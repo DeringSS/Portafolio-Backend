@@ -170,7 +170,7 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setFiltrosAbiertos((prev) => !prev)}
                 aria-expanded={filtrosAbiertos}
-                className={`inline-flex h-10 items-center gap-2 rounded-[4px] border px-3.5 text-sm font-medium transition-colors active:scale-[0.97] ${
+                className={`inline-flex h-10 items-center gap-2 rounded-[2px] border px-3.5 text-sm font-medium transition-colors active:scale-[0.97] ${
                   filtrosAbiertos || cantidadFiltrosPanel > 0
                     ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-text)]'
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
@@ -179,7 +179,7 @@ export default function ProjectsPage() {
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                 <span>{t('projects.filters')}</span>
                 {cantidadFiltrosPanel > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--cta-bg)] px-1.5 font-mono text-[11px] font-medium text-[var(--cta-text)]">
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-[2px] bg-[var(--cta-bg)] px-1.5 font-mono text-[11px] font-medium text-[var(--cta-text)]">
                     {cantidadFiltrosPanel}
                   </span>
                 )}
@@ -206,7 +206,7 @@ export default function ProjectsPage() {
                 <Card padding="md" className="space-y-5">
                   {categorias.length > 0 && (
                     <div>
-                      <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                      <p className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                         {t('projects.categoryLabel')}
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -231,9 +231,9 @@ export default function ProjectsPage() {
 
                   {tecnologiasDisponibles.length > 0 && (
                     <div className="border-t border-[var(--border)] pt-4">
-                      <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                      <p className="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">
                         {t('projects.technologiesLabel')}{' '}
-                        <span className="font-normal text-[var(--text-muted)] normal-case">
+                        <span className="font-normal text-[var(--text-muted)]">
                           {t('projects.multiSelectHint')}
                         </span>
                       </p>
@@ -282,7 +282,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setCategoriaActiva('todas')}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-[2px] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                 >
                   <span>
                     {t(`projectCategories.${categoriaActiva}`, { defaultValue: categoriaActiva })}
@@ -298,7 +298,7 @@ export default function ProjectsPage() {
                     key={id}
                     type="button"
                     onClick={() => toggleTech(id)}
-                    className="inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
                   >
                     <span>{tec.nombre}</span>
                     <X className="h-3 w-3 text-[var(--text-muted)]" aria-hidden="true" />
