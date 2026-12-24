@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, EyeOff, Image as ImageIcon, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Eye, EyeOff, Image as ImageIcon, Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   createProyecto,
@@ -14,15 +15,17 @@ import {
 } from '../../lib/api.js';
 import { CATEGORIAS_PROYECTO } from '../../lib/format.js';
 import {
-  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
-  FormField,
-  inputClass,
-  selectClass,
-  textareaClass,
 } from '../../components/admin/AdminUi.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { DataList, DataRow } from '../../components/ui/DataTable.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
+import { FormField, Input, Select, Textarea } from '../../components/ui/FormControls.jsx';
+import { Modal } from '../../components/ui/Modal.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -69,6 +72,7 @@ function toSlug(text) {
 }
 
 export default function AdminProyectosPage() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [proyectos, setProyectos] = useState([]);
   const [tecnologias, setTecnologias] = useState([]);
@@ -161,7 +165,7 @@ export default function AdminProyectosPage() {
       demo_url: p.demo_url || '',
       gif_demo_url: p.gif_demo_url || '',
       og_image_url: p.og_image_url || '',
-      tecnologia_ids: (p.tecnologias || []).map((t) => t.id),
+      tecnologia_ids: (p.tecnologias || []).map((tec) => tec.id),
     });
     setFormOpen(true);
     setFeedback(null);
@@ -171,7 +175,7 @@ export default function AdminProyectosPage() {
     setForm((prev) => ({
       ...prev,
       tecnologia_ids: prev.tecnologia_ids.includes(id)
-        ? prev.tecnologia_ids.filter((t) => t !== id)
+        ? prev.tecnologia_ids.filter((item) => item !== id)
         : [...prev.tecnologia_ids, id],
     }));
   };
@@ -211,10 +215,10 @@ export default function AdminProyectosPage() {
 
       if (editingId) {
         await updateProyecto(token, editingId, payload);
-        setFeedback({ type: 'success', message: 'Proyecto actualizado.' });
+        setFeedback({ type: 'success', message: t('admin.projects.updated') });
       } else {
         await createProyecto(token, payload);
-        setFeedback({ type: 'success', message: 'Proyecto creado.' });
+        setFeedback({ type: 'success', message: t('admin.projects.created') });
       }
       setFormOpen(false);
       setEditingId(null);
@@ -232,9 +236,13 @@ export default function AdminProyectosPage() {
     setFeedback(null);
     try {
       await updateProyecto(token, p.id, { estado: nuevoEstado });
+      const statusLabel =
+        nuevoEstado === 'publicado'
+          ? t('admin.projects.filterPublished')
+          : t('admin.projects.filterDraft');
       setFeedback({
         type: 'success',
-        message: `"${p.titulo}" ahora está en estado ${nuevoEstado}.`,
+        message: t('admin.projects.statusChanged', { title: p.titulo, status: statusLabel }),
       });
       await loadAll();
     } catch (err) {
@@ -249,7 +257,7 @@ export default function AdminProyectosPage() {
       await deleteProyecto(token, toDelete.id);
       if (galleryProyectoId === toDelete.id) setGalleryProyectoId(null);
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Proyecto eliminado.' });
+      setFeedback({ type: 'success', message: t('admin.projects.deleted') });
       await loadAll();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -271,7 +279,7 @@ export default function AdminProyectosPage() {
         orden: imgForm.orden === '' ? 0 : Number(imgForm.orden),
       });
       setImgForm({ url: '', caption: '', orden: '0' });
-      setImgFeedback({ type: 'success', message: 'Imagen agregada al proyecto.' });
+      setImgFeedback({ type: 'success', message: t('admin.projects.imageAdded') });
       await loadAll();
     } catch (err) {
       setImgFeedback({ type: 'error', message: err.message });
@@ -298,7 +306,7 @@ export default function AdminProyectosPage() {
     try {
       await deleteProyectoImagen(token, galleryProyecto.id, imgToDelete.id);
       setImgToDelete(null);
-      setImgFeedback({ type: 'success', message: 'Imagen eliminada.' });
+      setImgFeedback({ type: 'success', message: t('admin.projects.imageDeleted') });
       await loadAll();
     } catch (err) {
       setImgFeedback({ type: 'error', message: err.message });
@@ -311,34 +319,33 @@ export default function AdminProyectosPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Casos de estudio"
-        title="Proyectos"
-        subtitle="Crea proyectos en borrador, publícalos cuando estén listos y gestiona su galería."
+        eyebrow={t('admin.projects.eyebrow')}
+        title={t('admin.projects.title')}
+        subtitle={t('admin.projects.subtitle')}
       />
 
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
-            {['todos', 'publicado', 'borrador'].map((est) => (
-              <button
-                key={est}
-                type="button"
-                onClick={() => setEstadoFiltro(est)}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${
-                  estadoFiltro === est
-                    ? 'cta-primary-glow border border-white/15 text-[var(--cta-text)]'
-                    : 'card-elevated border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--gold-border)] hover:text-[var(--text-primary)]'
-                }`}
+            {[
+              { id: 'todos', label: t('admin.projects.filterAll') },
+              { id: 'publicado', label: t('admin.projects.filterPublished') },
+              { id: 'borrador', label: t('admin.projects.filterDraft') },
+            ].map((est) => (
+              <FilterButton
+                key={est.id}
+                active={estadoFiltro === est.id}
+                onClick={() => setEstadoFiltro(est.id)}
               >
-                {est}
-              </button>
+                {est.label}
+              </FilterButton>
             ))}
           </div>
 
-          <button type="button" onClick={openCreate} className={adminPrimaryBtnClass}>
+          <Button variant="primary" size="md" onClick={openCreate}>
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Nuevo proyecto</span>
-          </button>
+            <span>{t('admin.projects.newProject')}</span>
+          </Button>
         </div>
 
         <FeedbackBanner
@@ -348,159 +355,159 @@ export default function AdminProyectosPage() {
         />
 
         {formOpen && (
-          <form
+          <Card
+            as="form"
             onSubmit={handleSubmit}
-            className="card-elevated space-y-5 rounded-lg border border-[var(--gold-border)] p-6"
+            padding="md"
+            className="space-y-5 border-[var(--border-strong)] sm:p-6"
           >
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                {editingId ? 'Editar proyecto' : 'Nuevo proyecto'}
+              <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                {editingId ? t('admin.projects.editProject') : t('admin.projects.newProject')}
               </h2>
-              <button
-                type="button"
-                onClick={() => setFormOpen(false)}
-                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                Cerrar
-              </button>
+              <Button variant="ghost" size="sm" onClick={() => setFormOpen(false)}>
+                {t('common.close')}
+              </Button>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Título" required>
-                <input
+              <FormField htmlFor="proy-title" label={t('admin.projects.titleField')} required>
+                <Input
+                  id="proy-title"
                   type="text"
                   required
                   maxLength={200}
                   value={form.titulo}
                   onChange={(e) => setForm((p) => ({ ...p, titulo: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="Slug (URL kebab-case)" required>
+              <FormField htmlFor="proy-slug" label={t('admin.projects.slugField')} required>
                 <div className="flex gap-2">
-                  <input
+                  <Input
+                    id="proy-slug"
                     type="text"
                     required
                     maxLength={120}
                     value={form.slug}
                     onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value }))}
-                    placeholder="auditoria-api-fintech"
-                    className={`${inputClass} font-mono`}
+                    placeholder="sitio-web-studio"
+                    className="font-mono"
                   />
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="md"
                     onClick={() => setForm((p) => ({ ...p, slug: toSlug(p.titulo) }))}
-                    className="shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 font-mono text-xs text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                    className="shrink-0"
                   >
-                    Generar
-                  </button>
+                    {t('admin.projects.generateSlug')}
+                  </Button>
                 </div>
               </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-4">
-              <FormField label="Categoría" required>
-                <select
+              <FormField htmlFor="proy-cat" label={t('admin.projects.category')} required>
+                <Select
+                  id="proy-cat"
                   required
                   value={form.categoria}
                   onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
-                  className={selectClass}
                 >
                   {CATEGORIAS_PROYECTO.map((cat) => (
                     <option key={cat} value={cat}>
-                      {cat}
+                      {t(`projectCategories.${cat}`, { defaultValue: cat })}
                     </option>
                   ))}
-                </select>
+                </Select>
               </FormField>
 
-              <FormField label="Estado">
-                <select
+              <FormField htmlFor="proy-status" label={t('admin.projects.status')}>
+                <Select
+                  id="proy-status"
                   value={form.estado}
                   onChange={(e) => setForm((p) => ({ ...p, estado: e.target.value }))}
-                  className={selectClass}
                 >
-                  <option value="borrador">Borrador</option>
-                  <option value="publicado">Publicado</option>
-                </select>
+                  <option value="borrador">{t('admin.projects.filterDraft')}</option>
+                  <option value="publicado">{t('admin.projects.filterPublished')}</option>
+                </Select>
               </FormField>
 
-              <FormField label="Equipo">
-                <select
+              <FormField htmlFor="proy-team" label={t('admin.projects.team')}>
+                <Select
+                  id="proy-team"
                   value={form.tipo_equipo}
                   onChange={(e) => setForm((p) => ({ ...p, tipo_equipo: e.target.value }))}
-                  className={selectClass}
                 >
-                  <option value="">Sin especificar</option>
-                  <option value="solo">Individual</option>
-                  <option value="equipo">En equipo</option>
-                </select>
+                  <option value="">{t('admin.projects.teamUnspecified')}</option>
+                  <option value="solo">{t('admin.projects.teamSolo')}</option>
+                  <option value="equipo">{t('admin.projects.teamGroup')}</option>
+                </Select>
               </FormField>
 
-              <FormField label="Orden">
-                <input
+              <FormField htmlFor="proy-order" label={t('admin.projects.order')}>
+                <Input
+                  id="proy-order"
                   type="number"
                   min={0}
                   max={9999}
                   value={form.orden}
                   onChange={(e) => setForm((p) => ({ ...p, orden: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Cliente">
-                <input
+              <FormField htmlFor="proy-client" label={t('admin.projects.client')}>
+                <Input
+                  id="proy-client"
                   type="text"
                   maxLength={200}
                   value={form.cliente}
                   onChange={(e) => setForm((p) => ({ ...p, cliente: e.target.value }))}
-                  placeholder="Ej. Municipalidad de Cañas"
-                  className={inputClass}
+                  placeholder={t('admin.projects.clientPlaceholder')}
                 />
               </FormField>
 
-              <FormField label="Mi rol">
-                <input
+              <FormField htmlFor="proy-role" label={t('admin.projects.role')}>
+                <Input
+                  id="proy-role"
                   type="text"
                   maxLength={150}
                   value={form.rol}
                   onChange={(e) => setForm((p) => ({ ...p, rol: e.target.value }))}
-                  placeholder="Ej. Desarrollador Backend"
-                  className={inputClass}
+                  placeholder={t('admin.projects.rolePlaceholder')}
                 />
               </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-4">
-              <FormField label="Fecha inicio">
-                <input
+              <FormField htmlFor="proy-start" label={t('admin.projects.startDate')}>
+                <Input
+                  id="proy-start"
                   type="date"
                   value={form.fecha_inicio}
                   onChange={(e) => setForm((p) => ({ ...p, fecha_inicio: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="Fecha fin">
-                <input
+              <FormField htmlFor="proy-end" label={t('admin.projects.endDate')}>
+                <Input
+                  id="proy-end"
                   type="date"
                   value={form.fecha_fin}
                   onChange={(e) => setForm((p) => ({ ...p, fecha_fin: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="Tiempo de desarrollo">
-                <input
+              <FormField htmlFor="proy-time" label={t('admin.projects.devTime')}>
+                <Input
+                  id="proy-time"
                   type="text"
                   maxLength={100}
                   value={form.tiempo_desarrollo}
                   onChange={(e) => setForm((p) => ({ ...p, tiempo_desarrollo: e.target.value }))}
-                  placeholder="Ej. 3 semanas"
-                  className={inputClass}
+                  placeholder={t('admin.projects.devTimePlaceholder')}
                 />
               </FormField>
 
@@ -512,419 +519,398 @@ export default function AdminProyectosPage() {
                     onChange={(e) => setForm((p) => ({ ...p, destacado: e.target.checked }))}
                     className="h-4 w-4 accent-[var(--accent)]"
                   />
-                  <span>Proyecto destacado</span>
+                  <span>{t('admin.projects.featured')}</span>
                 </label>
               </div>
             </div>
 
-            <FormField label="Descripción corta" required>
-              <textarea
+            <FormField htmlFor="proy-short" label={t('admin.projects.shortDesc')} required>
+              <Textarea
+                id="proy-short"
                 rows={2}
                 required
                 maxLength={500}
                 value={form.descripcion_corta}
                 onChange={(e) => setForm((p) => ({ ...p, descripcion_corta: e.target.value }))}
-                className={textareaClass}
               />
             </FormField>
 
-            <FormField label="Descripción general">
-              <textarea
+            <FormField htmlFor="proy-desc" label={t('admin.projects.generalDesc')}>
+              <Textarea
+                id="proy-desc"
                 rows={3}
                 value={form.descripcion}
                 onChange={(e) => setForm((p) => ({ ...p, descripcion: e.target.value }))}
-                className={textareaClass}
               />
             </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Problema">
-                <textarea
+              <FormField htmlFor="proy-prob" label={t('admin.projects.problem')}>
+                <Textarea
+                  id="proy-prob"
                   rows={3}
                   value={form.problema}
                   onChange={(e) => setForm((p) => ({ ...p, problema: e.target.value }))}
-                  className={textareaClass}
                 />
               </FormField>
 
-              <FormField label="Solución">
-                <textarea
+              <FormField htmlFor="proy-sol" label={t('admin.projects.solution')}>
+                <Textarea
+                  id="proy-sol"
                   rows={3}
                   value={form.solucion}
                   onChange={(e) => setForm((p) => ({ ...p, solucion: e.target.value }))}
-                  className={textareaClass}
                 />
               </FormField>
 
-              <FormField label="Resultado">
-                <textarea
+              <FormField htmlFor="proy-res" label={t('admin.projects.result')}>
+                <Textarea
+                  id="proy-res"
                   rows={3}
                   value={form.resultado}
                   onChange={(e) => setForm((p) => ({ ...p, resultado: e.target.value }))}
-                  className={textareaClass}
                 />
               </FormField>
 
-              <FormField label="Retos técnicos">
-                <textarea
+              <FormField htmlFor="proy-chal" label={t('admin.projects.challenges')}>
+                <Textarea
+                  id="proy-chal"
                   rows={3}
                   value={form.retos_tecnicos}
                   onChange={(e) => setForm((p) => ({ ...p, retos_tecnicos: e.target.value }))}
-                  className={textareaClass}
                 />
               </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Meta Title (SEO)" hint="Máximo 160 caracteres">
-                <input
+              <FormField
+                htmlFor="proy-meta-t"
+                label={t('admin.projects.metaTitle')}
+                hint={t('admin.projects.metaTitleHint')}
+              >
+                <Input
+                  id="proy-meta-t"
                   type="text"
                   maxLength={160}
                   value={form.meta_title}
                   onChange={(e) => setForm((p) => ({ ...p, meta_title: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="Meta Description (SEO)" hint="Máximo 320 caracteres">
-                <input
+              <FormField
+                htmlFor="proy-meta-d"
+                label={t('admin.projects.metaDesc')}
+                hint={t('admin.projects.metaDescHint')}
+              >
+                <Input
+                  id="proy-meta-d"
                   type="text"
                   maxLength={320}
                   value={form.meta_description}
                   onChange={(e) => setForm((p) => ({ ...p, meta_description: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <FormField label="Repositorio URL">
-                <input
+              <FormField htmlFor="proy-repo" label={t('admin.projects.repoUrl')}>
+                <Input
+                  id="proy-repo"
                   type="url"
                   value={form.repo_url}
                   onChange={(e) => setForm((p) => ({ ...p, repo_url: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="Demo URL">
-                <input
+              <FormField htmlFor="proy-demo" label={t('admin.projects.demoUrl')}>
+                <Input
+                  id="proy-demo"
                   type="url"
                   value={form.demo_url}
                   onChange={(e) => setForm((p) => ({ ...p, demo_url: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
 
-              <FormField label="GIF Demo URL">
-                <input
+              <FormField htmlFor="proy-gif" label={t('admin.projects.gifUrl')}>
+                <Input
+                  id="proy-gif"
                   type="url"
                   value={form.gif_demo_url}
                   onChange={(e) => setForm((p) => ({ ...p, gif_demo_url: e.target.value }))}
-                  className={inputClass}
                 />
               </FormField>
             </div>
 
             <FileUploadField
-              label="Imagen de portada / OG Image"
+              label={t('admin.projects.coverImage')}
               value={form.og_image_url}
               onChange={(url) => setForm((p) => ({ ...p, og_image_url: url }))}
               token={token}
               carpeta="proyecto"
             />
 
-            <FormField label="Tecnologías asociadas">
+            <FormField label={t('admin.projects.associatedTechs')}>
               {tecnologias.length === 0 ? (
-                <div className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-                  Aún no hay tecnologías registradas en el catálogo. Agrégalas primero en{' '}
+                <div className="rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+                  {t('admin.noTechsPrefix')}{' '}
                   <Link
                     to="/admin/tecnologias"
                     className="font-medium text-[var(--accent-text)] underline"
                   >
-                    Ir a Tecnologías
+                    {t('admin.goToTechs')}
                   </Link>
                   .
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] p-3">
-                  {tecnologias.map((tec) => {
-                    const selected = form.tecnologia_ids.includes(tec.id);
-                    return (
-                      <button
-                        key={tec.id}
-                        type="button"
-                        onClick={() => toggleTec(tec.id)}
-                        className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
-                          selected
-                            ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                            : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {tec.nombre}
-                      </button>
-                    );
-                  })}
+                <div className="flex flex-wrap gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3">
+                  {tecnologias.map((tec) => (
+                    <FilterButton
+                      key={tec.id}
+                      variant="subtle"
+                      active={form.tecnologia_ids.includes(tec.id)}
+                      onClick={() => toggleTec(tec.id)}
+                    >
+                      {tec.nombre}
+                    </FilterButton>
+                  ))}
                 </div>
               )}
             </FormField>
 
             <div className="flex justify-end gap-3 border-t border-[var(--border)] pt-4">
-              <button
-                type="button"
-                onClick={() => setFormOpen(false)}
-                className="rounded-md border border-[var(--border-strong)] px-4 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
-              >
-                Cancelar
-              </button>
-              <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+              <Button variant="secondary" size="md" onClick={() => setFormOpen(false)}>
+                {t('common.cancel')}
+              </Button>
+              <Button type="submit" variant="primary" size="md" disabled={saving}>
                 {saving
-                  ? 'Guardando...'
+                  ? t('common.saving')
                   : editingId
-                  ? 'Actualizar proyecto'
-                  : 'Crear proyecto'}
-              </button>
+                  ? t('admin.projects.updateBtn')
+                  : t('admin.projects.createBtn')}
+              </Button>
             </div>
-          </form>
+          </Card>
         )}
 
         {loading ? (
-          <LoadingState label="Cargando proyectos..." />
+          <LoadingState label={t('admin.projects.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadAll()} />
         ) : filtrados.length === 0 ? (
           <EmptyState
-            title="Sin proyectos"
-            description="No hay proyectos en esta vista. Crea uno con el botón superior."
+            title={t('admin.projects.emptyTitle')}
+            description={t('admin.projects.emptyDesc')}
           />
         ) : (
-          <div className="space-y-3">
+          <DataList>
             {filtrados.map((p) => (
-              <div
-                key={p.id}
-                className="card-elevated card-interactive-glow flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
-              >
+              <DataRow key={p.id}>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium uppercase ${
-                        p.estado === 'publicado'
-                          ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]'
-                          : 'border-[var(--accent)]/35 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                      }`}
-                    >
-                      {p.estado}
-                    </span>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {p.categoria}
-                    </span>
+                    <Badge variant={p.estado === 'publicado' ? 'success' : 'accent'}>
+                      {p.estado === 'publicado'
+                        ? t('admin.projects.filterPublished')
+                        : t('admin.projects.filterDraft')}
+                    </Badge>
+                    <Badge variant="neutral">
+                      {t(`projectCategories.${p.categoria}`, { defaultValue: p.categoria })}
+                    </Badge>
                     {p.destacado && (
-                      <span className="font-mono text-[11px] font-medium text-[var(--gold-text)]">
-                        ★ Destacado
-                      </span>
+                      <Badge variant="gold">{t('admin.projects.featuredBadge')}</Badge>
                     )}
                   </div>
-                  <p className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                  <p className="font-display mt-1.5 text-base font-semibold text-[var(--text-primary)]">
                     {p.titulo}
                   </p>
                   <p className="font-mono text-xs text-[var(--text-muted)]">
-                    /{p.slug} · {p.imagenes?.length || 0} imágenes · {p.tecnologias?.length || 0}{' '}
-                    tecnologías
+                    /{p.slug} · {t('admin.projects.imagesCount', { count: p.imagenes?.length || 0 })} ·{' '}
+                    {t('admin.projects.techsCount', { count: p.tecnologias?.length || 0 })}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => handleToggleEstado(p)}
-                    title={p.estado === 'publicado' ? 'Pasar a borrador' : 'Publicar'}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+                    title={
+                      p.estado === 'publicado'
+                        ? t('admin.projects.hideTitle')
+                        : t('admin.projects.publishTitle')
+                    }
                   >
                     {p.estado === 'publicado' ? (
                       <>
                         <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Ocultar</span>
+                        <span>{t('admin.projects.hide')}</span>
                       </>
                     ) : (
                       <>
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Publicar</span>
+                        <span>{t('admin.projects.publish')}</span>
                       </>
                     )}
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => {
                       setGalleryProyectoId(p.id);
                       setImgFeedback(null);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Imágenes</span>
-                  </button>
+                    <span>{t('admin.projects.images')}</span>
+                  </Button>
 
-                  <button
-                    type="button"
-                    aria-label={`Editar ${p.titulo}`}
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`${t('common.edit')} ${p.titulo}`}
                     onClick={() => openEdit(p)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
-                    aria-label={`Eliminar ${p.titulo}`}
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={`${t('common.delete')} ${p.titulo}`}
                     onClick={() => setToDelete(p)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </DataRow>
             ))}
-          </div>
+          </DataList>
         )}
       </div>
 
       {/* Modal de galería del proyecto */}
-      {galleryProyecto && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                  Imágenes de {galleryProyecto.titulo}
-                </h3>
-                <p className="font-mono text-xs text-[var(--text-muted)]">
-                  Sube evidencias o pega URLs externas.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setGalleryProyectoId(null)}
-                aria-label="Cerrar galería"
-                className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-1.5 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+      <Modal
+        open={Boolean(galleryProyecto)}
+        onClose={() => setGalleryProyectoId(null)}
+        size="lg"
+        title={
+          galleryProyecto
+            ? t('admin.projects.galleryTitle', { title: galleryProyecto.titulo })
+            : ''
+        }
+        description={t('admin.projects.galleryDesc')}
+        closeLabel={t('admin.projects.closeGallery')}
+      >
+        <div className="space-y-5">
+          <FeedbackBanner
+            type={imgFeedback?.type}
+            message={imgFeedback?.message}
+            onClose={() => setImgFeedback(null)}
+          />
 
-            <FeedbackBanner
-              type={imgFeedback?.type}
-              message={imgFeedback?.message}
-              onClose={() => setImgFeedback(null)}
+          <form
+            onSubmit={handleAddImage}
+            className="space-y-3 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4"
+          >
+            <FileUploadField
+              label={t('admin.projects.imageField')}
+              required
+              value={imgForm.url}
+              onChange={(url) => setImgForm((p) => ({ ...p, url }))}
+              token={token}
+              carpeta="proyecto"
             />
 
-            <form
-              onSubmit={handleAddImage}
-              className="mt-4 space-y-3 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)]/50 p-4"
-            >
-              <FileUploadField
-                label="Imagen"
-                required
-                value={imgForm.url}
-                onChange={(url) => setImgForm((p) => ({ ...p, url }))}
-                token={token}
-                carpeta="proyecto"
-              />
-
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="sm:col-span-2">
-                  <FormField label="Caption / Pie de imagen">
-                    <input
-                      type="text"
-                      maxLength={300}
-                      value={imgForm.caption}
-                      onChange={(e) => setImgForm((p) => ({ ...p, caption: e.target.value }))}
-                      className={inputClass}
-                    />
-                  </FormField>
-                </div>
-                <FormField label="Orden">
-                  <input
-                    type="number"
-                    min={0}
-                    max={9999}
-                    value={imgForm.orden}
-                    onChange={(e) => setImgForm((p) => ({ ...p, orden: e.target.value }))}
-                    className={inputClass}
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <FormField htmlFor="img-caption" label={t('admin.projects.caption')}>
+                  <Input
+                    id="img-caption"
+                    type="text"
+                    maxLength={300}
+                    value={imgForm.caption}
+                    onChange={(e) => setImgForm((p) => ({ ...p, caption: e.target.value }))}
                   />
                 </FormField>
               </div>
+              <FormField htmlFor="img-order" label={t('admin.projects.order')}>
+                <Input
+                  id="img-order"
+                  type="number"
+                  min={0}
+                  max={9999}
+                  value={imgForm.orden}
+                  onChange={(e) => setImgForm((p) => ({ ...p, orden: e.target.value }))}
+                />
+              </FormField>
+            </div>
 
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={imgSaving || !imgForm.url}
-                  className={`${adminPrimaryBtnClass} text-xs`}
+            <div className="flex justify-end">
+              <Button
+                type="submit"
+                variant="primary"
+                size="sm"
+                disabled={imgSaving || !imgForm.url}
+              >
+                {imgSaving ? t('admin.projects.addingImage') : t('admin.projects.addImage')}
+              </Button>
+            </div>
+          </form>
+
+          <div className="space-y-3">
+            {galleryProyecto?.imagenes?.length === 0 ? (
+              <p className="py-4 text-center text-sm text-[var(--text-muted)]">
+                {t('admin.projects.emptyGallery')}
+              </p>
+            ) : (
+              galleryProyecto?.imagenes?.map((img) => (
+                <div
+                  key={img.id}
+                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3"
                 >
-                  {imgSaving ? 'Agregando...' : 'Agregar imagen'}
-                </button>
-              </div>
-            </form>
-
-            <div className="mt-5 space-y-3">
-              {galleryProyecto.imagenes?.length === 0 ? (
-                <p className="text-center font-mono text-xs text-[var(--text-muted)]">
-                  Este proyecto aún no tiene imágenes en su galería.
-                </p>
-              ) : (
-                galleryProyecto.imagenes.map((img) => (
-                  <div
-                    key={img.id}
-                    className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] p-3"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <img
-                        src={img.url}
-                        alt={img.caption || ''}
-                        className="h-14 w-20 shrink-0 rounded object-cover"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-xs text-[var(--text-primary)]">
-                          {img.caption || 'Sin descripción'}
-                        </p>
-                        <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
-                          <span>Orden:</span>
-                          <input
-                            type="number"
-                            min={0}
-                            max={9999}
-                            defaultValue={img.orden ?? 0}
-                            onBlur={(e) => handleUpdateImageOrder(img, e.target.value)}
-                            className="w-16 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--text-primary)]"
-                          />
-                        </div>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <img
+                      src={img.url}
+                      alt={img.caption || ''}
+                      className="h-14 w-20 shrink-0 rounded-[3px] border border-[var(--border)] object-cover"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-medium text-[var(--text-primary)]">
+                        {img.caption || t('admin.projects.noCaption')}
+                      </p>
+                      <div className="mt-1 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                        <span>{t('admin.projects.orderLabel')}</span>
+                        <input
+                          type="number"
+                          min={0}
+                          max={9999}
+                          defaultValue={img.orden ?? 0}
+                          onBlur={(e) => handleUpdateImageOrder(img, e.target.value)}
+                          className="w-16 rounded-[3px] border border-[var(--border)] bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-primary)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none"
+                        />
                       </div>
                     </div>
-
-                    <button
-                      type="button"
-                      aria-label="Eliminar imagen"
-                      onClick={() => setImgToDelete(img)}
-                      className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--text-muted)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
                   </div>
-                ))
-              )}
-            </div>
+
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={t('admin.projects.deleteImage')}
+                    onClick={() => setImgToDelete(img)}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                </div>
+              ))
+            )}
           </div>
         </div>
-      )}
+      </Modal>
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar proyecto"
-        description={`¿Seguro que deseas eliminar "${toDelete?.titulo}"? Se eliminarán también sus imágenes asociadas.`}
+        title={t('admin.projects.deleteTitle')}
+        description={t('admin.projects.deleteDesc', { title: toDelete?.titulo })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}
@@ -932,8 +918,8 @@ export default function AdminProyectosPage() {
 
       <ConfirmDeleteModal
         open={Boolean(imgToDelete)}
-        title="Eliminar imagen"
-        description="¿Seguro que deseas eliminar esta imagen del proyecto?"
+        title={t('admin.projects.deleteImage')}
+        description={t('admin.projects.deleteImageDesc')}
         loading={deleting}
         onConfirm={handleDeleteImage}
         onCancel={() => setImgToDelete(null)}

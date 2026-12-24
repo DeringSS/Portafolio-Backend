@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark" class="dark">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,23 +8,23 @@
       name="description"
       content="Portafolio profesional de desarrollo web full stack junior desde Costa Rica."
     />
-    <meta name="theme-color" content="#0B0D10" />
+    <meta name="theme-color" content="#F2F0EA" />
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('portfolio_theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
           var root = document.documentElement;
           root.dataset.theme = theme;
           root.classList.toggle('dark', theme === 'dark');
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) {
-            meta.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#FAFAFA');
+            meta.setAttribute('content', theme === 'dark' ? '#131518' : '#F2F0EA');
           }
         } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
-          document.documentElement.classList.add('dark');
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
@@ -51,22 +51,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
-    <link
-      id="google-fonts-css"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;500;600;700&display=swap"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      />
-    </noscript>
   </head>
   <body class="antialiased">
     <div id="root"></div>

@@ -1,6 +1,3 @@
-import { m } from 'framer-motion';
-import { DURATION, EASE_EDITORIAL } from './MotionPrimitives.jsx';
-
 const PADDING = {
   none: '',
   sm: 'p-4',
@@ -16,23 +13,9 @@ export function Card({
   children,
   ...props
 }) {
-  const baseClass = `card-elevated rounded-lg border border-[var(--border)] transition-[border-color,box-shadow,background-color] duration-200 ${
-    interactive ? 'card-interactive-glow' : ''
+  const baseClass = `card-editorial rounded-[4px] border border-[var(--border)] transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] ${
+    interactive ? 'card-interactive-editorial' : ''
   } ${PADDING[padding] ?? PADDING.md} ${className}`;
-
-  if (interactive) {
-    const MotionTag = as === 'article' ? m.article : m.div;
-    return (
-      <MotionTag
-        whileHover={{ y: -2 }}
-        transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-        className={baseClass}
-        {...props}
-      >
-        {children}
-      </MotionTag>
-    );
-  }
 
   const Tag = as;
   return (

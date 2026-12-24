@@ -63,14 +63,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95">
       <Container className="flex h-16 items-center justify-between gap-3">
         {/* Marca */}
         <Link
           to={getRoutePath(lang, 'home')}
-          className="inline-flex min-w-0 items-center gap-2.5 rounded-md py-1 text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--gold-text)]"
+          className="font-display inline-flex min-w-0 items-center gap-2.5 rounded-[4px] py-1 text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
         >
-          <Logo variant="mark" size={28} title="" />
+          <Logo variant="mark" size={26} title="" />
           <span className="truncate">{nombre}</span>
         </Link>
 
@@ -81,7 +81,7 @@ export function Navbar() {
               key={item.key}
               to={getRoutePath(lang, item.key)}
               className={({ isActive }) =>
-                `relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                `relative rounded-[4px] px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? 'text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -93,10 +93,10 @@ export function Navbar() {
                   <span>{t(item.labelKey)}</span>
                   {isActive && (
                     <m.span
-                      initial={{ opacity: 0, scaleX: 0.4 }}
+                      initial={{ opacity: 0, scaleX: 0.5 }}
                       animate={{ opacity: 1, scaleX: 1 }}
                       transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-                      className="absolute right-3 bottom-0.5 left-3 h-0.5 rounded-full bg-gradient-to-r from-[var(--gold-bright)] to-[var(--accent)] shadow-[0_0_10px_var(--gold-glow)]"
+                      className="absolute right-3 bottom-0.5 left-3 h-[2px] bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                   )}
@@ -113,7 +113,7 @@ export function Navbar() {
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-9 items-center gap-1 rounded-md px-2.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
+              className="hidden h-9 items-center gap-1 rounded-[4px] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
             >
               <span>{t('nav.cv')}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function Navbar() {
 
           {/* Selector de idioma ES / EN */}
           <div
-            className="inline-flex h-9 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-xs"
+            className="inline-flex h-10 items-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs sm:h-9"
             role="group"
             aria-label={t('a11y.switchLanguage')}
           >
@@ -134,9 +134,9 @@ export function Navbar() {
                   type="button"
                   onClick={() => handleLanguageChange(code)}
                   aria-pressed={active}
-                  className={`rounded px-2 py-1 uppercase transition-colors ${
+                  className={`inline-flex min-h-8 min-w-8 items-center justify-center rounded-[3px] px-2.5 py-1 font-medium uppercase transition-colors active:scale-[0.97] sm:min-h-7 sm:min-w-7 sm:px-2 ${
                     active
-                      ? 'bg-[var(--gold-soft)] font-semibold text-[var(--gold-text)] ring-1 ring-inset ring-[var(--gold-border)]'
+                      ? 'bg-[var(--text-primary)] text-[var(--bg)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -153,7 +153,7 @@ export function Navbar() {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
@@ -189,7 +189,7 @@ export function Navbar() {
             aria-label={mobileOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -205,11 +205,11 @@ export function Navbar() {
         {mobileOpen && (
           <m.div
             id="mobile-nav-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] md:hidden"
+            className="border-t border-[var(--border)] bg-[var(--bg)] md:hidden"
           >
             <Container className="py-4">
               <nav aria-label={t('a11y.mainNav')}>
@@ -219,7 +219,7 @@ export function Navbar() {
                       to={getRoutePath(lang, 'home')}
                       end
                       className={({ isActive }) =>
-                        `flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                        `flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-medium transition-colors ${
                           isActive
                             ? 'bg-[var(--surface-subtle)] text-[var(--accent-text)]'
                             : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'
@@ -234,7 +234,7 @@ export function Navbar() {
                       <NavLink
                         to={getRoutePath(lang, item.key)}
                         className={({ isActive }) =>
-                          `flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                          `flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-medium transition-colors ${
                             isActive
                               ? 'bg-[var(--surface-subtle)] text-[var(--accent-text)]'
                               : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'

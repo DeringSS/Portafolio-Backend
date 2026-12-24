@@ -1,23 +1,31 @@
 import { Link } from 'react-router-dom';
-import { m } from 'framer-motion';
 
 const VARIANTS = {
   primary:
-    'cta-primary-glow text-[var(--cta-text)] border border-white/15',
+    'bg-[var(--cta-bg)] text-[var(--cta-text)] border border-transparent hover:bg-[var(--cta-hover)]',
   secondary:
-    'bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:border-[var(--gold-border-strong)] hover:text-[var(--gold-text)]',
+    'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] hover:border-[var(--text-primary)]',
   ghost:
     'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]',
+  danger:
+    'bg-[var(--danger)] text-white border border-transparent hover:opacity-90',
+  dangerOutline:
+    'bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger-border)] hover:bg-[var(--danger)] hover:text-white',
 };
 
 const SIZES = {
   sm: 'h-9 px-3.5 text-xs gap-1.5',
   md: 'h-10 px-4 text-sm gap-2',
   lg: 'h-11 px-5 text-sm gap-2',
+  icon: 'h-9 w-9 p-0 shrink-0',
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-md font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-[4px] font-medium transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
+
+export function getButtonClasses(variant = 'primary', size = 'md', className = '') {
+  return `${BASE_CLASSES} ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`.trim();
+}
 
 export function Button({
   variant = 'primary',
@@ -28,15 +36,13 @@ export function Button({
   ...props
 }) {
   return (
-    <m.button
+    <button
       type={type}
-      whileTap={{ scale: 0.985 }}
-      transition={{ duration: 0.12 }}
-      className={`${BASE_CLASSES} ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`}
+      className={getButtonClasses(variant, size, className)}
       {...props}
     >
       {children}
-    </m.button>
+    </button>
   );
 }
 
@@ -50,7 +56,7 @@ export function ButtonLink({
   children,
   ...props
 }) {
-  const classes = `${BASE_CLASSES} active:scale-[0.985] ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`;
+  const classes = getButtonClasses(variant, size, className);
 
   if (to) {
     return (

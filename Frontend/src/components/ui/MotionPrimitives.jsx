@@ -1,11 +1,11 @@
 import { m, useReducedMotion } from 'framer-motion';
 
-export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
+export const EASE_EDITORIAL = [0.23, 1, 0.32, 1];
 
 export const DURATION = {
-  fast: 0.2,
-  base: 0.35,
-  reveal: 0.45,
+  fast: 0.15,
+  base: 0.24,
+  reveal: 0.32,
 };
 
 export function RouteTransition({ children, className = '' }) {
@@ -13,10 +13,10 @@ export function RouteTransition({ children, className = '' }) {
 
   return (
     <m.div
-      initial={{ opacity: 0, y: reduced ? 0 : 6 }}
+      initial={{ opacity: 0, y: reduced ? 0 : 4 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: reduced ? 0 : -4 }}
-      transition={{ duration: reduced ? 0.1 : 0.22, ease: EASE_EDITORIAL }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0.08 : 0.16, ease: EASE_EDITORIAL }}
       className={className}
     >
       {children}
@@ -24,7 +24,7 @@ export function RouteTransition({ children, className = '' }) {
   );
 }
 
-export function Reveal({ children, className = '', delay = 0, y = 14 }) {
+export function Reveal({ children, className = '', delay = 0, y = 10 }) {
   const reduced = useReducedMotion();
 
   return (
@@ -33,7 +33,7 @@ export function Reveal({ children, className = '', delay = 0, y = 14 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: reduced ? 0.12 : DURATION.reveal,
+        duration: reduced ? 0.1 : DURATION.reveal,
         ease: EASE_EDITORIAL,
         delay: reduced ? 0 : delay,
       }}
@@ -44,7 +44,7 @@ export function Reveal({ children, className = '', delay = 0, y = 14 }) {
   );
 }
 
-export function StaggerContainer({ children, className = '', staggerDelay = 0.06, delay = 0 }) {
+export function StaggerContainer({ children, className = '', staggerDelay = 0.045, delay = 0 }) {
   const reduced = useReducedMotion();
 
   return (
@@ -68,7 +68,7 @@ export function StaggerContainer({ children, className = '', staggerDelay = 0.06
   );
 }
 
-export function StaggerItem({ children, className = '', y = 12 }) {
+export function StaggerItem({ children, className = '', y = 10 }) {
   const reduced = useReducedMotion();
 
   return (
@@ -79,7 +79,7 @@ export function StaggerItem({ children, className = '', y = 12 }) {
           opacity: 1,
           y: 0,
           transition: {
-            duration: reduced ? 0.12 : DURATION.base,
+            duration: reduced ? 0.1 : DURATION.base,
             ease: EASE_EDITORIAL,
           },
         },

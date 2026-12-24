@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Lock, Moon, ShieldAlert, Sun } from 'lucide-react';
+import { ArrowLeft, Lock, Moon, Sun } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
+import { saveLanguage } from '../../i18n/index.js';
 import { Logo } from '../../components/Logo.jsx';
-import { adminPrimaryBtnClass, inputClass } from '../../components/admin/AdminUi.jsx';
+import { Alert } from '../../components/ui/Alert.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FormField, Input } from '../../components/ui/FormControls.jsx';
 
 export default function AdminLoginPage() {
+  const { t, i18n } = useTranslation();
   const { isAuthenticated, login } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -18,9 +24,17 @@ export default function AdminLoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
+  const currentLang = i18n.language?.slice(0, 2).toLowerCase() === 'en' ? 'en' : 'es';
+
   if (isAuthenticated) {
     return <Navigate to={redirectTo} replace />;
   }
+
+  const handleLanguageChange = (nextLang) => {
+    if (nextLang === currentLang) return;
+    saveLanguage(nextLang);
+    i18n.changeLanguage(nextLang);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,9 +46,9 @@ export default function AdminLoginPage() {
       navigate(redirectTo, { replace: true });
     } catch (err) {
       if (err.status === 429) {
-        setError('Demasiados intentos fallidos. Espera 15 minutos antes de volver a intentar.');
+        setError(t('admin.login.rateLimit'));
       } else {
-        setError(err.message || 'Credenciales inválidas');
+        setError(err.message || t('admin.login.invalid'));
       }
     } finally {
       setSubmitting(false);
@@ -42,82 +56,90 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative isolate flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
-      <div className="page-atmosphere pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-md space-y-6">
-        <div className="flex items-center justify-between">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
+      <div className="w-full max-w-md space-y-5">
+        <div className="flex items-center justify-between gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--gold-text)]"
+            className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Volver al portafolio</span>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t('admin.login.backToPortfolio')}</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            aria-pressed={isDark}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--gold-border)] hover:text-[var(--gold-text)]"
-          >
-            {isDark ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
-        <div className="card-elevated card-evidence-glow overflow-hidden rounded-lg border border-[var(--gold-border)]">
-          <div
-            className="h-[3px] w-full bg-gradient-to-r from-[var(--gold-bright)] via-[var(--gold)] to-[var(--accent)]"
-            aria-hidden="true"
-          />
-          <div className="p-7 sm:p-8">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--gold-border)] bg-[var(--gold-soft)]">
-                <Logo variant="mark" size={24} title="" />
-              </div>
-              <div>
-                <h1 className="text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
-                  Acceso administrativo
-                </h1>
-                <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                  <Lock className="h-3 w-3 text-[var(--gold-text)]" aria-hidden="true" />
-                  <span>Panel de gestión del portafolio</span>
-                </p>
-              </div>
+          <div className="flex items-center gap-1.5">
+            <div
+              className="inline-flex h-9 items-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs"
+              role="group"
+              aria-label={t('a11y.switchLanguage')}
+            >
+              {['es', 'en'].map((code) => {
+                const active = currentLang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleLanguageChange(code)}
+                    aria-pressed={active}
+                    className={`inline-flex min-h-7 min-w-7 items-center justify-center rounded-[3px] px-2 py-0.5 font-medium uppercase transition-colors ${
+                      active
+                        ? 'bg-[var(--text-primary)] text-[var(--bg)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                );
+              })}
             </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
+              aria-pressed={isDark}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <Card padding="lg" className="border-[var(--border-strong)]">
+          <div className="mb-6 flex items-center gap-3 border-b border-[var(--border)] pb-5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]">
+              <Logo variant="mark" size={24} title="" />
+            </div>
             <div>
-              <label
-                htmlFor="login-email"
-                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
-              >
-                Correo electrónico
-              </label>
-              <input
+              <h1 className="font-display text-xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+                {t('admin.login.title')}
+              </h1>
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                <span>{t('admin.login.subtitle')}</span>
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <FormField htmlFor="login-email" label={t('admin.login.emailLabel')} required>
+              <Input
                 id="login-email"
                 type="email"
                 required
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@ejemplo.com"
-                className={inputClass}
+                placeholder={t('admin.login.emailPlaceholder')}
               />
-            </div>
+            </FormField>
 
-            <div>
-              <label
-                htmlFor="login-password"
-                className="mb-1.5 block text-xs font-medium text-[var(--text-primary)]"
-              >
-                Contraseña
-              </label>
-              <input
+            <FormField htmlFor="login-password" label={t('admin.login.passwordLabel')} required>
+              <Input
                 id="login-password"
                 type="password"
                 required
@@ -125,30 +147,16 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className={inputClass}
               />
-            </div>
+            </FormField>
 
-            {error && (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3.5 py-2.5 text-xs text-[var(--text-primary)]"
-              >
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]" aria-hidden="true" />
-                <span>{error}</span>
-              </div>
-            )}
+            {error && <Alert variant="error" message={error} />}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className={`${adminPrimaryBtnClass} h-10 w-full`}
-            >
-              {submitting ? 'Ingresando...' : 'Iniciar sesión'}
-            </button>
+            <Button type="submit" variant="primary" size="lg" disabled={submitting} className="w-full">
+              {submitting ? t('admin.login.submitting') : t('admin.login.submit')}
+            </Button>
           </form>
-          </div>
-        </div>
+        </Card>
       </div>
     </div>
   );

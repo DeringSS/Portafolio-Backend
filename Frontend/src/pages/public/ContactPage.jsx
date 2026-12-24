@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Github, Linkedin, Mail, Send, ShieldAlert } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
 import { enviarMensaje } from '../../lib/api.js';
+import { Alert } from '../../components/ui/Alert.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import { FormField, Input, Textarea } from '../../components/ui/FormControls.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,18 +22,21 @@ export default function ContactPage() {
   });
   const [sending, setSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [fieldError, setFieldError] = useState(null);
   const [sent, setSent] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     if (errorMsg) setErrorMsg(null);
+    if (fieldError) setFieldError(null);
     if (sent) setSent(false);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg(null);
+    setFieldError(null);
     setSent(false);
 
     const nombre = form.nombre.trim();
@@ -40,18 +44,22 @@ export default function ContactPage() {
     const mensaje = form.mensaje.trim();
 
     if (nombre.length < 2 || nombre.length > 100) {
+      setFieldError('nombre');
       setErrorMsg(t('contact.validation.nameLength'));
       return;
     }
     if (!EMAIL_REGEX.test(email)) {
+      setFieldError('email');
       setErrorMsg(t('contact.validation.emailInvalid'));
       return;
     }
     if (mensaje.length < 10 || mensaje.length > 2000) {
+      setFieldError('mensaje');
       setErrorMsg(t('contact.validation.messageLength'));
       return;
     }
     if (/[<>]/.test(nombre) || /[<>]/.test(mensaje)) {
+      setFieldError(/[<>]/.test(nombre) ? 'nombre' : 'mensaje');
       setErrorMsg(t('contact.validation.noHtml'));
       return;
     }
@@ -79,14 +87,10 @@ export default function ContactPage() {
     }
   };
 
-  const inputBaseClass =
-    'w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none';
-
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('contact.eyebrow')}
         title={t('contact.title')}
         subtitle={t('contact.subtitle')}
@@ -110,14 +114,8 @@ export default function ContactPage() {
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="nombre"
-                  className="mb-2 block text-sm font-medium text-[var(--text-primary)]"
-                >
-                  {t('contact.nameLabel')}
-                </label>
-                <input
+              <FormField htmlFor="nombre" label={t('contact.nameLabel')} required>
+                <Input
                   id="nombre"
                   name="nombre"
                   type="text"
@@ -126,18 +124,15 @@ export default function ContactPage() {
                   value={form.nombre}
                   onChange={handleChange}
                   placeholder={t('contact.namePlaceholder')}
-                  className={inputBaseClass}
+                  aria-invalid={fieldError === 'nombre' || undefined}
+                  aria-describedby={
+                    fieldError === 'nombre' && errorMsg ? 'contact-form-error' : undefined
+                  }
                 />
-              </div>
+              </FormField>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-sm font-medium text-[var(--text-primary)]"
-                >
-                  {t('contact.emailLabel')}
-                </label>
-                <input
+              <FormField htmlFor="email" label={t('contact.emailLabel')} required>
+                <Input
                   id="email"
                   name="email"
                   type="email"
@@ -146,23 +141,20 @@ export default function ContactPage() {
                   value={form.email}
                   onChange={handleChange}
                   placeholder={t('contact.emailPlaceholder')}
-                  className={inputBaseClass}
+                  aria-invalid={fieldError === 'email' || undefined}
+                  aria-describedby={
+                    fieldError === 'email' && errorMsg ? 'contact-form-error' : undefined
+                  }
                 />
-              </div>
+              </FormField>
 
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <label
-                    htmlFor="mensaje"
-                    className="text-sm font-medium text-[var(--text-primary)]"
-                  >
-                    {t('contact.messageLabel')}
-                  </label>
-                  <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
-                    {form.mensaje.length} / 2000
-                  </span>
-                </div>
-                <textarea
+              <FormField
+                htmlFor="mensaje"
+                label={t('contact.messageLabel')}
+                required
+                counter={`${form.mensaje.length} / 2000`}
+              >
+                <Textarea
                   id="mensaje"
                   name="mensaje"
                   rows={6}
@@ -171,35 +163,16 @@ export default function ContactPage() {
                   value={form.mensaje}
                   onChange={handleChange}
                   placeholder={t('contact.messagePlaceholder')}
-                  className={`${inputBaseClass} resize-y py-3`}
+                  aria-invalid={fieldError === 'mensaje' || undefined}
+                  aria-describedby={
+                    fieldError === 'mensaje' && errorMsg ? 'contact-form-error' : undefined
+                  }
                 />
-              </div>
+              </FormField>
 
-              {errorMsg && (
-                <div
-                  className="flex items-start gap-2.5 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)]"
-                  role="alert"
-                >
-                  <ShieldAlert
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--danger)]"
-                    aria-hidden="true"
-                  />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
+              {errorMsg && <Alert id="contact-form-error" variant="error" message={errorMsg} />}
 
-              {sent && (
-                <div
-                  className="flex items-start gap-2.5 rounded-md border border-[var(--success-border)] bg-[var(--success-soft)] px-4 py-3 text-sm text-[var(--text-primary)]"
-                  role="status"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]"
-                    aria-hidden="true"
-                  />
-                  <span>{t('contact.success')}</span>
-                </div>
-              )}
+              {sent && <Alert variant="success" message={t('contact.success')} />}
 
               <Button type="submit" variant="primary" size="lg" disabled={sending}>
                 <Send className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +185,7 @@ export default function ContactPage() {
         <aside className="lg:col-span-4">
           <Card padding="md" className="space-y-4 lg:sticky lg:top-24">
             <div>
-              <h2 className="font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+              <h2 className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                 {t('contact.channelsTitle')}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -224,7 +197,7 @@ export default function ContactPage() {
               {perfil?.email && (
                 <a
                   href={`mailto:${perfil.email}`}
-                  className="flex items-center gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="flex items-center gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
                   <span className="truncate">{perfil.email}</span>
@@ -235,7 +208,7 @@ export default function ContactPage() {
                   href={perfil.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Github className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -249,7 +222,7 @@ export default function ContactPage() {
                   href={perfil.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Linkedin className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -262,6 +235,6 @@ export default function ContactPage() {
           </Card>
         </aside>
       </div>
-    </Reveal>
+    </div>
   );
 }

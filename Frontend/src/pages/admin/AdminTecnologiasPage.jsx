@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   createTecnologia,
@@ -7,22 +8,16 @@ import {
   getTecnologias,
   updateTecnologia,
 } from '../../lib/api.js';
+import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
 import {
-  CATEGORIA_LABELS,
-  CATEGORIA_ORDER,
-  TIPO_TECNOLOGIA_LABELS,
-  TIPO_TECNOLOGIA_ORDER,
-} from '../../lib/format.js';
-import {
-  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
-  FormField,
-  inputClass,
-  selectClass,
 } from '../../components/admin/AdminUi.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FormField, Input, Select } from '../../components/ui/FormControls.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -38,6 +33,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminTecnologiasPage() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -86,10 +82,10 @@ export default function AdminTecnologiasPage() {
       };
       if (editingId) {
         await updateTecnologia(token, editingId, payload);
-        setFeedback({ type: 'success', message: 'Tecnología actualizada.' });
+        setFeedback({ type: 'success', message: t('admin.technologies.updated') });
       } else {
         await createTecnologia(token, payload);
-        setFeedback({ type: 'success', message: 'Tecnología creada.' });
+        setFeedback({ type: 'success', message: t('admin.technologies.created') });
       }
       resetForm();
       await loadItems();
@@ -108,7 +104,7 @@ export default function AdminTecnologiasPage() {
       await deleteTecnologia(token, toDelete.id);
       if (editingId === toDelete.id) resetForm();
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Tecnología eliminada.' });
+      setFeedback({ type: 'success', message: t('admin.technologies.deleted') });
       await loadItems();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -121,28 +117,21 @@ export default function AdminTecnologiasPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Catálogo"
-        title="Tecnologías"
-        subtitle="Herramientas, lenguajes y plataformas reutilizables en proyectos y experiencia."
+        eyebrow={t('admin.technologies.eyebrow')}
+        title={t('admin.technologies.title')}
+        subtitle={t('admin.technologies.subtitle')}
       />
 
       <div className="space-y-8">
-        <form
-          onSubmit={handleSubmit}
-          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-              {editingId ? 'Editar tecnología' : 'Nueva tecnología'}
+        <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              {editingId ? t('admin.technologies.editItem') : t('admin.technologies.newItem')}
             </h2>
             {editingId && (
-              <button
-                type="button"
-                onClick={resetForm}
-                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                Cancelar edición
-              </button>
+              <Button variant="ghost" size="sm" onClick={resetForm}>
+                {t('admin.technologies.cancelEdit')}
+              </Button>
             )}
           </div>
 
@@ -153,81 +142,85 @@ export default function AdminTecnologiasPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Nombre" required>
-              <input
+            <FormField htmlFor="tec-nombre" label={t('admin.technologies.name')} required>
+              <Input
+                id="tec-nombre"
                 type="text"
                 required
                 maxLength={100}
                 value={form.nombre}
                 onChange={(e) => setForm((p) => ({ ...p, nombre: e.target.value }))}
-                placeholder="Ej. Burp Suite"
-                className={inputClass}
+                placeholder={t('admin.technologies.namePlaceholder')}
               />
             </FormField>
 
-            <FormField label="Área" required>
-              <select
+            <FormField htmlFor="tec-area" label={t('admin.technologies.area')} required>
+              <Select
+                id="tec-area"
                 value={form.categoria}
                 onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
-                className={selectClass}
               >
                 {CATEGORIA_ORDER.map((cat) => (
                   <option key={cat} value={cat}>
-                    {CATEGORIA_LABELS[cat]}
+                    {t(`areas.${cat}`, { defaultValue: cat })}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
 
-            <FormField label="Tipo de tecnología" required>
-              <select
+            <FormField htmlFor="tec-tipo" label={t('admin.technologies.type')} required>
+              <Select
+                id="tec-tipo"
                 value={form.tipo}
                 onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
-                className={selectClass}
               >
-                {TIPO_TECNOLOGIA_ORDER.map((t) => (
-                  <option key={t} value={t}>
-                    {TIPO_TECNOLOGIA_LABELS[t]}
+                {TIPO_TECNOLOGIA_ORDER.map((typeKey) => (
+                  <option key={typeKey} value={typeKey}>
+                    {t(`techTypes.${typeKey}`, { defaultValue: typeKey })}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
           </div>
 
           <FileUploadField
-            label="Ícono (URL o subir imagen)"
+            label={t('admin.technologies.icon')}
             value={form.icono_url}
             onChange={(url) => setForm((p) => ({ ...p, icono_url: url }))}
             token={token}
             carpeta="tecnologia"
           />
 
-          <div className="flex justify-end">
-            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+          <div className="flex justify-end border-t border-[var(--border)] pt-4">
+            <Button type="submit" variant="primary" size="md" disabled={saving}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
-                  ? 'Guardando...'
+                  ? t('common.saving')
                   : editingId
-                  ? 'Guardar cambios'
-                  : 'Agregar tecnología'}
+                  ? t('admin.technologies.saveBtn')
+                  : t('admin.technologies.addBtn')}
               </span>
-            </button>
+            </Button>
           </div>
-        </form>
+        </Card>
 
         {loading ? (
-          <LoadingState label="Cargando tecnologías..." />
+          <LoadingState label={t('admin.technologies.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadItems()} />
         ) : items.length === 0 ? (
-          <EmptyState title="Sin tecnologías" description="Agrega la primera tecnología arriba." />
+          <EmptyState
+            title={t('admin.technologies.emptyTitle')}
+            description={t('admin.technologies.emptyDesc')}
+          />
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
-              <div
+              <Card
                 key={item.id}
-                className="card-elevated card-interactive-glow flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
+                padding="sm"
+                className="flex items-center justify-between gap-3"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {item.icono_url && (
@@ -236,20 +229,20 @@ export default function AdminTecnologiasPage() {
                       alt=""
                       width={32}
                       height={32}
-                      className="h-8 w-8 shrink-0 rounded-md border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
+                      className="h-8 w-8 shrink-0 rounded-[3px] border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                     />
                   )}
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                    <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
                       {item.nombre}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-xs text-[var(--accent-text)]">
-                        {CATEGORIA_LABELS[item.categoria] || item.categoria}
+                      <span className="text-xs font-medium text-[var(--accent-text)]">
+                        {t(`areas.${item.categoria}`, { defaultValue: item.categoria })}
                       </span>
                       {item.tipo && (
                         <Badge variant="neutral">
-                          {TIPO_TECNOLOGIA_LABELS[item.tipo] || item.tipo}
+                          {t(`techTypes.${item.tipo}`, { defaultValue: item.tipo })}
                         </Badge>
                       )}
                     </div>
@@ -257,9 +250,10 @@ export default function AdminTecnologiasPage() {
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    aria-label={`Editar ${item.nombre}`}
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`${t('common.edit')} ${item.nombre}`}
                     onClick={() => {
                       setEditingId(item.id);
                       setForm({
@@ -270,20 +264,19 @@ export default function AdminTecnologiasPage() {
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Eliminar ${item.nombre}`}
+                  </Button>
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={`${t('common.delete')} ${item.nombre}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}
@@ -291,8 +284,8 @@ export default function AdminTecnologiasPage() {
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar tecnología"
-        description={`¿Seguro que deseas eliminar "${toDelete?.nombre}"? Se desvinculará de los proyectos y experiencias asociados.`}
+        title={t('admin.technologies.deleteTitle')}
+        description={t('admin.technologies.deleteDesc', { name: toDelete?.nombre })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}

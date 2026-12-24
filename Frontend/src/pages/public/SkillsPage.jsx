@@ -5,6 +5,7 @@ import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
@@ -68,10 +69,9 @@ export default function SkillsPage() {
   }, [habilidades, categoriasPresentes, categoriaActiva, tipoActivo, t]);
 
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('skills.eyebrow')}
         title={t('skills.title')}
         subtitle={t('skills.subtitle')}
@@ -89,66 +89,48 @@ export default function SkillsPage() {
             <Card padding="sm" className="space-y-3 sm:p-5">
               {categoriasPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t('skills.areaLabel')}:
                   </span>
-                  <button
-                    type="button"
+                  <FilterButton
+                    active={categoriaActiva === 'todas'}
                     onClick={() => setCategoriaActiva('todas')}
-                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                      categoriaActiva === 'todas'
-                        ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
                   >
                     {t('skills.allAreas')}
-                  </button>
+                  </FilterButton>
                   {categoriasPresentes.map((cat) => (
-                    <button
+                    <FilterButton
                       key={cat}
-                      type="button"
+                      active={categoriaActiva === cat}
                       onClick={() => setCategoriaActiva(cat)}
-                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                        categoriaActiva === cat
-                          ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
                     >
                       {t(`areas.${cat}`, { defaultValue: cat })}
-                    </button>
+                    </FilterButton>
                   ))}
                 </div>
               )}
 
               {tiposPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
-                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t('skills.typeLabel')}:
                   </span>
-                  <button
-                    type="button"
+                  <FilterButton
+                    variant="subtle"
+                    active={tipoActivo === 'todos'}
                     onClick={() => setTipoActivo('todos')}
-                    className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
-                      tipoActivo === 'todos'
-                        ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
                   >
                     {t('skills.allTypes')}
-                  </button>
+                  </FilterButton>
                   {tiposPresentes.map((typeKey) => (
-                    <button
+                    <FilterButton
                       key={typeKey}
-                      type="button"
+                      variant="subtle"
+                      active={tipoActivo === typeKey}
                       onClick={() => setTipoActivo(typeKey)}
-                      className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
-                        tipoActivo === typeKey
-                          ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
                     >
                       {t(`techTypes.${typeKey}`, { defaultValue: typeKey })}
-                    </button>
+                    </FilterButton>
                   ))}
                 </div>
               )}
@@ -171,27 +153,22 @@ export default function SkillsPage() {
               </Button>
             </Card>
           ) : (
-            <div className="space-y-12">
+            <div className="space-y-8">
               {grupos.map((grupo, idx) => (
                 <Reveal key={grupo.categoria} delay={Math.min(idx * 0.04, 0.16)}>
                   <section className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs text-[var(--accent-text)]">
-                        {String(idx + 1).padStart(2, '0')} /
-                      </span>
-                      <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                        {grupo.label}
-                      </h2>
-                    </div>
+                  <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-2.5">
+                    <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                      {grupo.label}
+                    </h2>
                     <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
                       {grupo.items.length}
                     </span>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {grupo.items.map((hab) => (
-                      <Card key={hab.id} padding="md" className="flex flex-col justify-between gap-4">
+                      <Card key={hab.id} padding="sm" className="flex flex-col justify-between gap-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             {hab.icono_url && (
@@ -231,7 +208,7 @@ export default function SkillsPage() {
 
                         {hab.nivel !== null && hab.nivel !== undefined && (
                           <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
-                            <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase">
+                            <span className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                               {t('skills.levelLabel')}
                             </span>
                             <div
@@ -245,10 +222,10 @@ export default function SkillsPage() {
                               {[1, 2, 3, 4, 5].map((step) => (
                                 <span
                                   key={step}
-                                  className={`h-1.5 w-3 rounded-full transition-colors ${
+                                  className={`h-1.5 w-4 rounded-[1px] transition-colors ${
                                     step <= hab.nivel
                                       ? 'bg-[var(--accent)]'
-                                      : 'bg-[var(--border-strong)]'
+                                      : 'bg-[var(--border)]'
                                   }`}
                                 />
                               ))}
@@ -268,6 +245,6 @@ export default function SkillsPage() {
           )}
         </div>
       )}
-    </Reveal>
+    </div>
   );
 }

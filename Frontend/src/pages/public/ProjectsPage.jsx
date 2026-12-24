@@ -6,10 +6,11 @@ import { getProyectos } from '../../lib/api.js';
 import { CATEGORIAS_PROYECTO } from '../../lib/format.js';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
+import { Input } from '../../components/ui/FormControls.jsx';
 import {
   DURATION,
   EASE_EDITORIAL,
-  Reveal,
 } from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
@@ -121,10 +122,9 @@ export default function ProjectsPage() {
   const hayCualquierFiltro = cantidadFiltrosPanel > 0 || busqueda.trim() !== '';
 
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('projects.eyebrow')}
         title={t('projects.title')}
         subtitle={t('projects.subtitle')}
@@ -145,13 +145,13 @@ export default function ProjectsPage() {
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                 aria-hidden="true"
               />
-              <input
+              <Input
                 type="search"
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
                 placeholder={t('projects.searchPlaceholder')}
                 aria-label={t('projects.searchLabel')}
-                className="h-10 w-full rounded-md border border-[var(--border)] bg-[var(--surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+                className="h-10 py-2 pr-9 pl-10"
               />
               {busqueda && (
                 <button
@@ -170,10 +170,10 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setFiltrosAbiertos((prev) => !prev)}
                 aria-expanded={filtrosAbiertos}
-                className={`inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors ${
+                className={`inline-flex h-10 items-center gap-2 rounded-[4px] border px-3.5 text-sm font-medium transition-colors active:scale-[0.97] ${
                   filtrosAbiertos || cantidadFiltrosPanel > 0
-                    ? 'border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -198,43 +198,32 @@ export default function ProjectsPage() {
           <AnimatePresence>
             {filtrosAbiertos && (
               <m.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-                className="overflow-hidden"
               >
                 <Card padding="md" className="space-y-5">
                   {categorias.length > 0 && (
                     <div>
-                      <p className="mb-2.5 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                      <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                         {t('projects.categoryLabel')}
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        <button
-                          type="button"
+                        <FilterButton
+                          active={categoriaActiva === 'todas'}
                           onClick={() => setCategoriaActiva('todas')}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                            categoriaActiva === 'todas'
-                              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                              : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                          }`}
                         >
                           {t('projects.all')}
-                        </button>
+                        </FilterButton>
                         {categorias.map((cat) => (
-                          <button
+                          <FilterButton
                             key={cat}
-                            type="button"
+                            active={categoriaActiva === cat}
                             onClick={() => setCategoriaActiva(cat)}
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                              categoriaActiva === cat
-                                ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                                : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                            }`}
                           >
                             {t(`projectCategories.${cat}`, { defaultValue: cat })}
-                          </button>
+                          </FilterButton>
                         ))}
                       </div>
                     </div>
@@ -242,30 +231,23 @@ export default function ProjectsPage() {
 
                   {tecnologiasDisponibles.length > 0 && (
                     <div className="border-t border-[var(--border)] pt-4">
-                      <p className="mb-2.5 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                      <p className="mb-2.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                         {t('projects.technologiesLabel')}{' '}
-                        <span className="text-[var(--text-muted)] normal-case">
+                        <span className="font-normal text-[var(--text-muted)] normal-case">
                           {t('projects.multiSelectHint')}
                         </span>
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {tecnologiasDisponibles.map((tec) => {
-                          const active = techsActivas.includes(tec.id);
-                          return (
-                            <button
-                              key={tec.id}
-                              type="button"
-                              onClick={() => toggleTech(tec.id)}
-                              className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
-                                active
-                                  ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                                  : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                              }`}
-                            >
-                              {tec.nombre}
-                            </button>
-                          );
-                        })}
+                        {tecnologiasDisponibles.map((tec) => (
+                          <FilterButton
+                            key={tec.id}
+                            variant="subtle"
+                            active={techsActivas.includes(tec.id)}
+                            onClick={() => toggleTech(tec.id)}
+                          >
+                            {tec.nombre}
+                          </FilterButton>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -295,12 +277,12 @@ export default function ProjectsPage() {
           {/* Chips activos removibles */}
           {cantidadFiltrosPanel > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-mono text-[var(--text-muted)]">{t('projects.activeLabel')}</span>
+              <span className="font-medium text-[var(--text-muted)]">{t('projects.activeLabel')}</span>
               {categoriaActiva !== 'todas' && (
                 <button
                   type="button"
                   onClick={() => setCategoriaActiva('todas')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
                 >
                   <span>
                     {t(`projectCategories.${categoriaActiva}`, { defaultValue: categoriaActiva })}
@@ -316,7 +298,7 @@ export default function ProjectsPage() {
                     key={id}
                     type="button"
                     onClick={() => toggleTech(id)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-mono text-[var(--text-primary)] transition-colors hover:border-[var(--text-muted)]"
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
                   >
                     <span>{tec.nombre}</span>
                     <X className="h-3 w-3 text-[var(--text-muted)]" aria-hidden="true" />
@@ -345,7 +327,13 @@ export default function ProjectsPage() {
               }
             />
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={
+                proyectosFiltrados.length === 2 || proyectosFiltrados.length === 4
+                  ? 'grid gap-6 md:grid-cols-2'
+                  : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
+              }
+            >
               {proyectosFiltrados.map((proyecto, idx) => (
                 <m.div
                   key={proyecto.id}
@@ -365,6 +353,6 @@ export default function ProjectsPage() {
           )}
         </div>
       )}
-    </Reveal>
+    </div>
   );
 }

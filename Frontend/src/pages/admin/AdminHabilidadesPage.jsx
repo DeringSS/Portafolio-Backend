@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   createHabilidad,
@@ -7,22 +8,16 @@ import {
   getHabilidades,
   updateHabilidad,
 } from '../../lib/api.js';
+import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
 import {
-  CATEGORIA_LABELS,
-  CATEGORIA_ORDER,
-  TIPO_TECNOLOGIA_LABELS,
-  TIPO_TECNOLOGIA_ORDER,
-} from '../../lib/format.js';
-import {
-  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
-  FormField,
-  inputClass,
-  selectClass,
 } from '../../components/admin/AdminUi.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FormField, Input, Select } from '../../components/ui/FormControls.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -41,6 +36,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminHabilidadesPage() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -92,10 +88,10 @@ export default function AdminHabilidadesPage() {
       };
       if (editingId) {
         await updateHabilidad(token, editingId, payload);
-        setFeedback({ type: 'success', message: 'Habilidad actualizada.' });
+        setFeedback({ type: 'success', message: t('admin.skills.updated') });
       } else {
         await createHabilidad(token, payload);
-        setFeedback({ type: 'success', message: 'Habilidad creada.' });
+        setFeedback({ type: 'success', message: t('admin.skills.created') });
       }
       resetForm();
       await loadItems();
@@ -115,7 +111,7 @@ export default function AdminHabilidadesPage() {
       await deleteHabilidad(token, toDelete.id);
       if (editingId === toDelete.id) resetForm();
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Habilidad eliminada.' });
+      setFeedback({ type: 'success', message: t('admin.skills.deleted') });
       await loadItems();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -128,28 +124,21 @@ export default function AdminHabilidadesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Competencias"
-        title="Habilidades"
-        subtitle="Administra tus habilidades por área, tipo, nivel de dominio y años de uso."
+        eyebrow={t('admin.skills.eyebrow')}
+        title={t('admin.skills.title')}
+        subtitle={t('admin.skills.subtitle')}
       />
 
       <div className="space-y-8">
-        <form
-          onSubmit={handleSubmit}
-          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-              {editingId ? 'Editar habilidad' : 'Nueva habilidad'}
+        <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              {editingId ? t('admin.skills.editItem') : t('admin.skills.newItem')}
             </h2>
             {editingId && (
-              <button
-                type="button"
-                onClick={resetForm}
-                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                Cancelar edición
-              </button>
+              <Button variant="ghost" size="sm" onClick={resetForm}>
+                {t('admin.skills.cancelEdit')}
+              </Button>
             )}
           </div>
 
@@ -161,66 +150,66 @@ export default function AdminHabilidadesPage() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
-              <FormField label="Nombre" required>
-                <input
+              <FormField htmlFor="skill-name" label={t('admin.skills.name')} required>
+                <Input
+                  id="skill-name"
                   type="text"
                   required
                   maxLength={100}
                   value={form.nombre}
                   onChange={(e) => setForm((p) => ({ ...p, nombre: e.target.value }))}
-                  placeholder="Ej. Pentesting Web OWASP"
-                  className={inputClass}
+                  placeholder={t('admin.skills.namePlaceholder')}
                 />
               </FormField>
             </div>
 
-            <FormField label="Área" required>
-              <select
+            <FormField htmlFor="skill-area" label={t('admin.skills.area')} required>
+              <Select
+                id="skill-area"
                 value={form.categoria}
                 onChange={(e) => setForm((p) => ({ ...p, categoria: e.target.value }))}
-                className={selectClass}
               >
                 {CATEGORIA_ORDER.map((cat) => (
                   <option key={cat} value={cat}>
-                    {CATEGORIA_LABELS[cat]}
+                    {t(`areas.${cat}`, { defaultValue: cat })}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
 
-            <FormField label="Tipo" required>
-              <select
+            <FormField htmlFor="skill-type" label={t('admin.skills.type')} required>
+              <Select
+                id="skill-type"
                 value={form.tipo}
                 onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
-                className={selectClass}
               >
-                {TIPO_TECNOLOGIA_ORDER.map((t) => (
-                  <option key={t} value={t}>
-                    {TIPO_TECNOLOGIA_LABELS[t]}
+                {TIPO_TECNOLOGIA_ORDER.map((typeKey) => (
+                  <option key={typeKey} value={typeKey}>
+                    {t(`techTypes.${typeKey}`, { defaultValue: typeKey })}
                   </option>
                 ))}
-              </select>
+              </Select>
             </FormField>
 
-            <FormField label="Nivel (1-5)">
-              <input
+            <FormField htmlFor="skill-level" label={t('admin.skills.level')}>
+              <Input
+                id="skill-level"
                 type="number"
                 min={1}
                 max={5}
                 value={form.nivel}
                 onChange={(e) => setForm((p) => ({ ...p, nivel: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Años de uso">
-              <input
+            <FormField htmlFor="skill-years" label={t('admin.skills.years')}>
+              <Input
+                id="skill-years"
                 type="number"
                 min={0}
                 max={60}
                 value={form.anos_uso}
                 onChange={(e) => setForm((p) => ({ ...p, anos_uso: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
           </div>
@@ -228,7 +217,7 @@ export default function AdminHabilidadesPage() {
           <div className="grid gap-4 sm:grid-cols-4">
             <div className="sm:col-span-3">
               <FileUploadField
-                label="Ícono (URL o subir imagen)"
+                label={t('admin.skills.icon')}
                 value={form.icono_url}
                 onChange={(url) => setForm((p) => ({ ...p, icono_url: url }))}
                 token={token}
@@ -236,71 +225,76 @@ export default function AdminHabilidadesPage() {
               />
             </div>
 
-            <FormField label="Orden">
-              <input
+            <FormField htmlFor="skill-order" label={t('admin.skills.order')}>
+              <Input
+                id="skill-order"
                 type="number"
                 min={0}
                 max={9999}
                 value={form.orden}
                 onChange={(e) => setForm((p) => ({ ...p, orden: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
           </div>
 
-          <div className="flex justify-end">
-            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+          <div className="flex justify-end border-t border-[var(--border)] pt-4">
+            <Button type="submit" variant="primary" size="md" disabled={saving}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
-                  ? 'Guardando...'
+                  ? t('common.saving')
                   : editingId
-                  ? 'Guardar cambios'
-                  : 'Agregar habilidad'}
+                  ? t('admin.skills.saveBtn')
+                  : t('admin.skills.addBtn')}
               </span>
-            </button>
+            </Button>
           </div>
-        </form>
+        </Card>
 
         {loading ? (
-          <LoadingState label="Cargando habilidades..." />
+          <LoadingState label={t('admin.skills.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadItems()} />
         ) : items.length === 0 ? (
-          <EmptyState title="Sin habilidades" description="Agrega la primera habilidad arriba." />
+          <EmptyState
+            title={t('admin.skills.emptyTitle')}
+            description={t('admin.skills.emptyDesc')}
+          />
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
-              <div
+              <Card
                 key={item.id}
-                className="card-elevated card-interactive-glow flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
+                padding="sm"
+                className="flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                  <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
                     {item.nombre}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="font-mono text-[var(--accent-text)]">
-                      {CATEGORIA_LABELS[item.categoria] || item.categoria}
+                    <span className="font-medium text-[var(--accent-text)]">
+                      {t(`areas.${item.categoria}`, { defaultValue: item.categoria })}
                     </span>
-                    <span className="font-mono text-[var(--text-muted)]">
+                    <span className="font-mono text-[var(--text-muted)] tabular-nums">
                       {item.nivel ? `· ${item.nivel}/5` : ''}
                       {item.anos_uso !== null && item.anos_uso !== undefined
-                        ? ` · ${item.anos_uso} años`
+                        ? ` · ${item.anos_uso} ${t('admin.skills.yearsSuffix')}`
                         : ''}
                     </span>
                     {item.tipo && (
                       <Badge variant="neutral">
-                        {TIPO_TECNOLOGIA_LABELS[item.tipo] || item.tipo}
+                        {t(`techTypes.${item.tipo}`, { defaultValue: item.tipo })}
                       </Badge>
                     )}
                   </div>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    aria-label={`Editar ${item.nombre}`}
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`${t('common.edit')} ${item.nombre}`}
                     onClick={() => {
                       setEditingId(item.id);
                       setForm({
@@ -314,20 +308,19 @@ export default function AdminHabilidadesPage() {
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Eliminar ${item.nombre}`}
+                  </Button>
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={`${t('common.delete')} ${item.nombre}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}
@@ -335,8 +328,8 @@ export default function AdminHabilidadesPage() {
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar habilidad"
-        description={`¿Seguro que deseas eliminar "${toDelete?.nombre}"?`}
+        title={t('admin.skills.deleteTitle')}
+        description={t('admin.skills.deleteDesc', { name: toDelete?.nombre })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}

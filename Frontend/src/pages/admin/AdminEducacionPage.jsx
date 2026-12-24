@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   createEducacion,
@@ -7,21 +8,17 @@ import {
   getEducaciones,
   updateEducacion,
 } from '../../lib/api.js';
+import { formatRangoFechas } from '../../lib/format.js';
 import {
-  ESTADO_EDUCACION_LABELS,
-  formatRangoFechas,
-  TIPO_EDUCACION_LABELS,
-} from '../../lib/format.js';
-import {
-  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
-  FormField,
-  inputClass,
-  selectClass,
 } from '../../components/admin/AdminUi.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { DataList, DataRow } from '../../components/ui/DataTable.jsx';
+import { FormField, Input, Select } from '../../components/ui/FormControls.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -43,6 +40,8 @@ const EMPTY_FORM = {
 };
 
 export default function AdminEducacionPage() {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.slice(0, 2).toLowerCase() === 'en' ? 'en' : 'es';
   const { token } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -97,10 +96,10 @@ export default function AdminEducacionPage() {
       };
       if (editingId) {
         await updateEducacion(token, editingId, payload);
-        setFeedback({ type: 'success', message: 'Registro académico actualizado.' });
+        setFeedback({ type: 'success', message: t('admin.education.updated') });
       } else {
         await createEducacion(token, payload);
-        setFeedback({ type: 'success', message: 'Registro académico creado.' });
+        setFeedback({ type: 'success', message: t('admin.education.created') });
       }
       resetForm();
       await loadItems();
@@ -120,7 +119,7 @@ export default function AdminEducacionPage() {
       await deleteEducacion(token, toDelete.id);
       if (editingId === toDelete.id) resetForm();
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Registro eliminado.' });
+      setFeedback({ type: 'success', message: t('admin.education.deleted') });
       await loadItems();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -133,28 +132,21 @@ export default function AdminEducacionPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Formación"
-        title="Educación y certificaciones"
-        subtitle="Gestiona títulos académicos, cursos y certificaciones verificables."
+        eyebrow={t('admin.education.eyebrow')}
+        title={t('admin.education.title')}
+        subtitle={t('admin.education.subtitle')}
       />
 
       <div className="space-y-8">
-        <form
-          onSubmit={handleSubmit}
-          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-              {editingId ? 'Editar registro' : 'Nuevo registro'}
+        <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              {editingId ? t('admin.education.editItem') : t('admin.education.newItem')}
             </h2>
             {editingId && (
-              <button
-                type="button"
-                onClick={resetForm}
-                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                Cancelar edición
-              </button>
+              <Button variant="ghost" size="sm" onClick={resetForm}>
+                {t('admin.education.cancelEdit')}
+              </Button>
             )}
           </div>
 
@@ -165,170 +157,177 @@ export default function AdminEducacionPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Tipo" required>
-              <select
+            <FormField htmlFor="edu-type" label={t('admin.education.type')} required>
+              <Select
+                id="edu-type"
                 value={form.tipo}
                 onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
-                className={selectClass}
               >
-                <option value="certificacion">Certificación</option>
-                <option value="educacion">Educación</option>
-              </select>
+                <option value="certificacion">{t('eduTypes.certificacion')}</option>
+                <option value="educacion">{t('eduTypes.educacion')}</option>
+              </Select>
             </FormField>
 
-            <FormField label="Institución" required>
-              <input
+            <FormField htmlFor="edu-inst" label={t('admin.education.institution')} required>
+              <Input
+                id="edu-inst"
                 type="text"
                 required
                 maxLength={200}
                 value={form.institucion}
                 onChange={(e) => setForm((p) => ({ ...p, institucion: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Título / Certificación" required>
-              <input
+            <FormField htmlFor="edu-title" label={t('admin.education.degree')} required>
+              <Input
+                id="edu-title"
                 type="text"
                 required
                 maxLength={200}
                 value={form.titulo}
                 onChange={(e) => setForm((p) => ({ ...p, titulo: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Estado académico" required>
-              <select
+            <FormField htmlFor="edu-state" label={t('admin.education.state')} required>
+              <Select
+                id="edu-state"
                 value={form.estado}
                 onChange={(e) => setForm((p) => ({ ...p, estado: e.target.value }))}
-                className={selectClass}
               >
-                <option value="obtenido">Obtenido</option>
-                <option value="pendiente_titulacion">Plan aprobado · título pendiente</option>
-                <option value="en_curso">En curso</option>
-              </select>
+                <option value="obtenido">{t('eduStates.obtenido')}</option>
+                <option value="pendiente_titulacion">{t('eduStates.pendiente_titulacion')}</option>
+                <option value="en_curso">{t('eduStates.en_curso')}</option>
+              </Select>
             </FormField>
 
-            <FormField label="Nota de estado / graduación">
-              <input
+            <FormField htmlFor="edu-note" label={t('admin.education.stateNote')}>
+              <Input
+                id="edu-note"
                 type="text"
                 maxLength={300}
                 value={form.nota_estado}
                 onChange={(e) => setForm((p) => ({ ...p, nota_estado: e.target.value }))}
-                placeholder="Ej. Inicio: 2024 · Graduación prevista en 2027"
-                className={inputClass}
+                placeholder={t('admin.education.stateNotePlaceholder')}
               />
             </FormField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-4">
-            <FormField label="Fecha inicio">
-              <input
+            <FormField htmlFor="edu-start" label={t('admin.education.startDate')}>
+              <Input
+                id="edu-start"
                 type="date"
                 value={form.fecha_inicio}
                 onChange={(e) => setForm((p) => ({ ...p, fecha_inicio: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Fecha fin">
-              <input
+            <FormField htmlFor="edu-end" label={t('admin.education.endDate')}>
+              <Input
+                id="edu-end"
                 type="date"
                 value={form.fecha_fin}
                 onChange={(e) => setForm((p) => ({ ...p, fecha_fin: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Orden">
-              <input
+            <FormField htmlFor="edu-order" label={t('admin.education.order')}>
+              <Input
+                id="edu-order"
                 type="number"
                 min={0}
                 max={9999}
                 value={form.orden}
                 onChange={(e) => setForm((p) => ({ ...p, orden: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="URL de credencial">
-              <input
+            <FormField htmlFor="edu-url" label={t('admin.education.credentialUrl')}>
+              <Input
+                id="edu-url"
                 type="url"
                 value={form.credencial_url}
                 onChange={(e) => setForm((p) => ({ ...p, credencial_url: e.target.value }))}
                 placeholder="https://..."
-                className={inputClass}
               />
             </FormField>
           </div>
 
           <FileUploadField
-            label="Logo institución (URL o subir)"
+            label={t('admin.education.logo')}
             value={form.logo_url}
             onChange={(url) => setForm((p) => ({ ...p, logo_url: url }))}
             token={token}
             carpeta="educacion"
           />
 
-          <div className="flex justify-end">
-            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+          <div className="flex justify-end border-t border-[var(--border)] pt-4">
+            <Button type="submit" variant="primary" size="md" disabled={saving}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
-                  ? 'Guardando...'
+                  ? t('common.saving')
                   : editingId
-                  ? 'Guardar cambios'
-                  : 'Agregar registro'}
+                  ? t('admin.education.saveBtn')
+                  : t('admin.education.addBtn')}
               </span>
-            </button>
+            </Button>
           </div>
-        </form>
+        </Card>
 
         {loading ? (
-          <LoadingState label="Cargando registros..." />
+          <LoadingState label={t('admin.education.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadItems()} />
         ) : items.length === 0 ? (
-          <EmptyState title="Sin registros" description="Agrega el primer registro arriba." />
+          <EmptyState
+            title={t('admin.education.emptyTitle')}
+            description={t('admin.education.emptyDesc')}
+          />
         ) : (
-          <div className="space-y-3">
+          <DataList>
             {items.map((item) => (
-              <div
-                key={item.id}
-                className="card-elevated card-interactive-glow flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
-              >
+              <DataRow key={item.id}>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="accent">
-                      {TIPO_EDUCACION_LABELS[item.tipo] || item.tipo}
+                      {t(`eduTypes.${item.tipo}`, { defaultValue: item.tipo })}
                     </Badge>
                     {item.estado && (
-                      <Badge variant={item.estado === 'en_curso' ? 'accent' : 'neutral'}>
-                        {ESTADO_EDUCACION_LABELS[item.estado] || item.estado}
+                      <Badge
+                        variant={
+                          item.estado === 'obtenido'
+                            ? 'gold'
+                            : item.estado === 'en_curso'
+                            ? 'accent'
+                            : 'outline'
+                        }
+                      >
+                        {t(`eduStates.${item.estado}`, { defaultValue: item.estado })}
                       </Badge>
                     )}
                     <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {formatRangoFechas(item.fecha_inicio, item.fecha_fin)}
+                      {formatRangoFechas(item.fecha_inicio, item.fecha_fin, lang)}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
                     {item.titulo}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">{item.institucion}</p>
                   {item.nota_estado && (
-                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                      {item.nota_estado}
-                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">{item.nota_estado}</p>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={`Editar ${item.titulo}`}
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`${t('common.edit')} ${item.titulo}`}
                     onClick={() => {
                       setEditingId(item.id);
                       setForm({
@@ -345,29 +344,28 @@ export default function AdminEducacionPage() {
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Eliminar ${item.titulo}`}
+                  </Button>
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={`${t('common.delete')} ${item.titulo}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </DataRow>
             ))}
-          </div>
+          </DataList>
         )}
       </div>
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar registro"
-        description={`¿Seguro que deseas eliminar "${toDelete?.titulo}"?`}
+        title={t('admin.education.deleteTitle')}
+        description={t('admin.education.deleteDesc', { title: toDelete?.titulo })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}
