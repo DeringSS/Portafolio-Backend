@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
   <style>
-    .fav-bg { fill: #0B0D10; }
-    .fav-fg { color: #F1F5F9; }
-    .fav-accent { fill: #3B82F6; }
+    .fav-bg { fill: #111513; }
+    .fav-fg { color: #EDF1ED; }
+    .fav-accent { fill: #4FA884; }
     @media (prefers-color-scheme: light) {
-      .fav-bg { fill: #FAFAFA; }
-      .fav-fg { color: #0F172A; }
-      .fav-accent { fill: #1D4ED8; }
+      .fav-bg { fill: #EEF2EE; }
+      .fav-fg { color: #141816; }
+      .fav-accent { fill: #1D5C46; }
     }
   </style>
   <defs>

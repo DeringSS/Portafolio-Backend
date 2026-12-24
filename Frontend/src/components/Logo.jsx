@@ -24,7 +24,7 @@ function TwinSerpents({ maskId, showShield = true }) {
           d={SERPENT_PATH}
         />
       </g>
-      <path fill="var(--accent, #3B82F6)" d={SERPENT_PATH} />
+      <path fill="var(--accent, #1D5C46)" d={SERPENT_PATH} />
     </>
   );
 }
@@ -94,7 +94,7 @@ export function Logo({
           y="51.5"
           width="18"
           height="4.5"
-          fill="var(--accent, #3B82F6)"
+          fill="var(--accent, #1D5C46)"
         />
       </svg>
     );
