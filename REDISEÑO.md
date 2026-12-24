@@ -1,148 +1,106 @@
-# Inventario de Rediseño — Portafolio
+# Inventario y Seguimiento de Rediseño — Portafolio
 
-Fecha: 2026-12-23  
-Rama actual: `mejora-diseno` (pendiente pasar a `rediseno-completo` en Fase 3, guardando el estado actual sin secretos).
-
-> **Referencia de diseño (base única):** **`HomePage`** — Sistema **Taller Editorial (Swiss-Industrial)**
-> - **Modo Claro por defecto:** papel piedra `#F2F0EA`, superficie `#FAF9F5`, elevado `#FFFFFF`, sutil `#E8E5DC`, borde `#D6D2C7`, borde fuerte `#B8B3A6`, tinta `#16181C`, secundario `#474B54`, muted `#5F6470`.
-> - **Modo Oscuro (toggle):** grafito mineral mate `#131518`, superficie `#1A1D22`, elevado `#20242A`, sutil `#242830`, borde `#2E333D`, borde fuerte `#454C59`, tinta `#F0EDE6`, secundario `#BFBCB4`, muted `#9397A1`.
-> - **Acentos (armonía complementaria dividida):** Azul Ultramarino (`#1C44B8` claro / `#5C85F2` oscuro) + Ocre técnico (`#9A5B13` claro / `#D99B43` oscuro).
-> - **Banda comprometida:** `#16181C` / `#1E2229` con tinta `#F2F0EA`.
-> - **Tipografía:** `Bricolage Grotesque` (títulos y marca), `Source Sans 3` (cuerpo e interfaz), `Fira Code` (fechas, slugs, código y contadores).
-> - **Radios y elevación:** `rounded-[4px]` en contenedores/botones/inputs, `rounded-[3px]` en badges/thumbs, sin sombras neón, sin gradientes decorativos, sin halos ni grillas de fondo futuristas.
-> - **Animaciones:** sobrias, `ease-out` (`[0.23, 1, 0.32, 1]`), `<= 160–240ms`, composite-only (`transform`/`opacity`), respetando `prefers-reduced-motion`.
-
-Estados posibles:
-- **`rediseñada`** — Alineada visual, tipográfica y estructuralmente con `HomePage`.
-- **`parcial`** — Usa tokens nuevos, pero aún conserva detalles del diseño anterior (radios `rounded-md`/`lg`, `font-mono` en labels que no son datos, alertas/estilos hardcodeados o falta de refinamiento con el sistema compartido).
-- **`diseño anterior`** — Mantiene clases/estilos eliminados (`cta-primary-glow`, `card-elevated`, `page-atmosphere`, `--gold-glow`, gradientes dorados), `backdrop-blur`, textos fijos sin i18n o estructura previa.
+Fecha de actualización: 2026-12-23 (Fase 4 completada en rama **`rediseno-completo`** — **28/28 vistas verificadas**)  
+Commit base previo: `63fc92d` en `mejora-diseno`  
+Sistema de referencia: [DESIGN.md](./DESIGN.md) (**Taller Editorial / Swiss-Industrial**, Modo Claro `#F2F0EA` default + Modo Oscuro grafito mate `#131518`).
 
 ---
 
 ## 1. Rutas públicas (`/es` y `/en`), redirecciones y 404
 
-Capturas base tomadas en `http://localhost:3000` (escritorio `1440×900` y móvil `390×844`, `data-theme="light"`, `0` overflow horizontal en las 38 capturas).
+Verificadas en Fase 4 con Playwright MCP en escritorio (`1440×900`) y móvil (`390×844`): **0 errores JS/React**, **0 overflow horizontal**, 3 fuentes cargadas (`Bricolage Grotesque`, `Source Sans 3`, `Fira Code`), foco de teclado visible (`2px solid`), `prefers-reduced-motion` OK (`allVisible: true`). *(En la corrida rápida aparecieron `429 Too Many Requests` del rate limiter en memoria del backend, sin errores de aplicación.)*
 
-| Ruta | Vista / Archivo | Estado | Capturas (`C:\Users\derin\AppData\Local\Programs\antigravity\`) | Observaciones / Hallazgos |
+| Ruta | Vista / Archivo | Estado | Captura antes | Captura después (Fase 4) |
 | :--- | :--- | :---: | :--- | :--- |
-| `/es` | `HomePage.jsx` | **rediseñada** | `inv-es-home-desktop.png`, `inv-es-home-mobile.png` | Referencia visual base. Verificar contraste/foco en modo oscuro al auditar en Fase 4. |
-| `/en` | `HomePage.jsx` | **rediseñada** | `inv-en-home-desktop.png`, `inv-en-home-mobile.png` | Misma referencia en inglés. *Nota:* el contenido proveniente de BD (ej. títulos/roles/descripciones) solo está en ES. En captura rápida, `scroll-behavior: smooth` + navbar sticky superpuso el H1 a mitad de scroll. |
-| `/es/proyectos` | `ProjectsPage.jsx` | **parcial** | `inv-es-projects-desktop.png`, `inv-es-projects-mobile.png` | Grilla 2×2 y cards alineadas, pero el panel desplegable de filtros y chips activos conservan `rounded-md` y `font-mono` en etiquetas de UI (`Categoría`, `Tecnologías`, `Activos`, filtros de tecnología). |
-| `/en/projects` | `ProjectsPage.jsx` | **parcial** | `inv-en-projects-desktop.png`, `inv-en-projects-mobile.png` | Mismos hallazgos que `/es/proyectos`. |
-| `/es/proyectos/:slug` | `ProjectDetailPage.jsx` | **parcial** | `inv-es-project-detail-desktop.png`, `inv-es-project-detail-mobile.png` | Tipografía y encabezados alineados, pero conserva `rounded-md`/`rounded-lg`, `font-mono` en labels (`Cliente`, `Rol`, `Stack`, `Volver`), y el **lightbox** usa colores hardcodeados (`bg-black/85`, `border-white/20`, `text-slate-200`/`300`) sin `rounded-[4px]`. |
-| `/en/projects/:slug` | `ProjectDetailPage.jsx` | **parcial** | `inv-en-project-detail-desktop.png`, `inv-en-project-detail-mobile.png` | Mismos hallazgos que `/es/proyectos/:slug`. |
-| `/es/habilidades` | `SkillsPage.jsx` | **parcial** | `inv-es-skills-desktop.png`, `inv-es-skills-mobile.png` | Encabezados y barras rectangulares alineadas, pero los botones de filtro conservan `rounded-md` y `font-mono` en etiquetas (`Área`, `Tipo`, `Nivel`). |
-| `/en/skills` | `SkillsPage.jsx` | **parcial** | `inv-en-skills-desktop.png`, `inv-en-skills-mobile.png` | Mismos hallazgos que `/es/habilidades`. |
-| `/es/experiencia` | `ExperiencePage.jsx` | **rediseñada** | `inv-es-experience-desktop.png`, `inv-es-experience-mobile.png` | Lista editorial suiza en 2 columnas con filetes `1px`, `rounded-[4px]`, `font-display`, filtros con `aria-pressed` y badges ocre/ultramarino. |
-| `/en/experience` | `ExperiencePage.jsx` | **rediseñada** | `inv-en-experience-desktop.png`, `inv-en-experience-mobile.png` | Misma estructura alineada con `HomePage`. |
-| `/es/educacion` | `EducationPage.jsx` | **parcial** | `inv-es-education-desktop.png`, `inv-es-education-mobile.png` | Tarjetas limpias, pero botones de filtro y `rounded-md` en logos/enlaces conservan el estilo anterior; `nota_estado` usa `font-mono` para prosa y el texto `"Verificar credencial"` usa `font-mono`. |
-| `/en/education` | `EducationPage.jsx` | **parcial** | `inv-en-education-desktop.png`, `inv-en-education-mobile.png` | Mismos hallazgos que `/es/educacion`. |
-| `/es/sobre-mi` | `AboutPage.jsx` | **parcial** | `inv-es-about-desktop.png`, `inv-es-about-mobile.png` | Conserva `border-l-2` en `blockquote`, `rounded-md`/`rounded-lg` en avatar y botones laterales, y `font-mono` en etiquetas (`Canales directos`, `Descargar CV`). |
-| `/en/about` | `AboutPage.jsx` | **parcial** | `inv-en-about-desktop.png`, `inv-en-about-mobile.png` | Mismos hallazgos que `/es/sobre-mi`. |
-| `/es/contacto` | `ContactPage.jsx` | **parcial** | `inv-es-contact-desktop.png`, `inv-es-contact-mobile.png` | Inputs con `rounded-[4px]` y foco visible, pero banners de error/éxito y contenedor lateral aún usan `rounded-md` y `font-mono` en `Canales directos`. |
-| `/en/contact` | `ContactPage.jsx` | **parcial** | `inv-en-contact-desktop.png`, `inv-en-contact-mobile.png` | Mismos hallazgos que `/es/contacto`. |
-| `/es/*` (404) | `NotFoundPage.jsx` | **parcial** | `inv-es-404-desktop.png`, `inv-es-404-mobile.png` | Usa `Card` y `font-display`, pero el diseño del 404 puede alinearse aún más a la composición editorial (sin tarjeta genérica centrada si se desea, o unificada con `StateViews`). |
-| `/en/*` (404) | `NotFoundPage.jsx` | **parcial** | `inv-en-404-desktop.png`, `inv-en-404-mobile.png` | Mismos hallazgos que `/es/*`. |
-| `/` y legacy (`/sobre-mi`, `/about`, `/proyectos`, `/projects`, `/proyectos/:slug`, `/projects/:slug`, `/experiencia`, `/experience`, `/habilidades`, `/skills`, `/educacion`, `/education`, `/contacto`, `/contact`) | `RootRedirect` / `LegacyRedirect` en `App.jsx` | N/A | — | Solo redirecciones sin UI propia. |
-
-> **Nota técnica de captura:** Al recorrer 38 cargas seguidas en ~1 min, el rate limiter del backend devolvió `429 Too Many Requests` en las últimas rutas de la pasada móvil. Esto **no** es un bug visual del frontend (confirma que el rate limit funciona), pero en la verificación de Fase 4 conviene espaciar las peticiones o recargar en lotes.
+| `/es` | `HomePage.jsx` | **rediseñada** | `inv-es-home-*.png` | `final-es-home-desktop.png`, `final-es-home-mobile.png`, `final-es-home-dark.png` |
+| `/en` | `HomePage.jsx` | **rediseñada** | `inv-en-home-*.png` | `final-en-home-desktop.png`, `final-en-home-mobile.png` |
+| `/es/proyectos` | `ProjectsPage.jsx` | **rediseñada** | `inv-es-projects-*.png` | `final-es-projects-desktop.png`, `final-es-projects-mobile.png` |
+| `/en/projects` | `ProjectsPage.jsx` | **rediseñada** | `inv-en-projects-*.png` | *(mismo componente que `/es/proyectos`)* |
+| `/es/proyectos/:slug` | `ProjectDetailPage.jsx` | **rediseñada** | `inv-es-project-detail-*.png` | `final-es-project-detail-desktop.png`, `final-es-project-detail-mobile.png` |
+| `/en/projects/:slug` | `ProjectDetailPage.jsx` | **rediseñada** | `inv-en-project-detail-*.png` | *(mismo componente)* |
+| `/es/habilidades` | `SkillsPage.jsx` | **rediseñada** | `inv-es-skills-*.png` | `final-es-skills-desktop.png`, `final-es-skills-mobile.png` |
+| `/en/skills` | `SkillsPage.jsx` | **rediseñada** | `inv-en-skills-*.png` | *(mismo componente)* |
+| `/es/experiencia` | `ExperiencePage.jsx` | **rediseñada** | `inv-es-experience-*.png` | `final-es-experience-desktop.png`, `final-es-experience-mobile.png` |
+| `/en/experience` | `ExperiencePage.jsx` | **rediseñada** | `inv-en-experience-*.png` | *(mismo componente)* |
+| `/es/educacion` | `EducationPage.jsx` | **rediseñada** | `inv-es-education-*.png` | `final-es-education-desktop.png`, `final-es-education-mobile.png` |
+| `/en/education` | `EducationPage.jsx` | **rediseñada** | `inv-en-education-*.png` | *(mismo componente)* |
+| `/es/sobre-mi` | `AboutPage.jsx` | **rediseñada** | `inv-es-about-*.png` | `final-es-about-desktop.png`, `final-es-about-mobile.png` |
+| `/en/about` | `AboutPage.jsx` | **rediseñada** | `inv-en-about-*.png` | *(mismo componente)* |
+| `/es/contacto` | `ContactPage.jsx` | **rediseñada** | `inv-es-contact-*.png` | `final-es-contact-desktop.png`, `final-es-contact-mobile.png` |
+| `/en/contact` | `ContactPage.jsx` | **rediseñada** | `inv-en-contact-*.png` | *(mismo componente)* |
+| `/es/*` (404) | `NotFoundPage.jsx` | **rediseñada** | `inv-es-404-*.png` | `final-es-404-desktop.png`, `final-es-404-mobile.png` |
+| `/en/*` (404) | `NotFoundPage.jsx` | **rediseñada** | `inv-en-404-*.png` | *(mismo componente)* |
+| `/` y legacy | `RootRedirect` / `LegacyRedirect` | N/A | — | Solo redirecciones sin UI propia |
 
 ---
 
-## 2. Login y Panel Administrativo (10 rutas)
+## 2. Login y Panel Administrativo (10 rutas, 100% i18n ES/EN)
 
-| Ruta | Vista / Archivo | Estado | Capturas | Observaciones / Hallazgos |
+| Ruta | Vista / Archivo | Estado | Captura | Notas |
 | :--- | :--- | :---: | :--- | :--- |
-| `/admin/login` | `AdminLoginPage.jsx` | **diseño anterior** | `inv-admin-login-desktop.png`, `inv-admin-login-mobile.png` | **Defecto crítico visible:** el botón `"Iniciar sesión"` quedó **invisible (texto blanco sobre fondo casi blanco)** porque usa la clase eliminada `.cta-primary-glow`. Conserva `.page-atmosphere`, `.card-elevated`, `.card-evidence-glow`, barra superior gradiente dorado→ultramarino, `rounded-lg`/`rounded-md`, `font-mono` en labels y textos fijos en español (sin i18n). |
-| `/admin` | `AdminDashboardPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, barras gradientes doradas/rojas/azules, `rounded-lg`, `font-mono` en labels, textos fijos en español (sin i18n). |
-| `/admin/perfil` | `AdminPerfilPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `adminPrimaryBtnClass` (`.cta-primary-glow` rota), `rounded-lg`, textos fijos en español (sin i18n). |
-| `/admin/proyectos` | `AdminProyectosPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | 943 líneas. Usa `cta-primary-glow`, `card-elevated`, `card-interactive-glow`, `rounded-lg`/`rounded-md`, `backdrop-blur` en modal de galería, `font-mono` en filtros/labels y textos fijos en español (sin i18n). |
-| `/admin/tecnologias` | `AdminTecnologiasPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, `adminPrimaryBtnClass` rota, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
-| `/admin/experiencia` | `AdminExperienciaPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, `adminPrimaryBtnClass` rota, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
-| `/admin/habilidades` | `AdminHabilidadesPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, `adminPrimaryBtnClass` rota, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
-| `/admin/educacion` | `AdminEducacionPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, `adminPrimaryBtnClass` rota, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
-| `/admin/cv` | `AdminCvPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `card-elevated`, `card-interactive-glow`, `adminPrimaryBtnClass` rota, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
-| `/admin/mensajes` | `AdminMensajesPage.jsx` | **diseño anterior** | *Pendiente de inicio de sesión del usuario* | Usa `cta-primary-glow` (invisible), `card-elevated`, `--gold-glow`, puntito brillante de no leído, `rounded-lg`/`rounded-md`, textos fijos sin i18n. |
+| `/admin/login` | `AdminLoginPage.jsx` | **rediseñada** | `final-admin-login-desktop.png`, `final-admin-login-mobile.png`, `final-admin-login-dark.png` | Bug de botón invisible corregido (`cta-primary-glow` → `Button variant="primary"`). Incluye `ES/EN` y toggle tema. |
+| `/admin` | `AdminDashboardPage.jsx` | **rediseñada** | `final_step_55.png` | Verificada en solo lectura (`1440×900` y `390×844` + drawer móvil sin blur). `StatCard` sobrios, 0 errores, 0 overflow. |
+| `/admin/perfil` | `AdminPerfilPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: `Card` + `FormField` + `Input` + `Textarea` + `FileUploadField`, botón `Guardar cambios` legible, 0 errores, 0 overflow. |
+| `/admin/proyectos` | `AdminProyectosPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900` y `390×844`: `+ Nuevo proyecto` alto contraste, badges ocre `Destacado`, 4 proyectos visibles, 0 errores, 0 overflow. |
+| `/admin/tecnologias` | `AdminTecnologiasPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: 20 tecnologías, `+ Agregar tecnología` y acciones editar/eliminar visibles, 0 errores, 0 overflow. |
+| `/admin/experiencia` | `AdminExperienciaPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: 3 experiencias y 20 chips de stack, botones visibles, 0 errores, 0 overflow. |
+| `/admin/habilidades` | `AdminHabilidadesPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: 12 habilidades en grilla 3 columnas, botones visibles, 0 errores, 0 overflow. |
+| `/admin/educacion` | `AdminEducacionPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: 4 registros educativos, botones y badges visibles, 0 errores, 0 overflow. |
+| `/admin/cv` | `AdminCvPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: estado vacío `Sin CVs registrados`, `+ Registrar CV` y `Subir PDF` visibles, 0 errores, 0 overflow. |
+| `/admin/mensajes` | `AdminMensajesPage.jsx` | **rediseñada** | *Auditada en vivo (solo lectura)* | Verificada `1440×900`: 4 mensajes, filtros y acciones de bandeja alto contraste, 0 errores, 0 overflow. |
 
 ---
 
 ## 3. Layouts y componentes compartidos
 
-| Archivo | Rol | Estado | Hallazgos |
-| :--- | :--- | :---: | :--- |
-| `src/components/layout/PublicLayout.jsx` | Layout público (`/es`, `/en`, 404) | **rediseñada** | Fondo sólido `--bg`, skip-link accesible, `RouteTransition` rápido. |
-| `src/components/layout/Navbar.jsx` | Header sticky + menú móvil | **rediseñada** | `rounded-[4px]`, indicador activo sólido ultramarino, controles táctiles ampliados. |
-| `src/components/layout/Footer.jsx` | Pie de página con fallback | **rediseñada** | Fondo `--surface`, encabezados sans sobrios, fallback a Contacto si no hay perfil. |
-| `src/components/admin/AdminLayout.jsx` | Sidebar desktop + header móvil + drawer | **diseño anterior** | `.page-atmosphere`, `.card-elevated`, barra superior gradiente dorado, `--gold-glow`, `backdrop-blur-md`/`xs`, `rounded-md`, textos fijos sin i18n. |
-| `src/components/admin/ProtectedRoute.jsx` | Guardia de autenticación | **parcial** | Usa `LoadingState` rediseñado, pero el mensaje `"Verificando sesión administrativa..."` está fijo sin i18n. |
-| `src/components/admin/AdminUi.jsx` | `inputClass`, `selectClass`, `textareaClass`, `adminPrimaryBtnClass`, `adminSecondaryBtnClass`, `FormField`, `FeedbackBanner`, `ConfirmDeleteModal`, `FileUploadField` | **diseño anterior** | `adminPrimaryBtnClass` usa `.cta-primary-glow` eliminada (botones invisibles en light mode). `ConfirmDeleteModal` usa `.card-elevated`, gradiente `danger→gold` y `backdrop-blur-xs`. Todos los inputs usan `rounded-md` y focus dorado en lugar de ultramarino. Textos fijos sin i18n. |
-| `src/components/ui/Button.jsx` | Botones y `ButtonLink` | **rediseñada** | `rounded-[4px]`, plano, `active:scale-[0.97]`, propiedades de transición explícitas. |
-| `src/components/ui/Badge.jsx` | Etiquetas y categorías | **rediseñada** | `rounded-[3px]`, sans limpio, ultramarino/ocre/neutral. |
-| `src/components/ui/Card.jsx` | Contenedor base | **rediseñada** | `rounded-[4px]`, `bg-[var(--surface)]`, hover solo en puntero fino. |
-| `src/components/ui/SectionHeading.jsx` | Encabezado de sección | **rediseñada** | `font-display`, sin `01 /`, sin gradiente. |
-| `src/components/ui/ProjectCard.jsx` | Tarjeta estándar y `featured` | **rediseñada** | Encuadre `object-contain` sin recortes, badge fuera de portada, `.cover-architectural` cuando no hay imagen. |
-| `src/components/ui/Container.jsx` | Ancho máximo (`max-w-6xl`) | **rediseñada** | Sin residuos visuales. |
-| `src/components/ui/MotionPrimitives.jsx` | `RouteTransition`, `Reveal`, `StaggerContainer`, `StaggerItem` | **rediseñada** | Easing `[0.23, 1, 0.32, 1]`, duraciones `150–320ms`. |
-| `src/components/ui/StateViews.jsx` | `LoadingState`, `ErrorState`, `EmptyState`, `PageHeader` | **rediseñada** | `rounded-[4px]`, `font-display`, sin glows ni gradientes. |
-| `src/components/Logo.jsx` | Emblema geométrico DSS | **rediseñada** | Hereda `currentColor` y `--accent` (no requiere cambios). |
+| Archivo | Estado |
+| :--- | :---: |
+| `src/components/layout/PublicLayout.jsx` | **rediseñada** |
+| `src/components/layout/Navbar.jsx` | **rediseñada** |
+| `src/components/layout/Footer.jsx` | **rediseñada** |
+| `src/components/admin/AdminLayout.jsx` | **rediseñada** (sidebar plano, indicador `2px` `--accent`, `ES/EN`, tema, drawer sin blur, 100% i18n) |
+| `src/components/admin/ProtectedRoute.jsx` | **rediseñada** (`t('admin.checkingSession')`) |
+| `src/components/admin/AdminUi.jsx` | **rediseñada** (delega a `ui/*`, 100% i18n) |
+| `src/components/ui/Button.jsx` | **rediseñada** |
+| `src/components/ui/Badge.jsx` | **rediseñada** |
+| `src/components/ui/Card.jsx` | **rediseñada** |
+| `src/components/ui/FormControls.jsx` | **rediseñada** |
+| `src/components/ui/Alert.jsx` | **rediseñada** |
+| `src/components/ui/Modal.jsx` | **rediseñada** |
+| `src/components/ui/FilterButton.jsx` | **rediseñada** |
+| `src/components/ui/DataTable.jsx` | **rediseñada** |
+| `src/components/ui/SectionHeading.jsx` | **rediseñada** |
+| `src/components/ui/ProjectCard.jsx` | **rediseñada** |
+| `src/components/ui/StateViews.jsx` | **rediseñada** |
+| `src/components/ui/MotionPrimitives.jsx` | **rediseñada** |
+| `src/components/ui/Container.jsx` | **rediseñada** |
+| `src/components/Logo.jsx` | **rediseñada** |
 
 ---
 
-## 4. Modales, formularios, listas/tablas y estados transversales
+## 4. Modales, formularios, listas y estados transversales
 
-### Modales / Drawers / Overlays
-| Componente | Dónde vive | Estado |
-| :--- | :--- | :---: |
-| Menú móvil público | `Navbar.jsx` (`#mobile-nav-menu`) | **rediseñada** |
-| Lightbox de galería de proyecto | `ProjectDetailPage.jsx` | **parcial** (colores `bg-black/85`, `slate-*`, falta `rounded-[4px]`, botones en estilo editorial) |
-| Drawer lateral móvil admin | `AdminLayout.jsx` | **diseño anterior** |
-| Modal de confirmación de eliminación (`ConfirmDeleteModal`) | `AdminUi.jsx` (usado en 7 páginas admin) | **diseño anterior** |
-| Modal de galería de imágenes del proyecto | `AdminProyectosPage.jsx` | **diseño anterior** |
-
-### Formularios
-| Formulario | Archivo | Estado |
-| :--- | :--- | :---: |
-| Contacto público | `ContactPage.jsx` | **parcial** |
-| Login administrativo | `AdminLoginPage.jsx` | **diseño anterior** |
-| Perfil profesional | `AdminPerfilPage.jsx` | **diseño anterior** |
-| Crear / editar proyecto + formulario de imagen | `AdminProyectosPage.jsx` | **diseño anterior** |
-| Tecnología (crear / editar) | `AdminTecnologiasPage.jsx` | **diseño anterior** |
-| Experiencia (crear / editar) | `AdminExperienciaPage.jsx` | **diseño anterior** |
-| Habilidad (crear / editar) | `AdminHabilidadesPage.jsx` | **diseño anterior** |
-| Educación (crear / editar) | `AdminEducacionPage.jsx` | **diseño anterior** |
-| Registro de CV PDF | `AdminCvPage.jsx` | **diseño anterior** |
-
-### Listas / Grillas / Tablas
-| Vista de datos | Archivo | Estado |
-| :--- | :--- | :---: |
-| Grilla de proyectos públicos | `ProjectsPage.jsx` | **parcial** |
-| Lista de proyectos admin | `AdminProyectosPage.jsx` | **diseño anterior** |
-| Catálogo de tecnologías admin | `AdminTecnologiasPage.jsx` | **diseño anterior** |
-| Lista de experiencias admin | `AdminExperienciaPage.jsx` | **diseño anterior** |
-| Grilla de habilidades admin | `AdminHabilidadesPage.jsx` | **diseño anterior** |
-| Lista de educación admin | `AdminEducacionPage.jsx` | **diseño anterior** |
-| Lista de versiones de CV admin | `AdminCvPage.jsx` | **diseño anterior** |
-| Bandeja master-detail de mensajes admin | `AdminMensajesPage.jsx` | **diseño anterior** |
-
-### Estados transversales (carga, error, vacío)
-| Estado | Implementación | Estado |
-| :--- | :--- | :---: |
-| Carga global / Suspense | `App.jsx` (`LoadingState`) | **rediseñada** |
-| Carga de sesión admin | `ProtectedRoute.jsx` (`LoadingState`) | **parcial** (texto fijo sin i18n) |
-| Skeletons de Home | `HomePage.jsx` | **rediseñada** |
-| Carga en páginas públicas y admin | `StateViews.jsx` (`LoadingState`) | **rediseñada** (textos de admin fijos sin i18n) |
-| Error de red / sección | `StateViews.jsx` (`ErrorState`) | **rediseñada** |
-| Banners de feedback admin | `AdminUi.jsx` (`FeedbackBanner`) | **diseño anterior** |
-| Error inline Login / Contacto | `AdminLoginPage.jsx` / `ContactPage.jsx` | **diseño anterior** / **parcial** |
-| Estado vacío | `StateViews.jsx` (`EmptyState`) | **rediseñada** |
-| Sin coincidencias en filtros (Proyectos / Habilidades) | `ProjectsPage.jsx` / `SkillsPage.jsx` | **parcial** |
-| Galería vacía / Bandeja vacía | `AdminProyectosPage.jsx` / `AdminMensajesPage.jsx` | **diseño anterior** |
+- **Modales / Drawers:** Menú móvil público (`Navbar`), Lightbox de proyecto (`ProjectDetailPage`), Drawer móvil admin (`AdminLayout`), `ConfirmDeleteModal` (`AdminUi` → `Modal`), Modal de galería (`AdminProyectosPage` → `Modal`) — **todos `rediseñada`**.
+- **Formularios:** Contacto, Login, Perfil, Proyectos, Galería, Tecnologías, Experiencia, Habilidades, Educación, CV — **todos `rediseñada`**.
+- **Listas / Grillas / Bandejas:** Proyectos públicos, Proyectos admin, Tecnologías, Experiencia, Habilidades, Educación, CV, Mensajes — **todos `rediseñada`**.
+- **Estados transversales:** Carga (`LoadingState`, skeletons Home, `ProtectedRoute`, `Suspense`), Error (`ErrorState`, `Alert` / `FeedbackBanner`, inline Login/Contacto), Vacío (`EmptyState`, sin coincidencias, galería/bandeja vacía) — **todos `rediseñada`**.
 
 ---
 
-## 5. Resumen cuantitativo (Fase 1)
-- **Vistas totales inventariadas:** 28 entradas (18 públicas `/es`+`/en`+`404`, 10 `/admin/*`).
-- **`rediseñada`:** 6 rutas (`/es`, `/en`, `/es/experiencia`, `/en/experience` + layouts públicos y primitives base).
-- **`parcial`:** 14 rutas (`/es` y `/en` de `proyectos`, `proyectos/:slug`, `habilidades`, `educacion`, `sobre-mi`, `contacto`, `404`).
-- **`diseño anterior`:** 10 rutas (`/admin/login` + 9 secciones `/admin/*`) + `AdminLayout` + `AdminUi`.
-- **Bloqueante detectado en `/admin`:** clase eliminada `.cta-primary-glow` dejó los botones primarios invisibles en modo claro (texto claro sobre fondo claro).
+## 5. Resultados de Fase 4 (Verificación)
+
+- **Build de producción (`npm.cmd run build`):** OK (exit 0, `5.15s`, CSS `42.32 kB`, `vendor-motion` `82.46 kB`).
+- **Escaneo de residuos legacy (`Select-String` en `Frontend/src`):** **0 coincidencias** para `cta-primary-glow|card-elevated|card-evidence-glow|card-interactive-glow|page-atmosphere|gold-glow|backdrop-blur|transition-all|text-glow-gold|project-cover-gold|project-cover-cobalt`.
+- **Fuentes cargadas:** `Bricolage Grotesque`, `Source Sans 3`, `Fira Code`.
+- **Overflow horizontal:** **0/11** rutas públicas + login tanto en escritorio (`1440×900`) como en móvil (`390×844`).
+- **Contraste WCAG 2.2 AA:**
+  - **Modo claro (9/9 PASS):** `text-primary/bg 15.6:1`, `text-secondary/bg 7.67:1`, `text-muted/bg 5.2:1`, `accent-text/bg 7.94:1`, `cta-text/cta-bg 7.76:1`, `text-primary/surface 16.87:1`, `text-secondary/surface 8.3:1`, `ochre-text/bg 6.57:1`, `band-text/band-bg 15.6:1`.
+  - **Modo oscuro (9/9 PASS tras corrección):** se detectó `--cta-bg: #4b74e8` con `4.02:1` frente a `#faf9f5`; se ajustó a `#3860d4` (`5.26:1` default, hover `#426be0` = `4.52:1`, contraste no textual vs `#131518` = `3.30:1`). El resto: `text-primary/bg 15.64:1`, `text-secondary/bg 9.64:1`, `text-muted/bg 6.26:1`, `accent-text/bg 7.98:1`, `text-primary/surface 14.45:1`, `text-secondary/surface 8.91:1`, `ochre-text/bg 9.82:1`, `band-text/band-bg 13.65:1`.
+- **Teclado (`Tab` ×6 en `/es` y `/es/contacto`):** foco visible (`focusVisible: true`, `outline: 2px solid`) en los 6 saltos.
+- **`prefers-reduced-motion: reduce`:** OK (`prefersReduced: true`, 3/3 `<section>` con `opacity: 1`).
+- **Errores de consola:** 0 errores JS/React (`pageErrors: []`). Solo respuestas HTTP `429 Too Many Requests` del rate limiter en memoria del backend al recorrer las 22 cargas rápidas consecutivas.
+- **Panel administrativo autenticado (9/9 vistas en modo solo lectura):**
+  - **Escritorio (`1440×900`):** `/admin`, `/admin/perfil`, `/admin/proyectos`, `/admin/tecnologias`, `/admin/experiencia`, `/admin/habilidades`, `/admin/educacion`, `/admin/cv` y `/admin/mensajes` cargaron limpiamente sin redirecciones, con **0 errores de consola**, **0 respuestas HTTP `>= 400` / `429`** *(solo cancelaciones `ERR_ABORTED` por doble montaje de React StrictMode)*, **0 overflow horizontal**, **0 clases legacy** (`cta-primary-glow`, `backdrop-blur`, `bg-gradient`), botones primarios ultramarino de alto contraste e indicador activo `2px` en sidebar. Captura verificada: `final_step_55.png` (`/admin` en modo oscuro grafito mate, respetando el tema activo de la sesión del usuario).
+  - **Móvil (`390×844`):** `/admin` (incluyendo apertura y cierre del drawer móvil sin `backdrop-blur`) y `/admin/proyectos` con **0 overflow horizontal** (`382px` útiles dentro de `390px`).
+  - **Datos reales:** intactos (estricto solo lectura; no se creó, editó, borró ni cerró sesión).
+- **Estado final:** **28/28 vistas marcadas como `rediseñada`** en rama local `rediseno-completo` (sin commit final, push ni despliegue).

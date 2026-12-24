@@ -20,7 +20,8 @@ Base visual única extraída de **`HomePage`**, aplicada de manera consistente a
 | Tinta secundaria | `--text-secondary` / `text-ink-secondary` | `#474B54` | `#BFBCB4` | Párrafos y descripciones |
 | Tinta atenuada | `--text-muted` / `text-ink-muted` | `#5F6470` | `#9397A1` | Metadatos, placeholders, etiquetas |
 | Primario (Ultramarino) | `--accent` / `bg-accent` | `#1C44B8` | `#5C85F2` | Acción principal, indicador activo, foco |
-| Primario hover | `--accent-hover` / `bg-cta-hover` | `#153594` | `#7599F6` | Estado hover de CTA |
+| Primario hover | `--accent-hover` / `bg-cta-hover` | `#153594` | `#7599F6` | Estado hover de acento |
+| CTA relleno | `--cta-bg` / `--cta-hover` / `--cta-text` | `#1C44B8` / `#153594` / `#FAF9F5` | `#3860D4` / `#426BE0` / `#FAF9F5` | Botón primario (WCAG AA: `7.76:1` claro, `5.26:1` / `4.52:1` oscuro) |
 | Primario texto | `--accent-text` / `text-accent-text` | `#1A3FA8` | `#88A9FF` | Enlaces y badges `accent` (WCAG AA) |
 | Primario suave | `--accent-soft` / `bg-accent-soft` | `#E5EBF9` | `#1E2842` | Fondo de badges/filtros activos |
 | Complemento (Ocre) | `--ochre` / `bg-ochre` | `#9A5B13` | `#D99B43` | Categorías Freelance/Laboral, estado obtenido |
