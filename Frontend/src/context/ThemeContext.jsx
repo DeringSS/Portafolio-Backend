@@ -6,7 +6,7 @@ const ThemeContext = createContext(null);
 
 function getInitialThemeState() {
   if (typeof window === 'undefined') {
-    return { theme: 'dark', source: 'default' };
+    return { theme: 'light', source: 'default' };
   }
 
   try {
@@ -23,7 +23,7 @@ function getInitialThemeState() {
     return { theme: domTheme, source: 'default' };
   }
 
-  return { theme: 'dark', source: 'default' };
+  return { theme: 'light', source: 'default' };
 }
 
 function applyThemeToDom(theme) {
@@ -35,7 +35,7 @@ function applyThemeToDom(theme) {
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#FAFAFA');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#131518' : '#F2F0EA');
   }
 }
 

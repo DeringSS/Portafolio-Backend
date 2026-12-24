@@ -6,7 +6,6 @@ import { getInitials } from '../../lib/format.js';
 import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
 import { ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
@@ -37,10 +36,9 @@ export default function AboutPage() {
     .filter(Boolean);
 
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('about.eyebrow')}
         title={t('about.title')}
         subtitle={perfil?.rol_titulo || undefined}
@@ -168,6 +166,6 @@ export default function AboutPage() {
           </aside>
         </div>
       )}
-    </Reveal>
+    </div>
   );
 }

@@ -19,10 +19,8 @@ import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { DURATION, EASE_EDITORIAL, Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import { DURATION, EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
 import { ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
-
-const DEFAULT_TITLE = 'Dering Salazar | Desarrollador Full Stack';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
@@ -37,6 +35,7 @@ export default function ProjectDetailPage() {
 
   const closeBtnRef = useRef(null);
   const lastFocusedRef = useRef(null);
+  const lightboxRef = useRef(null);
 
   const projectsListPath = getRoutePath(lang, 'projects');
 
@@ -118,6 +117,23 @@ export default function ProjectDetailPage() {
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') setLightboxIdx((prev) => (prev + 1) % total);
       if (e.key === 'ArrowLeft') setLightboxIdx((prev) => (prev - 1 + total) % total);
+      if (e.key === 'Tab' && lightboxRef.current) {
+        const focusable = Array.from(
+          lightboxRef.current.querySelectorAll(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -133,25 +149,23 @@ export default function ProjectDetailPage() {
 
   if (notFound) {
     return (
-      <Reveal>
-        <Card padding="lg" className="mx-auto max-w-xl text-center">
-          <p className="font-mono text-xs tracking-[0.12em] text-[var(--accent-text)] uppercase">
-            {t('notFound.code')}
-          </p>
-          <h1 className="mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-            {t('projects.notFoundTitle')}
-          </h1>
-          <p className="mt-3 text-sm text-[var(--text-secondary)]">
-            {t('projects.notFoundDesc')}
-          </p>
-          <div className="mt-6">
-            <ButtonLink to={projectsListPath} variant="secondary" size="md">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>{t('projects.backToProjects')}</span>
-            </ButtonLink>
-          </div>
-        </Card>
-      </Reveal>
+      <Card padding="lg" className="mx-auto max-w-xl text-center">
+        <p className="font-mono text-xs tracking-[0.12em] text-[var(--accent-text)] uppercase">
+          {t('notFound.code')}
+        </p>
+        <h1 className="mt-2 text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+          {t('projects.notFoundTitle')}
+        </h1>
+        <p className="mt-3 text-sm text-[var(--text-secondary)]">
+          {t('projects.notFoundDesc')}
+        </p>
+        <div className="mt-6">
+          <ButtonLink to={projectsListPath} variant="secondary" size="md">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t('projects.backToProjects')}</span>
+          </ButtonLink>
+        </div>
+      </Card>
     );
   }
 
@@ -175,12 +189,12 @@ export default function ProjectDetailPage() {
   ].filter((sec) => Boolean(sec.content));
 
   return (
-    <Reveal>
+    <>
       <div className="space-y-10">
         <div>
           <Link
             to={projectsListPath}
-            className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
+            className="inline-flex min-h-9 items-center gap-2 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t('projects.backToProjects')}</span>
@@ -193,7 +207,7 @@ export default function ProjectDetailPage() {
               <Badge
                 variant={
                   proyecto.categoria === 'Freelance' || proyecto.categoria === 'Laboral'
-                    ? 'goldSolid'
+                    ? 'gold'
                     : 'accent'
                 }
               >
@@ -222,7 +236,7 @@ export default function ProjectDetailPage() {
             )}
           </div>
 
-          <h1 className="text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+          <h1 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
             {proyecto.titulo}
           </h1>
 
@@ -287,14 +301,11 @@ export default function ProjectDetailPage() {
           {/* Narrativa técnica */}
           {secciones.length > 0 && (
             <div className="space-y-8 lg:col-span-8">
-              {secciones.map((sec, idx) => (
+              {secciones.map((sec) => (
                 <section key={sec.key} className="border-b border-[var(--border)] pb-8 last:border-b-0 last:pb-0">
-                  <div className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                    <span className="text-[var(--accent-text)]">
-                      {String(idx + 1).padStart(2, '0')} /
-                    </span>
-                    <h2>{sec.title}</h2>
-                  </div>
+                  <h2 className="font-display mb-3 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                    {sec.title}
+                  </h2>
                   <p className="max-w-[65ch] whitespace-pre-line text-base leading-[1.7] text-[var(--text-secondary)]">
                     {sec.content}
                   </p>
@@ -386,6 +397,7 @@ export default function ProjectDetailPage() {
             onClick={closeLightbox}
           >
             <div
+              ref={lightboxRef}
               className="relative max-h-[90vh] max-w-4xl"
               onClick={(e) => e.stopPropagation()}
             >
@@ -394,7 +406,7 @@ export default function ProjectDetailPage() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={t('projects.closeImage')}
-                className="absolute -top-11 right-0 inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+                className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -421,7 +433,7 @@ export default function ProjectDetailPage() {
                         (lightboxIdx - 1 + proyecto.imagenes.length) % proyecto.imagenes.length
                       )
                     }
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -434,7 +446,7 @@ export default function ProjectDetailPage() {
                     onClick={() =>
                       setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length)
                     }
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-black/70 text-white transition-colors hover:border-white/50"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -444,6 +456,6 @@ export default function ProjectDetailPage() {
           </m.div>
         )}
       </AnimatePresence>
-    </Reveal>
+    </>
   );
 }

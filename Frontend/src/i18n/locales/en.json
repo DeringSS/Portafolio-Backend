@@ -4,7 +4,7 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close menu",
     "mainNav": "Primary navigation",
-    "switchLanguage": "Switch language to Spanish",
+    "switchLanguage": "Language selector",
     "toggleThemeToLight": "Switch to light mode",
     "toggleThemeToDark": "Switch to dark mode"
   },
@@ -225,6 +225,25 @@
   },
   "dates": {
     "present": "Present"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "save": "Save",
+    "saving": "Saving...",
+    "edit": "Edit",
+    "add": "Add",
+    "uploadImage": "Upload image",
+    "uploadPdf": "Upload PDF",
+    "uploading": "Uploading...",
+    "uploadError": "Could not upload file",
+    "previewAlt": "Preview",
+    "closeNotification": "Dismiss notification",
+    "confirmDeleteTitle": "Confirm deletion",
+    "confirmDeleteDesc": "This action cannot be undone.",
+    "confirmDeleteAction": "Yes, delete"
   },
   "seo": {
     "home": {

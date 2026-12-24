@@ -68,10 +68,9 @@ export default function SkillsPage() {
   }, [habilidades, categoriasPresentes, categoriaActiva, tipoActivo, t]);
 
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('skills.eyebrow')}
         title={t('skills.title')}
         subtitle={t('skills.subtitle')}
@@ -95,7 +94,8 @@ export default function SkillsPage() {
                   <button
                     type="button"
                     onClick={() => setCategoriaActiva('todas')}
-                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                    aria-pressed={categoriaActiva === 'todas'}
+                    className={`min-h-9 rounded-md px-3 py-1 text-xs font-medium transition-colors active:scale-[0.97] ${
                       categoriaActiva === 'todas'
                         ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                         : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -108,7 +108,8 @@ export default function SkillsPage() {
                       key={cat}
                       type="button"
                       onClick={() => setCategoriaActiva(cat)}
-                      className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                      aria-pressed={categoriaActiva === cat}
+                      className={`min-h-9 rounded-md px-3 py-1 text-xs font-medium transition-colors active:scale-[0.97] ${
                         categoriaActiva === cat
                           ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                           : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -128,7 +129,8 @@ export default function SkillsPage() {
                   <button
                     type="button"
                     onClick={() => setTipoActivo('todos')}
-                    className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                    aria-pressed={tipoActivo === 'todos'}
+                    className={`min-h-9 rounded-md px-3 py-1 font-mono text-xs transition-colors active:scale-[0.97] ${
                       tipoActivo === 'todos'
                         ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
                         : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -141,7 +143,8 @@ export default function SkillsPage() {
                       key={typeKey}
                       type="button"
                       onClick={() => setTipoActivo(typeKey)}
-                      className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                      aria-pressed={tipoActivo === typeKey}
+                      className={`min-h-9 rounded-md px-3 py-1 font-mono text-xs transition-colors active:scale-[0.97] ${
                         tipoActivo === typeKey
                           ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
                           : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -171,27 +174,22 @@ export default function SkillsPage() {
               </Button>
             </Card>
           ) : (
-            <div className="space-y-12">
+            <div className="space-y-8">
               {grupos.map((grupo, idx) => (
                 <Reveal key={grupo.categoria} delay={Math.min(idx * 0.04, 0.16)}>
                   <section className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs text-[var(--accent-text)]">
-                        {String(idx + 1).padStart(2, '0')} /
-                      </span>
-                      <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                        {grupo.label}
-                      </h2>
-                    </div>
+                  <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-2.5">
+                    <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                      {grupo.label}
+                    </h2>
                     <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
                       {grupo.items.length}
                     </span>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {grupo.items.map((hab) => (
-                      <Card key={hab.id} padding="md" className="flex flex-col justify-between gap-4">
+                      <Card key={hab.id} padding="sm" className="flex flex-col justify-between gap-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             {hab.icono_url && (
@@ -245,10 +243,10 @@ export default function SkillsPage() {
                               {[1, 2, 3, 4, 5].map((step) => (
                                 <span
                                   key={step}
-                                  className={`h-1.5 w-3 rounded-full transition-colors ${
+                                  className={`h-1.5 w-4 rounded-[1px] transition-colors ${
                                     step <= hab.nivel
                                       ? 'bg-[var(--accent)]'
-                                      : 'bg-[var(--border-strong)]'
+                                      : 'bg-[var(--border)]'
                                   }`}
                                 />
                               ))}
@@ -268,6 +266,6 @@ export default function SkillsPage() {
           )}
         </div>
       )}
-    </Reveal>
+    </div>
   );
 }

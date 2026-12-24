@@ -9,7 +9,6 @@ import { Card } from '../../components/ui/Card.jsx';
 import {
   DURATION,
   EASE_EDITORIAL,
-  Reveal,
 } from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
@@ -121,10 +120,9 @@ export default function ProjectsPage() {
   const hayCualquierFiltro = cantidadFiltrosPanel > 0 || busqueda.trim() !== '';
 
   return (
-    <Reveal>
+    <div>
       <SectionHeading
         as="h1"
-        index="01 /"
         eyebrow={t('projects.eyebrow')}
         title={t('projects.title')}
         subtitle={t('projects.subtitle')}
@@ -151,7 +149,7 @@ export default function ProjectsPage() {
                 onChange={(e) => setBusqueda(e.target.value)}
                 placeholder={t('projects.searchPlaceholder')}
                 aria-label={t('projects.searchLabel')}
-                className="h-10 w-full rounded-md border border-[var(--border)] bg-[var(--surface)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+                className="h-10 w-full rounded-[4px] border border-[var(--border)] bg-[var(--surface-elevated)] pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none"
               />
               {busqueda && (
                 <button
@@ -170,10 +168,10 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setFiltrosAbiertos((prev) => !prev)}
                 aria-expanded={filtrosAbiertos}
-                className={`inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors ${
+                className={`inline-flex h-10 items-center gap-2 rounded-[4px] border px-3.5 text-sm font-medium transition-colors active:scale-[0.97] ${
                   filtrosAbiertos || cantidadFiltrosPanel > 0
-                    ? 'border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -198,11 +196,10 @@ export default function ProjectsPage() {
           <AnimatePresence>
             {filtrosAbiertos && (
               <m.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-                className="overflow-hidden"
               >
                 <Card padding="md" className="space-y-5">
                   {categorias.length > 0 && (
@@ -214,7 +211,8 @@ export default function ProjectsPage() {
                         <button
                           type="button"
                           onClick={() => setCategoriaActiva('todas')}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                          aria-pressed={categoriaActiva === 'todas'}
+                          className={`min-h-9 rounded-md px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
                             categoriaActiva === 'todas'
                               ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                               : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -227,7 +225,8 @@ export default function ProjectsPage() {
                             key={cat}
                             type="button"
                             onClick={() => setCategoriaActiva(cat)}
-                            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                            aria-pressed={categoriaActiva === cat}
+                            className={`min-h-9 rounded-md px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
                               categoriaActiva === cat
                                 ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                                 : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -256,7 +255,8 @@ export default function ProjectsPage() {
                               key={tec.id}
                               type="button"
                               onClick={() => toggleTech(tec.id)}
-                              className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                              aria-pressed={active}
+                              className={`min-h-9 rounded-md px-3 py-1 font-mono text-xs transition-colors active:scale-[0.97] ${
                                 active
                                   ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
                                   : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -345,7 +345,13 @@ export default function ProjectsPage() {
               }
             />
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={
+                proyectosFiltrados.length === 2 || proyectosFiltrados.length === 4
+                  ? 'grid gap-6 md:grid-cols-2'
+                  : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
+              }
+            >
               {proyectosFiltrados.map((proyecto, idx) => (
                 <m.div
                   key={proyecto.id}
@@ -365,6 +371,6 @@ export default function ProjectsPage() {
           )}
         </div>
       )}
-    </Reveal>
+    </div>
   );
 }
