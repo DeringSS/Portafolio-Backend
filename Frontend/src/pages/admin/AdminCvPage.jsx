@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle, ExternalLink, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { activarCv, createCv, deleteCv, getCvsAdmin } from '../../lib/api.js';
 import {
-  adminPrimaryBtnClass,
   ConfirmDeleteModal,
   FeedbackBanner,
   FileUploadField,
-  FormField,
-  inputClass,
 } from '../../components/admin/AdminUi.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Button, ButtonLink } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { DataList, DataRow } from '../../components/ui/DataTable.jsx';
+import { FormField, Input } from '../../components/ui/FormControls.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -19,6 +22,8 @@ import {
 } from '../../components/ui/StateViews.jsx';
 
 export default function AdminCvPage() {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language?.slice(0, 2).toLowerCase() === 'en' ? 'en-US' : 'es-ES';
   const { token } = useAuth();
   const { reload: reloadSite } = useSite();
   const [items, setItems] = useState([]);
@@ -63,7 +68,7 @@ export default function AdminCvPage() {
         activo: Boolean(form.activo),
       });
       setForm({ archivo_url: '', version: '', activo: true });
-      setFeedback({ type: 'success', message: 'CV registrado correctamente.' });
+      setFeedback({ type: 'success', message: t('admin.cv.created') });
       await Promise.all([loadItems(), reloadSite()]);
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -76,7 +81,7 @@ export default function AdminCvPage() {
     setFeedback(null);
     try {
       await activarCv(token, cv.id);
-      setFeedback({ type: 'success', message: 'Versión activada y sincronizada con el perfil.' });
+      setFeedback({ type: 'success', message: t('admin.cv.activated') });
       await Promise.all([loadItems(), reloadSite()]);
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -89,7 +94,7 @@ export default function AdminCvPage() {
     try {
       await deleteCv(token, toDelete.id);
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'CV eliminado.' });
+      setFeedback({ type: 'success', message: t('admin.cv.deleted') });
       await Promise.all([loadItems(), reloadSite()]);
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -102,16 +107,13 @@ export default function AdminCvPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Currículum"
-        title="Gestión de CV (PDF)"
-        subtitle="Sube un PDF al bucket protegido y elige cuál versión está visible para descargar."
+        eyebrow={t('admin.cv.eyebrow')}
+        title={t('admin.cv.title')}
+        subtitle={t('admin.cv.subtitle')}
       />
 
       <div className="space-y-8">
-        <form
-          onSubmit={handleSubmit}
-          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
-        >
+        <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-4 sm:p-6">
           <FeedbackBanner
             type={feedback?.type}
             message={feedback?.message}
@@ -119,7 +121,7 @@ export default function AdminCvPage() {
           />
 
           <FileUploadField
-            label="Archivo PDF del CV"
+            label={t('admin.cv.pdfField')}
             required
             isPdf
             value={form.archivo_url}
@@ -128,14 +130,14 @@ export default function AdminCvPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Etiqueta de versión">
-              <input
+            <FormField htmlFor="cv-version" label={t('admin.cv.version')}>
+              <Input
+                id="cv-version"
                 type="text"
                 maxLength={100}
                 value={form.version}
                 onChange={(e) => setForm((p) => ({ ...p, version: e.target.value }))}
-                placeholder="Ej. v2.0 - Ciberseguridad 2026"
-                className={inputClass}
+                placeholder={t('admin.cv.versionPlaceholder')}
               />
             </FormField>
 
@@ -147,103 +149,85 @@ export default function AdminCvPage() {
                   onChange={(e) => setForm((p) => ({ ...p, activo: e.target.checked }))}
                   className="h-4 w-4 accent-[var(--accent)]"
                 />
-                <span>Establecer como CV activo inmediatamente</span>
+                <span>{t('admin.cv.setActive')}</span>
               </label>
             </div>
           </div>
 
-          <div className="flex justify-end">
-            <button
+          <div className="flex justify-end border-t border-[var(--border)] pt-4">
+            <Button
               type="submit"
+              variant="primary"
+              size="md"
               disabled={saving || !form.archivo_url}
-              className={adminPrimaryBtnClass}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>{saving ? 'Guardando...' : 'Registrar CV'}</span>
-            </button>
+              <span>{saving ? t('common.saving') : t('admin.cv.registerBtn')}</span>
+            </Button>
           </div>
-        </form>
+        </Card>
 
         {loading ? (
-          <LoadingState label="Cargando versiones de CV..." />
+          <LoadingState label={t('admin.cv.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadItems()} />
         ) : items.length === 0 ? (
-          <EmptyState
-            title="Sin CVs registrados"
-            description="Sube y registra tu primer CV en PDF usando el formulario superior."
-          />
+          <EmptyState title={t('admin.cv.emptyTitle')} description={t('admin.cv.emptyDesc')} />
         ) : (
-          <div className="space-y-3">
+          <DataList>
             {items.map((item) => (
-              <div
-                key={item.id}
-                className="card-elevated card-interactive-glow flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
-              >
+              <DataRow key={item.id}>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    {item.activo ? (
-                      <span className="rounded-md border border-[var(--success-border)] bg-[var(--success-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--success)] uppercase">
-                        Activo
-                      </span>
-                    ) : (
-                      <span className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)] uppercase">
-                        Histórico
-                      </span>
-                    )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={item.activo ? 'success' : 'neutral'}>
+                      {item.activo ? t('admin.cv.activeBadge') : t('admin.cv.historyBadge')}
+                    </Badge>
                     <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {new Date(item.fecha_subida).toLocaleDateString('es-ES')}
+                      {new Date(item.fecha_subida).toLocaleDateString(locale)}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
-                    {item.version || 'Sin etiqueta de versión'}
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                    {item.version || t('admin.cv.noVersion')}
                   </p>
                   <p className="truncate font-mono text-xs text-[var(--text-muted)]">
                     {item.archivo_url}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <a
-                    href={item.archivo_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]"
-                  >
+                <div className="flex flex-wrap items-center gap-2">
+                  <ButtonLink href={item.archivo_url} external variant="secondary" size="sm">
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Abrir</span>
-                  </a>
+                    <span>{t('admin.cv.open')}</span>
+                  </ButtonLink>
 
                   {!item.activo && (
-                    <button
-                      type="button"
-                      onClick={() => handleActivar(item)}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--accent)]/50 bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-medium text-[var(--accent-text)] transition-colors hover:bg-[var(--cta-bg)] hover:text-[var(--cta-text)]"
-                    >
+                    <Button variant="primary" size="sm" onClick={() => handleActivar(item)}>
                       <CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Activar</span>
-                    </button>
+                      <span>{t('admin.cv.activate')}</span>
+                    </Button>
                   )}
 
-                  <button
-                    type="button"
-                    aria-label="Eliminar CV"
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={t('admin.cv.deleteTitle')}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </DataRow>
             ))}
-          </div>
+          </DataList>
         )}
       </div>
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar CV"
-        description={`¿Seguro que deseas eliminar "${toDelete?.version || 'este CV'}"? Si estaba almacenado en Supabase Storage también se borrará el PDF.`}
+        title={t('admin.cv.deleteTitle')}
+        description={t('admin.cv.deleteDesc', {
+          version: toDelete?.version || t('admin.cv.deleteLabel'),
+        })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}

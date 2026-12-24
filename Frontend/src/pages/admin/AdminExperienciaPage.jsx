@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   createExperiencia,
@@ -9,17 +10,14 @@ import {
   getTecnologias,
   updateExperiencia,
 } from '../../lib/api.js';
-import { formatRangoFechas, TIPO_EXPERIENCIA_LABELS } from '../../lib/format.js';
-import {
-  adminPrimaryBtnClass,
-  ConfirmDeleteModal,
-  FeedbackBanner,
-  FormField,
-  inputClass,
-  selectClass,
-  textareaClass,
-} from '../../components/admin/AdminUi.jsx';
+import { formatRangoFechas } from '../../lib/format.js';
+import { ConfirmDeleteModal, FeedbackBanner } from '../../components/admin/AdminUi.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { DataList, DataRow } from '../../components/ui/DataTable.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
+import { FormField, Input, Select, Textarea } from '../../components/ui/FormControls.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -40,6 +38,8 @@ const EMPTY_FORM = {
 };
 
 export default function AdminExperienciaPage() {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.slice(0, 2).toLowerCase() === 'en' ? 'en' : 'es';
   const { token } = useAuth();
   const [items, setItems] = useState([]);
   const [tecnologias, setTecnologias] = useState([]);
@@ -84,7 +84,7 @@ export default function AdminExperienciaPage() {
     setForm((prev) => ({
       ...prev,
       tecnologia_ids: prev.tecnologia_ids.includes(id)
-        ? prev.tecnologia_ids.filter((t) => t !== id)
+        ? prev.tecnologia_ids.filter((item) => item !== id)
         : [...prev.tecnologia_ids, id],
     }));
   };
@@ -107,10 +107,10 @@ export default function AdminExperienciaPage() {
       };
       if (editingId) {
         await updateExperiencia(token, editingId, payload);
-        setFeedback({ type: 'success', message: 'Experiencia actualizada.' });
+        setFeedback({ type: 'success', message: t('admin.experience.updated') });
       } else {
         await createExperiencia(token, payload);
-        setFeedback({ type: 'success', message: 'Experiencia creada.' });
+        setFeedback({ type: 'success', message: t('admin.experience.created') });
       }
       resetForm();
       await loadAll();
@@ -130,7 +130,7 @@ export default function AdminExperienciaPage() {
       await deleteExperiencia(token, toDelete.id);
       if (editingId === toDelete.id) resetForm();
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Experiencia eliminada.' });
+      setFeedback({ type: 'success', message: t('admin.experience.deleted') });
       await loadAll();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -143,28 +143,21 @@ export default function AdminExperienciaPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Trayectoria"
-        title="Experiencia"
-        subtitle="Gestiona tu historial laboral, freelance y personal junto con su stack."
+        eyebrow={t('admin.experience.eyebrow')}
+        title={t('admin.experience.title')}
+        subtitle={t('admin.experience.subtitle')}
       />
 
       <div className="space-y-8">
-        <form
-          onSubmit={handleSubmit}
-          className="card-elevated space-y-4 rounded-lg border border-[var(--border)] p-6"
-        >
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-              {editingId ? 'Editar experiencia' : 'Nueva experiencia'}
+        <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              {editingId ? t('admin.experience.editItem') : t('admin.experience.newItem')}
             </h2>
             {editingId && (
-              <button
-                type="button"
-                onClick={resetForm}
-                className="font-mono text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                Cancelar edición
-              </button>
+              <Button variant="ghost" size="sm" onClick={resetForm}>
+                {t('admin.experience.cancelEdit')}
+              </Button>
             )}
           </div>
 
@@ -175,174 +168,178 @@ export default function AdminExperienciaPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Empresa o proyecto" required>
-              <input
+            <FormField htmlFor="exp-company" label={t('admin.experience.company')} required>
+              <Input
+                id="exp-company"
                 type="text"
                 required
                 maxLength={200}
                 value={form.empresa_o_proyecto}
                 onChange={(e) => setForm((p) => ({ ...p, empresa_o_proyecto: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Rol" required>
-              <input
+            <FormField htmlFor="exp-role" label={t('admin.experience.role')} required>
+              <Input
+                id="exp-role"
                 type="text"
                 required
                 maxLength={150}
                 value={form.rol}
                 onChange={(e) => setForm((p) => ({ ...p, rol: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Tipo" required>
-              <select
+            <FormField htmlFor="exp-type" label={t('admin.experience.type')} required>
+              <Select
+                id="exp-type"
                 value={form.tipo}
                 onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
-                className={selectClass}
               >
-                <option value="laboral">Laboral</option>
-                <option value="freelance">Freelance</option>
-                <option value="universidad">Universidad</option>
-              </select>
+                <option value="laboral">{t('expTypes.laboral')}</option>
+                <option value="freelance">{t('expTypes.freelance')}</option>
+                <option value="universidad">{t('expTypes.universidad')}</option>
+              </Select>
             </FormField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Fecha inicio" required>
-              <input
+            <FormField htmlFor="exp-start" label={t('admin.experience.startDate')} required>
+              <Input
+                id="exp-start"
                 type="date"
                 required
                 value={form.fecha_inicio}
                 onChange={(e) => setForm((p) => ({ ...p, fecha_inicio: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Fecha fin" hint="Vacío si es actual">
-              <input
+            <FormField
+              htmlFor="exp-end"
+              label={t('admin.experience.endDate')}
+              hint={t('admin.experience.endDateHint')}
+            >
+              <Input
+                id="exp-end"
                 type="date"
                 value={form.fecha_fin}
                 onChange={(e) => setForm((p) => ({ ...p, fecha_fin: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
 
-            <FormField label="Orden">
-              <input
+            <FormField htmlFor="exp-order" label={t('admin.experience.order')}>
+              <Input
+                id="exp-order"
                 type="number"
                 min={0}
                 max={9999}
                 value={form.orden}
                 onChange={(e) => setForm((p) => ({ ...p, orden: e.target.value }))}
-                className={inputClass}
               />
             </FormField>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="Descripción">
-              <textarea
+            <FormField htmlFor="exp-desc" label={t('admin.experience.description')}>
+              <Textarea
+                id="exp-desc"
                 rows={4}
                 value={form.descripcion}
                 onChange={(e) => setForm((p) => ({ ...p, descripcion: e.target.value }))}
-                className={textareaClass}
               />
             </FormField>
 
-            <FormField label="Logros">
-              <textarea
+            <FormField htmlFor="exp-ach" label={t('admin.experience.achievements')}>
+              <Textarea
+                id="exp-ach"
                 rows={4}
                 value={form.logros}
                 onChange={(e) => setForm((p) => ({ ...p, logros: e.target.value }))}
-                className={textareaClass}
               />
             </FormField>
           </div>
 
-          <FormField label="Tecnologías asociadas">
+          <FormField label={t('admin.experience.associatedTechs')}>
             {tecnologias.length === 0 ? (
-              <div className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-                Aún no hay tecnologías registradas en el catálogo. Agrégalas primero en{' '}
+              <div className="rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+                {t('admin.noTechsPrefix')}{' '}
                 <Link
                   to="/admin/tecnologias"
                   className="font-medium text-[var(--accent-text)] underline"
                 >
-                  Ir a Tecnologías
+                  {t('admin.goToTechs')}
                 </Link>
                 .
               </div>
             ) : (
-              <div className="flex flex-wrap gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] p-3">
-                {tecnologias.map((tec) => {
-                  const selected = form.tecnologia_ids.includes(tec.id);
-                  return (
-                    <button
-                      key={tec.id}
-                      type="button"
-                      onClick={() => toggleTec(tec.id)}
-                      className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
-                        selected
-                          ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                          : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {tec.nombre}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-3">
+                {tecnologias.map((tec) => (
+                  <FilterButton
+                    key={tec.id}
+                    variant="subtle"
+                    active={form.tecnologia_ids.includes(tec.id)}
+                    onClick={() => toggleTec(tec.id)}
+                  >
+                    {tec.nombre}
+                  </FilterButton>
+                ))}
               </div>
             )}
           </FormField>
 
-          <div className="flex justify-end">
-            <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+          <div className="flex justify-end border-t border-[var(--border)] pt-4">
+            <Button type="submit" variant="primary" size="md" disabled={saving}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>
                 {saving
-                  ? 'Guardando...'
+                  ? t('common.saving')
                   : editingId
-                  ? 'Guardar cambios'
-                  : 'Agregar experiencia'}
+                  ? t('admin.experience.saveBtn')
+                  : t('admin.experience.addBtn')}
               </span>
-            </button>
+            </Button>
           </div>
-        </form>
+        </Card>
 
         {loading ? (
-          <LoadingState label="Cargando experiencias..." />
+          <LoadingState label={t('admin.experience.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadAll()} />
         ) : items.length === 0 ? (
-          <EmptyState title="Sin experiencias" description="Agrega la primera arriba." />
+          <EmptyState
+            title={t('admin.experience.emptyTitle')}
+            description={t('admin.experience.emptyDesc')}
+          />
         ) : (
-          <div className="space-y-3">
+          <DataList>
             {items.map((item) => (
-              <div
-                key={item.id}
-                className="card-elevated card-interactive-glow flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 transition-all duration-200"
-              >
+              <DataRow key={item.id}>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="accent">
-                      {TIPO_EXPERIENCIA_LABELS[item.tipo] || item.tipo}
+                    <Badge
+                      variant={
+                        item.tipo === 'freelance' || item.tipo === 'laboral' ? 'gold' : 'accent'
+                      }
+                    >
+                      {t(`expTypes.${item.tipo}`, { defaultValue: item.tipo })}
                     </Badge>
                     <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {formatRangoFechas(item.fecha_inicio, item.fecha_fin)}
+                      {formatRangoFechas(item.fecha_inicio, item.fecha_fin, lang)}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm font-medium text-[var(--text-primary)]">
-                    {item.rol} —{' '}
-                    <span className="text-[var(--accent-text)]">{item.empresa_o_proyecto}</span>
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                    {item.rol}{' '}
+                    <span className="font-normal text-[var(--text-secondary)]">
+                      — {item.empresa_o_proyecto}
+                    </span>
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label={`Editar ${item.rol}`}
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label={`${t('common.edit')} ${item.rol}`}
                     onClick={() => {
                       setEditingId(item.id);
                       setForm({
@@ -354,33 +351,35 @@ export default function AdminExperienciaPage() {
                         orden: item.orden ?? 0,
                         descripcion: item.descripcion || '',
                         logros: item.logros || '',
-                        tecnologia_ids: (item.tecnologias || []).map((t) => t.id),
+                        tecnologia_ids: (item.tecnologias || []).map((tec) => tec.id),
                       });
                       setFeedback(null);
                     }}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
                   >
                     <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Eliminar ${item.rol}`}
+                  </Button>
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={`${t('common.delete')} ${item.rol}`}
                     onClick={() => setToDelete(item)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </DataRow>
             ))}
-          </div>
+          </DataList>
         )}
       </div>
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar experiencia"
-        description={`¿Seguro que deseas eliminar "${toDelete?.rol} (${toDelete?.empresa_o_proyecto})"?`}
+        title={t('admin.experience.deleteTitle')}
+        description={t('admin.experience.deleteDesc', {
+          role: toDelete?.rol,
+          company: toDelete?.empresa_o_proyecto,
+        })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}

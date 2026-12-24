@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, Mail, MailOpen, Reply, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import {
   deleteMensajeAdmin,
@@ -7,6 +8,10 @@ import {
   updateMensajeAdmin,
 } from '../../lib/api.js';
 import { ConfirmDeleteModal, FeedbackBanner } from '../../components/admin/AdminUi.jsx';
+import { Badge } from '../../components/ui/Badge.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import {
   EmptyState,
   ErrorState,
@@ -15,6 +20,8 @@ import {
 } from '../../components/ui/StateViews.jsx';
 
 export default function AdminMensajesPage() {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language?.slice(0, 2).toLowerCase() === 'en' ? 'en-US' : 'es-ES';
   const { token } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,7 +75,7 @@ export default function AdminMensajesPage() {
       await deleteMensajeAdmin(token, toDelete.id);
       if (selectedId === toDelete.id) setSelectedId(null);
       setToDelete(null);
-      setFeedback({ type: 'success', message: 'Mensaje eliminado.' });
+      setFeedback({ type: 'success', message: t('admin.messages.deleted') });
       await loadMensajes();
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -81,33 +88,28 @@ export default function AdminMensajesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Bandeja"
-        title="Mensajes de contacto"
-        subtitle="Revisa consultas recibidas, márcalas como leídas o respondidas."
+        eyebrow={t('admin.messages.eyebrow')}
+        title={t('admin.messages.title')}
+        subtitle={t('admin.messages.subtitle')}
       />
 
       <div className="space-y-6">
         <div className="flex flex-wrap gap-2">
           {[
-            { id: 'todos', label: 'Todos' },
-            { id: 'no_leidos', label: 'No leídos' },
-            { id: 'leidos', label: 'Leídos' },
+            { id: 'todos', label: t('admin.messages.filterAll') },
+            { id: 'no_leidos', label: t('admin.messages.filterUnread') },
+            { id: 'leidos', label: t('admin.messages.filterRead') },
           ].map((f) => (
-            <button
+            <FilterButton
               key={f.id}
-              type="button"
+              active={filtro === f.id}
               onClick={() => {
                 setSelectedId(null);
                 setFiltro(f.id);
               }}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-all ${
-                filtro === f.id
-                  ? 'cta-primary-glow border border-white/15 text-[var(--cta-text)]'
-                  : 'card-elevated border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--gold-border)] hover:text-[var(--text-primary)]'
-              }`}
             >
               {f.label}
-            </button>
+            </FilterButton>
           ))}
         </div>
 
@@ -118,11 +120,14 @@ export default function AdminMensajesPage() {
         />
 
         {loading ? (
-          <LoadingState label="Cargando mensajes..." />
+          <LoadingState label={t('admin.messages.loading')} />
         ) : error ? (
           <ErrorState message={error} onRetry={() => loadMensajes()} />
         ) : items.length === 0 ? (
-          <EmptyState title="Bandeja vacía" description="No hay mensajes en esta categoría." />
+          <EmptyState
+            title={t('admin.messages.emptyTitle')}
+            description={t('admin.messages.emptyDesc')}
+          />
         ) : (
           <div className="grid gap-6 lg:grid-cols-5">
             <div className="space-y-2 lg:col-span-2">
@@ -132,34 +137,38 @@ export default function AdminMensajesPage() {
                   <button
                     key={msg.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedId(msg.id)}
-                    className={`w-full rounded-lg border p-4 text-left transition-all ${
+                    className={`w-full rounded-[4px] border p-4 text-left transition-colors ${
                       isSelected
-                        ? 'border-[var(--gold-border-strong)] bg-[var(--gold-soft)] shadow-[0_0_20px_-10px_var(--gold-glow)]'
-                        : 'card-elevated border-[var(--border)] hover:border-[var(--gold-border)]'
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-medium text-[var(--text-primary)]">
+                      <span className="truncate text-sm font-semibold text-[var(--text-primary)]">
                         {msg.nombre}
                       </span>
                       {!msg.leido && (
                         <span
-                          className="h-2 w-2 shrink-0 rounded-full bg-[var(--gold-bright)] shadow-[0_0_8px_var(--gold-bright)]"
-                          title="No leído"
+                          className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                          title={t('admin.messages.unread')}
+                          aria-label={t('admin.messages.unread')}
                         />
                       )}
                     </div>
-                    <p className="truncate font-mono text-xs text-[var(--accent-text)]">
+                    <p className="mt-0.5 truncate font-mono text-xs text-[var(--accent-text)]">
                       {msg.email}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">
+                    <p className="mt-1.5 line-clamp-2 text-xs text-[var(--text-secondary)]">
                       {msg.mensaje}
                     </p>
-                    <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
-                      <span>{new Date(msg.fecha_envio).toLocaleDateString('es-ES')}</span>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                        {new Date(msg.fecha_envio).toLocaleDateString(locale)}
+                      </span>
                       {msg.respondido && (
-                        <span className="text-[var(--success)]">Respondido</span>
+                        <Badge variant="success">{t('admin.messages.replied')}</Badge>
                       )}
                     </div>
                   </button>
@@ -168,10 +177,10 @@ export default function AdminMensajesPage() {
             </div>
 
             {selected && (
-              <div className="card-elevated rounded-lg border border-[var(--border)] p-6 lg:col-span-3">
+              <Card padding="md" className="lg:col-span-3">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
                   <div>
-                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                    <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                       {selected.nombre}
                     </h2>
                     <a
@@ -181,63 +190,65 @@ export default function AdminMensajesPage() {
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{selected.email}</span>
                     </a>
-                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                      Recibido el {new Date(selected.fecha_envio).toLocaleString('es-ES')}
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      {t('admin.messages.receivedAt', {
+                        date: new Date(selected.fecha_envio).toLocaleString(locale),
+                      })}
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    aria-label="Eliminar mensaje"
+                  <Button
+                    variant="dangerOutline"
+                    size="icon"
+                    aria-label={t('admin.messages.deleteTitle')}
                     onClick={() => setToDelete(selected)}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
 
-                <div className="my-6 whitespace-pre-line rounded-md border border-[var(--border)] bg-[var(--bg)] p-5 text-sm leading-relaxed text-[var(--text-primary)]">
+                <div className="my-6 whitespace-pre-line rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-5 text-sm leading-relaxed text-[var(--text-primary)]">
                   {selected.mensaje}
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => toggleEstado(selected, { leido: !selected.leido })}
-                    className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--gold-border-strong)]"
                   >
-                    <MailOpen className="h-3.5 w-3.5 text-[var(--gold-text)]" aria-hidden="true" />
-                    <span>{selected.leido ? 'Marcar como no leído' : 'Marcar como leído'}</span>
-                  </button>
+                    <MailOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {selected.leido
+                        ? t('admin.messages.markUnread')
+                        : t('admin.messages.markRead')}
+                    </span>
+                  </Button>
 
-                  <button
-                    type="button"
+                  <Button
+                    variant={selected.respondido ? 'secondary' : 'primary'}
+                    size="sm"
                     onClick={() =>
                       toggleEstado(selected, {
                         respondido: !selected.respondido,
                         ...(selected.leido ? {} : { leido: true }),
                       })
                     }
-                    className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-medium transition-all ${
-                      selected.respondido
-                        ? 'border border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]'
-                        : 'cta-primary-glow border border-white/15 text-[var(--cta-text)]'
-                    }`}
                   >
                     {selected.respondido ? (
                       <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Respondido</span>
+                        <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
+                        <span>{t('admin.messages.replied')}</span>
                       </>
                     ) : (
                       <>
                         <Reply className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Marcar como respondido</span>
+                        <span>{t('admin.messages.markReplied')}</span>
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </Card>
             )}
           </div>
         )}
@@ -245,8 +256,8 @@ export default function AdminMensajesPage() {
 
       <ConfirmDeleteModal
         open={Boolean(toDelete)}
-        title="Eliminar mensaje"
-        description={`¿Seguro que deseas eliminar el mensaje de "${toDelete?.nombre}"?`}
+        title={t('admin.messages.deleteTitle')}
+        description={t('admin.messages.deleteDesc', { name: toDelete?.nombre })}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}

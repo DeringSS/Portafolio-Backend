@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useSite } from '../../context/SiteContext.jsx';
 import { getPerfil, updatePerfil } from '../../lib/api.js';
-import {
-  adminPrimaryBtnClass,
-  FeedbackBanner,
-  FileUploadField,
-  FormField,
-  inputClass,
-  textareaClass,
-} from '../../components/admin/AdminUi.jsx';
+import { FeedbackBanner, FileUploadField } from '../../components/admin/AdminUi.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FormField, Input, Textarea } from '../../components/ui/FormControls.jsx';
 import { ErrorState, LoadingState, PageHeader } from '../../components/ui/StateViews.jsx';
 
 const INITIAL_FORM = {
@@ -30,6 +27,7 @@ const INITIAL_FORM = {
 };
 
 export default function AdminPerfilPage() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const { reload } = useSite();
   const [form, setForm] = useState(INITIAL_FORM);
@@ -59,7 +57,7 @@ export default function AdminPerfilPage() {
         cv_url_activo: p.cv_url_activo || '',
       });
     } catch (err) {
-      setLoadError(err.message || 'No se pudo cargar el perfil');
+      setLoadError(err.message || t('admin.profile.loadError'));
     } finally {
       setLoading(false);
     }
@@ -67,6 +65,7 @@ export default function AdminPerfilPage() {
 
   useEffect(() => {
     loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setField = (key, value) => {
@@ -94,33 +93,30 @@ export default function AdminPerfilPage() {
         cv_url_activo: form.cv_url_activo || null,
       });
       await reload();
-      setFeedback({ type: 'success', message: 'Perfil actualizado correctamente.' });
+      setFeedback({ type: 'success', message: t('admin.profile.updated') });
     } catch (err) {
       const detail = err.details?.map((d) => `${d.path}: ${d.message}`).join(' · ');
       setFeedback({
         type: 'error',
-        message: detail || err.message || 'No se pudo actualizar el perfil.',
+        message: detail || err.message || t('admin.profile.updateError'),
       });
     } finally {
       setSaving(false);
     }
   };
 
-  if (loading) return <LoadingState label="Cargando perfil..." />;
+  if (loading) return <LoadingState label={t('admin.profile.loading')} />;
   if (loadError) return <ErrorState message={loadError} onRetry={loadData} />;
 
   return (
     <div>
       <PageHeader
-        eyebrow="Identidad"
-        title="Perfil profesional"
-        subtitle="Edita tu información pública, foto y enlaces principales."
+        eyebrow={t('admin.profile.eyebrow')}
+        title={t('admin.profile.title')}
+        subtitle={t('admin.profile.subtitle')}
       />
 
-      <form
-        onSubmit={handleSubmit}
-        className="card-elevated space-y-6 rounded-lg border border-[var(--border)] p-6"
-      >
+      <Card as="form" onSubmit={handleSubmit} padding="md" className="space-y-6 sm:p-7">
         <FeedbackBanner
           type={feedback?.type}
           message={feedback?.message}
@@ -128,67 +124,67 @@ export default function AdminPerfilPage() {
         />
 
         <div className="grid gap-5 sm:grid-cols-3">
-          <FormField label="Nombre" required>
-            <input
+          <FormField htmlFor="perfil-nombre" label={t('admin.profile.name')} required>
+            <Input
+              id="perfil-nombre"
               type="text"
               required
               value={form.nombre}
               onChange={(e) => setField('nombre', e.target.value)}
-              className={inputClass}
             />
           </FormField>
 
-          <FormField label="Rol / Título profesional" required>
-            <input
+          <FormField htmlFor="perfil-rol" label={t('admin.profile.roleTitle')} required>
+            <Input
+              id="perfil-rol"
               type="text"
               required
               value={form.rol_titulo}
               onChange={(e) => setField('rol_titulo', e.target.value)}
-              className={inputClass}
             />
           </FormField>
 
-          <FormField label="Ubicación">
-            <input
+          <FormField htmlFor="perfil-ubicacion" label={t('admin.profile.location')}>
+            <Input
+              id="perfil-ubicacion"
               type="text"
               maxLength={150}
               value={form.ubicacion}
               onChange={(e) => setField('ubicacion', e.target.value)}
-              placeholder="Costa Rica"
-              className={inputClass}
+              placeholder={t('admin.profile.locationPlaceholder')}
             />
           </FormField>
         </div>
 
-        <FormField label="Frase diferenciadora">
-          <input
+        <FormField htmlFor="perfil-frase" label={t('admin.profile.headline')}>
+          <Input
+            id="perfil-frase"
             type="text"
             value={form.frase_diferenciadora}
             onChange={(e) => setField('frase_diferenciadora', e.target.value)}
-            className={inputClass}
           />
         </FormField>
 
-        <FormField label="Biografía corta (Inicio)">
-          <textarea
+        <FormField htmlFor="perfil-bio-corta" label={t('admin.profile.shortBio')}>
+          <Textarea
+            id="perfil-bio-corta"
             rows={3}
             value={form.bio_corta}
             onChange={(e) => setField('bio_corta', e.target.value)}
-            className={textareaClass}
           />
         </FormField>
 
-        <FormField label="Biografía larga (Sobre mí)">
-          <textarea
+        <FormField htmlFor="perfil-bio-larga" label={t('admin.profile.longBio')}>
+          <Textarea
+            id="perfil-bio-larga"
             rows={6}
             value={form.bio_larga}
             onChange={(e) => setField('bio_larga', e.target.value)}
-            className={textareaClass}
           />
         </FormField>
 
         <FileUploadField
-          label="Foto de perfil (URL o subir)"
+          label={t('admin.profile.photo')}
           value={form.foto_url}
           onChange={(url) => setField('foto_url', url)}
           token={token}
@@ -196,66 +192,67 @@ export default function AdminPerfilPage() {
         />
 
         <div className="grid gap-5 sm:grid-cols-2">
-          <FormField label="Texto del botón CTA">
-            <input
+          <FormField htmlFor="perfil-cta-texto" label={t('admin.profile.ctaText')}>
+            <Input
+              id="perfil-cta-texto"
               type="text"
               value={form.cta_texto}
               onChange={(e) => setField('cta_texto', e.target.value)}
-              placeholder="Ej. Solicitar una evaluación"
-              className={inputClass}
+              placeholder={t('admin.profile.ctaTextPlaceholder')}
             />
           </FormField>
 
           <FormField
-            label="Enlace del CTA"
-            hint="Acepta URL http/https o ruta relativa (#contacto, /contacto)"
+            htmlFor="perfil-cta-link"
+            label={t('admin.profile.ctaLink')}
+            hint={t('admin.profile.ctaLinkHint')}
           >
-            <input
+            <Input
+              id="perfil-cta-link"
               type="text"
               value={form.cta_link}
               onChange={(e) => setField('cta_link', e.target.value)}
               placeholder="/contacto"
-              className={inputClass}
             />
           </FormField>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-3">
-          <FormField label="Email de contacto">
-            <input
+          <FormField htmlFor="perfil-email" label={t('admin.profile.email')}>
+            <Input
+              id="perfil-email"
               type="email"
               value={form.email}
               onChange={(e) => setField('email', e.target.value)}
-              className={inputClass}
             />
           </FormField>
 
-          <FormField label="GitHub URL">
-            <input
+          <FormField htmlFor="perfil-github" label={t('admin.profile.github')}>
+            <Input
+              id="perfil-github"
               type="url"
               value={form.github_url}
               onChange={(e) => setField('github_url', e.target.value)}
-              className={inputClass}
             />
           </FormField>
 
-          <FormField label="LinkedIn URL">
-            <input
+          <FormField htmlFor="perfil-linkedin" label={t('admin.profile.linkedin')}>
+            <Input
+              id="perfil-linkedin"
               type="url"
               value={form.linkedin_url}
               onChange={(e) => setField('linkedin_url', e.target.value)}
-              className={inputClass}
             />
           </FormField>
         </div>
 
         <div className="flex justify-end border-t border-[var(--border)] pt-4">
-          <button type="submit" disabled={saving} className={adminPrimaryBtnClass}>
+          <Button type="submit" variant="primary" size="md" disabled={saving}>
             <Save className="h-4 w-4" aria-hidden="true" />
-            <span>{saving ? 'Guardando...' : 'Guardar cambios'}</span>
-          </button>
+            <span>{saving ? t('common.saving') : t('admin.profile.saveChanges')}</span>
+          </Button>
         </div>
-      </form>
+      </Card>
     </div>
   );
 }
