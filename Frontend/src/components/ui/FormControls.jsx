@@ -1,11 +1,11 @@
 export const inputBaseClass =
-  'w-full rounded-[4px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
 export const selectBaseClass =
-  'w-full rounded-[4px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
 export const textareaBaseClass =
-  'w-full resize-y rounded-[4px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full resize-y rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
 export function Input({ className = '', ...props }) {
   return <input className={`${inputBaseClass} ${className}`.trim()} {...props} />;

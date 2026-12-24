@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 const VARIANTS = {
   primary:
     'bg-[var(--cta-bg)] text-[var(--cta-text)] border border-transparent hover:bg-[var(--cta-hover)]',
+  specimen: 'ts-button',
+  specimenInverted: 'ts-button ts-button--inverted',
   secondary:
     'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] hover:border-[var(--text-primary)]',
   ghost:
@@ -20,10 +22,19 @@ const SIZES = {
   icon: 'h-9 w-9 p-0 shrink-0',
 };
 
+const SPECIMEN_SIZES = {
+  sm: 'text-xs',
+  md: 'text-sm',
+  lg: 'text-[15px]',
+};
+
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-[4px] font-medium transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-[2px] font-medium transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
 
 export function getButtonClasses(variant = 'primary', size = 'md', className = '') {
+  if (variant === 'specimen' || variant === 'specimenInverted') {
+    return `${VARIANTS[variant]} ${SPECIMEN_SIZES[size] || SPECIMEN_SIZES.md} ${className}`.trim();
+  }
   return `${BASE_CLASSES} ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${className}`.trim();
 }
 

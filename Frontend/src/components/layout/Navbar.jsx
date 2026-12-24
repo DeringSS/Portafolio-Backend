@@ -63,14 +63,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]">
       <Container className="flex h-16 items-center justify-between gap-3">
         {/* Marca */}
         <Link
           to={getRoutePath(lang, 'home')}
-          className="font-display inline-flex min-w-0 items-center gap-2.5 rounded-[4px] py-1 text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+          className="ts-title inline-flex min-w-0 items-center gap-2.5 rounded-[2px] py-1 text-lg text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
         >
-          <Logo variant="mark" size={26} title="" />
+          <Logo variant="mark" size={24} title="" />
           <span className="truncate">{nombre}</span>
         </Link>
 
@@ -81,7 +81,7 @@ export function Navbar() {
               key={item.key}
               to={getRoutePath(lang, item.key)}
               className={({ isActive }) =>
-                `relative rounded-[4px] px-3 py-2 text-sm font-medium transition-colors ${
+                `relative rounded-[2px] px-3 py-2 text-[15px] font-medium transition-colors ${
                   isActive
                     ? 'text-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -113,7 +113,7 @@ export function Navbar() {
               href={cvUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-9 items-center gap-1 rounded-[4px] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
+              className="hidden h-9 items-center gap-1 rounded-[2px] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] sm:inline-flex"
             >
               <span>{t('nav.cv')}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function Navbar() {
 
           {/* Selector de idioma ES / EN */}
           <div
-            className="inline-flex h-10 items-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs sm:h-9"
+            className="hidden h-10 items-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs min-[380px]:inline-flex sm:h-9"
             role="group"
             aria-label={t('a11y.switchLanguage')}
           >
@@ -134,7 +134,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => handleLanguageChange(code)}
                   aria-pressed={active}
-                  className={`inline-flex min-h-8 min-w-8 items-center justify-center rounded-[3px] px-2.5 py-1 font-medium uppercase transition-colors active:scale-[0.97] sm:min-h-7 sm:min-w-7 sm:px-2 ${
+                  className={`inline-flex min-h-8 min-w-8 items-center justify-center rounded-[2px] px-2.5 py-1 font-medium uppercase transition-colors active:scale-[0.97] sm:min-h-7 sm:min-w-7 sm:px-2 ${
                     active
                       ? 'bg-[var(--text-primary)] text-[var(--bg)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -153,7 +153,7 @@ export function Navbar() {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
@@ -189,7 +189,7 @@ export function Navbar() {
             aria-label={mobileOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -219,7 +219,7 @@ export function Navbar() {
                       to={getRoutePath(lang, 'home')}
                       end
                       className={({ isActive }) =>
-                        `flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                        `flex items-center justify-between rounded-[2px] px-3 py-2.5 text-sm font-medium transition-colors ${
                           isActive
                             ? 'bg-[var(--surface-subtle)] text-[var(--accent-text)]'
                             : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'
@@ -234,7 +234,7 @@ export function Navbar() {
                       <NavLink
                         to={getRoutePath(lang, item.key)}
                         className={({ isActive }) =>
-                          `flex items-center justify-between rounded-[4px] px-3 py-2.5 text-sm font-medium transition-colors ${
+                          `flex items-center justify-between rounded-[2px] px-3 py-2.5 text-sm font-medium transition-colors ${
                             isActive
                               ? 'bg-[var(--surface-subtle)] text-[var(--accent-text)]'
                               : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'
@@ -247,6 +247,34 @@ export function Navbar() {
                   ))}
                 </ul>
               </nav>
+
+              <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 min-[380px]:hidden">
+                <span className="text-xs text-[var(--text-muted)]">{t('a11y.switchLanguage')}</span>
+                <div
+                  className="inline-flex h-9 items-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs"
+                  role="group"
+                  aria-label={t('a11y.switchLanguage')}
+                >
+                  {['es', 'en'].map((code) => {
+                    const active = lang === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => handleLanguageChange(code)}
+                        aria-pressed={active}
+                        className={`inline-flex min-h-7 min-w-8 items-center justify-center rounded-[2px] px-2.5 py-0.5 font-medium uppercase transition-colors ${
+                          active
+                            ? 'bg-[var(--text-primary)] text-[var(--bg)]'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {code}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               {cvUrl && (
                 <div className="mt-3 border-t border-[var(--border)] pt-3">

@@ -26,36 +26,28 @@ export function ProjectCard({ proyecto, featured = false }) {
       }`}
     >
       {portada ? (
-        <div
-          className={`flex h-full w-full items-center justify-center ${
-            featured ? 'p-4 sm:p-6' : 'p-3'
-          }`}
-        >
-          <div className="h-full w-full overflow-hidden rounded-[3px] border border-[var(--border)] bg-[var(--surface-elevated)]">
-            <img
-              src={portada}
-              alt={proyecto.titulo}
-              width={featured ? 960 : 640}
-              height={featured ? 540 : 360}
-              sizes={
-                featured
-                  ? '(max-width: 1024px) 100vw, 58vw'
-                  : '(max-width: 768px) 100vw, 50vw'
-              }
-              loading={featured ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={featured ? 'high' : 'auto'}
-              className="h-full w-full object-contain transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.015]"
-            />
-          </div>
-        </div>
+        <img
+          src={portada}
+          alt={proyecto.titulo}
+          width={featured ? 960 : 640}
+          height={featured ? 540 : 360}
+          sizes={
+            featured
+              ? '(max-width: 1024px) 100vw, 58vw'
+              : '(max-width: 768px) 100vw, 50vw'
+          }
+          loading={featured ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={featured ? 'high' : 'auto'}
+          className="h-full w-full object-contain transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.015]"
+        />
       ) : (
         <div className="cover-architectural flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-10">
-          <div className="rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] p-3.5 text-[var(--text-primary)]">
+          <div className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)] p-3.5 text-[var(--text-primary)]">
             <Logo variant="mark" size={featured ? 44 : 36} title="" />
           </div>
           {coverLabel && (
-            <span className="max-w-full truncate font-mono text-[11px] tracking-[0.04em] text-[var(--text-muted)] uppercase">
+            <span className="max-w-full truncate font-mono text-[11px] text-[var(--text-muted)]">
               {coverLabel}
             </span>
           )}
@@ -83,9 +75,10 @@ export function ProjectCard({ proyecto, featured = false }) {
 
         <Link to={detailPath} className="group/title block">
           <h3
-            className={`font-display font-semibold tracking-[-0.025em] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] ${
-              featured ? 'text-2xl leading-[1.2] sm:text-[1.75rem]' : 'text-xl leading-[1.28]'
+            className={`font-display text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] ${
+              featured ? 'text-2xl leading-[1.15] sm:text-[1.75rem]' : 'text-xl leading-[1.22]'
             }`}
+            style={{ fontStretch: '86%', fontWeight: 660 }}
           >
             {proyecto.titulo}
           </h3>
@@ -139,7 +132,7 @@ export function ProjectCard({ proyecto, featured = false }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${proyecto.titulo} — GitHub`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
             >
               <FolderGit2 className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -150,7 +143,7 @@ export function ProjectCard({ proyecto, featured = false }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${proyecto.titulo} — Demo`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
             >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>

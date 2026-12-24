@@ -18,7 +18,7 @@ export function FilterButton({
     <button
       type="button"
       aria-pressed={active}
-      className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${toneClass} ${className}`.trim()}
+      className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] px-3 py-1.5 text-xs font-medium transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${toneClass} ${className}`.trim()}
       {...props}
     >
       {children}

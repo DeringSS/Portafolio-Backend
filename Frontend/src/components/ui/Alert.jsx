@@ -46,7 +46,7 @@ export function Alert({
     <div
       id={id}
       role={style.role}
-      className={`flex items-start justify-between gap-3 rounded-[4px] border px-4 py-3 text-sm text-[var(--text-primary)] ${style.container} ${className}`.trim()}
+      className={`flex items-start justify-between gap-3 rounded-[2px] border px-4 py-3 text-sm text-[var(--text-primary)] ${style.container} ${className}`.trim()}
     >
       <div className="flex min-w-0 items-start gap-2.5">
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconClass}`} aria-hidden="true" />
@@ -57,7 +57,7 @@ export function Alert({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] text-[var(--text-muted)] transition-colors hover:bg-black/5 hover:text-[var(--text-primary)]"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] text-[var(--text-muted)] transition-colors hover:bg-black/5 hover:text-[var(--text-primary)]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
