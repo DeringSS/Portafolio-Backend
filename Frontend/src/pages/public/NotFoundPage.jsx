@@ -13,12 +13,12 @@ export default function NotFoundPage() {
       <div className="max-w-xl space-y-5">
         <div className="flex items-center gap-3">
           <Logo variant="mark" size={32} className="text-[var(--text-primary)]" title="" />
-          <span className="font-mono text-xs font-medium tracking-[0.08em] text-[var(--accent-text)] uppercase">
+          <span className="font-mono text-xs font-medium text-[var(--accent-text)]">
             {t('notFound.code')}
           </span>
         </div>
 
-        <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl">
+        <h1 className="ts-title text-4xl text-[var(--text-primary)] sm:text-5xl">
           {t('notFound.title')}
         </h1>
 
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
         </p>
 
         <div className="pt-2">
-          <ButtonLink to={getRoutePath(lang, 'home')} variant="primary" size="md">
+          <ButtonLink to={getRoutePath(lang, 'home')} variant="specimen" size="md">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t('notFound.backHome')}</span>
           </ButtonLink>

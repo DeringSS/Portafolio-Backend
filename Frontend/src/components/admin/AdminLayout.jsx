@@ -50,7 +50,7 @@ function LanguageSwitch({ compact = false }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-[4px] border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs ${
+      className={`inline-flex items-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs ${
         compact ? 'h-9' : 'h-8'
       }`}
       role="group"
@@ -64,7 +64,7 @@ function LanguageSwitch({ compact = false }) {
             type="button"
             onClick={() => handleChange(code)}
             aria-pressed={active}
-            className={`inline-flex min-h-7 min-w-7 items-center justify-center rounded-[3px] px-2 py-0.5 font-medium uppercase transition-colors ${
+            className={`inline-flex min-h-7 min-w-7 items-center justify-center rounded-[2px] px-2 py-0.5 font-medium uppercase transition-colors ${
               active
                 ? 'bg-[var(--text-primary)] text-[var(--bg)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -88,11 +88,11 @@ function AdminSidebarContent({ onNavigate }) {
       <div>
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]">
               <Logo variant="mark" size={22} title="" />
             </div>
             <div className="min-w-0">
-              <p className="font-display text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              <p className="ts-heading-admin text-sm text-[var(--text-primary)]">
                 {t('admin.brand')}
               </p>
               <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
@@ -107,7 +107,7 @@ function AdminSidebarContent({ onNavigate }) {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] lg:inline-flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] lg:inline-flex"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ function AdminSidebarContent({ onNavigate }) {
                     end={item.end}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `relative flex min-h-9 items-center gap-3 rounded-[4px] px-3 py-2 text-sm transition-colors ${
+                      `relative flex min-h-9 items-center gap-3 rounded-[2px] px-3 py-2 text-sm transition-colors ${
                         isActive
                           ? 'bg-[var(--accent-soft)] font-medium text-[var(--accent-text)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]'
@@ -205,7 +205,7 @@ export function AdminLayout() {
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg)] px-4 lg:hidden">
         <div className="flex items-center gap-2 text-[var(--text-primary)]">
           <Logo variant="mark" size={24} title="" />
-          <span className="font-display text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          <span className="ts-heading-admin text-sm text-[var(--text-primary)]">
             {t('admin.brand')}
           </span>
         </div>
@@ -218,7 +218,7 @@ export function AdminLayout() {
             onClick={toggleTheme}
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function AdminLayout() {
             onClick={() => setMobileOpen(true)}
             aria-label={t('admin.openMenu')}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -248,7 +248,7 @@ export function AdminLayout() {
               exit={{ opacity: 0 }}
               transition={{ duration: reduced ? 0.08 : DURATION.fast }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#16181C]/72"
+              className="fixed inset-0 bg-[#111513]/72"
             />
             <m.aside
               initial={{ x: '-100%' }}
@@ -261,7 +261,7 @@ export function AdminLayout() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={t('admin.closeMenu')}
-                className="absolute top-3 right-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                className="absolute top-3 right-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

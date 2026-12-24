@@ -1,92 +1,70 @@
-# DESIGN.md — Sistema de Diseño (Taller Editorial / Swiss-Industrial)
+# DESIGN.md — Sistema de Diseño (Taste `Specimen` · Piedra Salvia & Verde Bosque)
 
-Base visual única extraída de **`HomePage`**, aplicada de manera consistente al sitio público (`/es/*`, `/en/*`, `404`), login (`/admin/login`) y panel administrativo (`/admin/*`).
+Base visual única generada con **`design-taste-frontend` v2.6.0 (`Specimen`)**, aplicada de forma consistente al sitio público (`/es/*`, `/en/*`, `404`), login (`/admin/login`) y panel administrativo (`/admin/*`).
 
-> **Principio rector:** El sitio público y el panel admin comparten la misma identidad tipográfica, cromática y de geometría plana. En el panel admin se prioriza la **lectura rápida de datos** y la **sobriedad**: sin animaciones de entrada, sin gradientes decorativos, sin halos ni `backdrop-blur`.
+> **Principio rector:** Las superficies públicas priorizan la obra real desde el primer pantallazo, tipografía condensada de carácter (`Anybody`) y lectura directa (`Figtree`). El panel administrativo hereda la misma paleta, tipografía calibrada (`font-stretch: 86%` en `.ts-heading-admin`) y geometría nítida `rounded-[2px]`, sin animaciones pesadas ni efectos decorativos.
 
 ---
 
-## 1. Paleta cromática (armonía complementaria dividida)
+## 1. Paleta cromática (Piedra Salvia + Grafito Bosque + Verde Bosque)
 
-| Rol | Token CSS / Tailwind | Modo Claro (default) | Modo Oscuro (grafito mate) | Uso |
+| Rol | Token CSS / Tailwind | Modo Claro (default) | Modo Oscuro | Uso |
 | :--- | :--- | :---: | :---: | :--- |
-| Fondo principal | `--bg` / `bg-bg` | `#F2F0EA` | `#131518` | Canvas de página |
-| Superficie | `--surface` / `bg-surface` | `#FAF9F5` | `#1A1D22` | Tarjetas, sidebar, footer, tablas |
-| Superficie elevada | `--surface-elevated` / `bg-surface-elevated` | `#FFFFFF` | `#20242A` | Inputs, selects, modales |
-| Superficie sutil | `--surface-subtle` / `bg-surface-subtle` | `#E8E5DC` | `#242830` | Chips neutrales, headers de tabla, encuadres |
-| Borde | `--border` / `border-border` | `#D6D2C7` | `#2E333D` | Divisores y marcos `1px` |
-| Borde fuerte | `--border-strong` / `border-border-strong` | `#B8B3A6` | `#454C59` | Controles, hover, botones secundarios |
-| Tinta primaria | `--text-primary` / `text-ink` | `#16181C` | `#F0EDE6` | Titulares y lectura principal |
-| Tinta secundaria | `--text-secondary` / `text-ink-secondary` | `#474B54` | `#BFBCB4` | Párrafos y descripciones |
-| Tinta atenuada | `--text-muted` / `text-ink-muted` | `#5F6470` | `#9397A1` | Metadatos, placeholders, etiquetas |
-| Primario (Ultramarino) | `--accent` / `bg-accent` | `#1C44B8` | `#5C85F2` | Acción principal, indicador activo, foco |
-| Primario hover | `--accent-hover` / `bg-cta-hover` | `#153594` | `#7599F6` | Estado hover de acento |
-| CTA relleno | `--cta-bg` / `--cta-hover` / `--cta-text` | `#1C44B8` / `#153594` / `#FAF9F5` | `#3860D4` / `#426BE0` / `#FAF9F5` | Botón primario (WCAG AA: `7.76:1` claro, `5.26:1` / `4.52:1` oscuro) |
-| Primario texto | `--accent-text` / `text-accent-text` | `#1A3FA8` | `#88A9FF` | Enlaces y badges `accent` (WCAG AA) |
-| Primario suave | `--accent-soft` / `bg-accent-soft` | `#E5EBF9` | `#1E2842` | Fondo de badges/filtros activos |
-| Complemento (Ocre) | `--ochre` / `bg-ochre` | `#9A5B13` | `#D99B43` | Categorías Freelance/Laboral, estado obtenido |
-| Ocre texto | `--ochre-text` / `text-ochre-text` | `#7D480B` | `#E6B66C` | Texto de badges/íconos ocre |
-| Ocre suave | `--ochre-soft` / `bg-ochre-soft` | `#F4EADB` | `#2C2418` | Fondo de badge ocre |
-| Ocre borde | `--ochre-border` / `border-ochre-border` | `#D9BEA0` | `#59462B` | Borde de badge ocre |
-| Banda comprometida | `--band-bg` / `bg-band` | `#16181C` | `#1E2229` | Bloque de cierre en `HomePage` |
-| Peligro | `--danger` / `--danger-soft` / `--danger-border` | `#B42318` / `#FBEDEB` / `#E6B8B3` | `#F07167` / `rgba(240,113,103,.12)` / `rgba(240,113,103,.36)` | Errores y acciones destructivas |
-| Éxito | `--success` / `--success-soft` / `--success-border` | `#0E6F4F` / `#E6F4EF` / `#ADD6C6` | `#4DB890` / `rgba(77,184,144,.12)` / `rgba(77,184,144,.36)` | Confirmaciones y estado publicado/activo |
-
-> **Regla:** Prohibido usar `cta-primary-glow`, `card-elevated`, `card-evidence-glow`, `page-atmosphere`, `--gold-glow`, gradientes decorativos de color o `backdrop-blur` en componentes nuevos o migrados.
+| Fondo principal | `--bg` / `bg-bg` | `#EEF2EE` | `#111513` | Canvas de página |
+| Superficie | `--surface` / `bg-surface` | `#F7FAF7` | `#171C19` | Tarjetas, sidebar, footer, tablas |
+| Superficie elevada | `--surface-elevated` / `bg-surface-elevated` | `#FFFFFF` | `#1E2420` | Inputs, selects, modales, tab activo |
+| Superficie sutil | `--surface-subtle` / `bg-surface-subtle` | `#E2E8E2` | `#222925` | Chips neutrales, headers de tabla, encuadres |
+| Borde | `--border` / `border-border` | `#C9D3CA` | `#2B342F` | Divisores y marcos `1px` |
+| Borde fuerte | `--border-strong` / `border-border-strong` | `#9FAE9F` | `#435049` | Controles, hover, marco principal |
+| Tinta primaria | `--text-primary` / `text-ink` | `#141816` | `#EDF1ED` | Titulares y lectura principal |
+| Tinta secundaria | `--text-secondary` / `text-ink-secondary` | `#3E4843` | `#BAC4BE` | Párrafos y descripciones |
+| Tinta atenuada | `--text-muted` / `text-ink-muted` | `#55615B` | `#8E9B94` | Metadatos, placeholders, etiquetas |
+| Acento (Verde Bosque) | `--accent` / `bg-accent` | `#1D5C46` | `#4FA884` | Indicador activo, foco, acento de marca |
+| Acento hover | `--accent-hover` | `#154635` | `#64BE9A` | Estado hover de acento |
+| Acento texto | `--accent-text` / `text-accent-text` | `#174E3B` | `#7CD3B0` | Enlaces y badges `accent` (WCAG AA) |
+| Acento suave | `--accent-soft` / `bg-accent-soft` | `#DCEAE3` | `#182A23` | Fondo de badges/filtros activos |
+| CTA relleno | `--cta-bg` / `--cta-hover` / `--cta-text` | `#141816` / `#1D5C46` / `#F7FAF7` | `#EDF1ED` / `#7CD3B0` / `#111513` | Botón primario y `.ts-button` (WCAG AA >= 4.5:1) |
+| Tierra/Ocre secundario | `--ochre` / `--ochre-text` / `--ochre-soft` | `#7C5318` / `#674410` / `#F2ECE0` | `#D4A154` / `#E5BC7C` / `#282216` | Categorías Freelance/Laboral y estado obtenido |
+| Banda comprometida | `--band-bg` / `--band-text` / `--band-accent` | `#141816` / `#EEF2EE` / `#8CE0BD` | `#1A211D` / `#EDF1ED` / `#7CD3B0` | Bloque de cierre en `HomePage` |
+| Peligro | `--danger` / `--danger-soft` / `--danger-border` | `#A8241C` / `#FBECEB` / `#E5B5B1` | `#F07167` / `rgba(240,113,103,.12)` / `rgba(240,113,103,.36)` | Errores y acciones destructivas |
+| Éxito | `--success` / `--success-soft` / `--success-border` | `#166549` / `#E1F2EA` / `#A9D5C1` | `#52C193` / `rgba(82,193,147,.12)` / `rgba(82,193,147,.36)` | Confirmaciones y estado publicado/activo |
 
 ---
 
-## 2. Tipografía
+## 2. Tipografía (local OFL + monoespaciada de datos)
 
-| Rol | Familia | Uso permitido |
-| :--- | :--- | :--- |
-| Display (`--font-display` / `font-display`) | **Bricolage Grotesque** (`500, 600, 700`) | Marca, `h1`, `h2`, `h3`, títulos de modales y valores KPI |
-| UI / Cuerpo (`--font-sans` / `font-sans`) | **Source Sans 3** (`400, 500, 600, 700`) | Párrafos, navegación, labels, botones, badges, tablas |
-| Datos (`--font-mono` / `font-mono`) | **Fira Code** (`400, 500`) | **Solo** fechas, slugs, rutas, código y contadores (`tabular-nums`) |
+| Rol | Familia | Origen | Uso permitido |
+| :--- | :--- | :--- | :--- |
+| Display (`--font-display` / `.ts-title`) | **Anybody** (`720`, `font-stretch: 79%`) | Local `/fonts/anybody/latin.woff2` (`OFL.txt`) | Marca, `h1`, `h2` públicos |
+| Encabezados UI / Admin (`.ts-heading-admin`) | **Anybody** (`660–680`, `font-stretch: 86%`) | Local `/fonts/anybody/latin.woff2` (`OFL.txt`) | `h3`, `h4`, títulos de modales, login, sidebar y valores KPI |
+| UI / Cuerpo (`--font-sans`) | **Figtree** (`300–900`) | Local `/fonts/figtree/latin.woff2` (`OFL.txt`) | Párrafos, navegación, labels, botones, badges, tablas |
+| Datos (`--font-mono`) | **Fira Code** (`400, 500`) | Google Fonts | **Solo** fechas, slugs, rutas, código y contadores (`tabular-nums`) |
 
-- `h1, h2` llevan `text-wrap: balance`; `p` lleva `text-wrap: pretty`.
-- `text-[11px]` o `text-xs` en etiquetas `uppercase` con `tracking-[0.06em]` y fuente **sans** (no mono).
-- Medida de lectura para prosa: `max-w-[65ch]`.
-
----
-
-## 3. Geometría, espaciado y elevación
-
-- **Contenedores y controles:** `rounded-[4px]` (`--radius-editorial`).
-- **Badges, chips internos y marcos de imagen:** `rounded-[3px]` (`--radius-chip`).
-- **Segmentos de nivel:** `rounded-[1px]`.
-- **Elevación plana:** solo bordes `1px solid var(--border)` y cambios de superficie (`--bg` → `--surface` → `--surface-elevated`). Sin sombras difusas ni halos de color.
-- **Contenedor público:** `max-w-6xl px-5 sm:px-8 lg:px-10`.
-- **Ritmo vertical:** `space-y-16 lg:space-y-24` entre grandes secciones de Home; `space-y-8` dentro de páginas interiores y formularios; `p-6 sm:p-8` en tarjetas principales; `p-4` en filas/cards compactas de admin.
-- **Targets táctiles:** mínimo `min-h-9` (`36px`) en filtros/links de acción y `h-9 w-9` (`36×36px`) o `h-10 w-10` en móvil para botones de ícono.
+- `h1, h2` usan `text-wrap: balance`; `p` usa `text-wrap: pretty`.
+- Sin eyebrows en mayúsculas, sin prefijos `01 /` y sin `tracking` artificial en menús.
 
 ---
 
-## 4. Movimiento y accesibilidad
+## 3. Geometría, botón interactivo y movimiento
 
-- **Curva estándar:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` (`EASE_EDITORIAL`).
-- **Sitio público:** `RouteTransition` (`160ms`), `Reveal` (`320ms`), hover solo en `@media (hover: hover) and (pointer: fine)`, feedback táctil `active:scale-[0.97]` (`150ms`).
-- **Panel administrativo:** **sin** `Reveal` ni `StaggerContainer`; solo transiciones cortas de `150ms` en controles, cambio de estado y opacidad de modales/drawers.
-- **`prefers-reduced-motion`:** respetado vía `<MotionConfig reducedMotion="user">` y `useReducedMotion()`.
-- **Foco visible:** `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]` en enlaces/botones y `focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30` en inputs/selects/textareas.
-- **i18n:** cero textos fijos nuevos; todo label/estado/botón visible proviene de `src/i18n/locales/es.json` y `en.json`.
+- **Geometría plana:** `rounded-[2px]` (`--radius-editorial`, `--radius-chip`), bordes `1px solid var(--border)` y contraste por superficie. Sin `backdrop-blur`, gradientes de color ni halos.
+- **Botón `Specimen` (`.ts-button` / `.ts-button--inverted`):** esquina inferior derecha doblada con `clip-path` y triángulo `::after` mezclado con `color-mix()`. Hover solo en `@media (hover: hover) and (pointer: fine)` (`230ms cubic-bezier(.23,1,.32,1)`), `:active` `90ms`, respeto a `prefers-reduced-motion: reduce`, `forced-colors: active` y `print`.
+- **Movimiento:** `<MotionConfig reducedMotion="user">`, `RouteTransition` (`160ms`), `Reveal` (`320ms`) solo en público; en admin solo transiciones cortas de `150ms`.
 
 ---
 
-## 5. Catálogo de componentes compartidos (`Frontend/src/components/ui/`)
+## 4. Catálogo de componentes (`Frontend/src/components/ui/`)
 
 | Archivo | Exportaciones | Uso |
 | :--- | :--- | :--- |
-| `Button.jsx` | `Button`, `ButtonLink`, `getButtonClasses` | Variantes `primary`, `secondary`, `ghost`, `danger`, `dangerOutline`; tamaños `sm`, `md`, `lg`, `icon` |
-| `Badge.jsx` | `Badge` | Variantes `neutral`, `accent`, `gold` (ocre suave), `goldSolid`, `outline`, `success`, `danger` |
-| `Card.jsx` | `Card` | Contenedor base `rounded-[4px]` con padding `none \| sm \| md \| lg` y `interactive` |
-| `FormControls.jsx` | `Input`, `Select`, `Textarea`, `FormField`, `inputBaseClass`, `selectBaseClass`, `textareaBaseClass` | Controles de formulario consistentes con foco visible, error y contador |
-| `Alert.jsx` | `Alert` | Banners `error \| success \| info \| warning` con cierre accesible |
-| `Modal.jsx` | `Modal` | Diálogo accesible con focus trap (`Tab`/`Shift+Tab`), `Escape`, restauración de foco y fondo plano sin blur |
-| `FilterButton.jsx` | `FilterButton` | Botones de filtro con `aria-pressed`, `min-h-9` y `active:scale-[0.97]` |
-| `DataTable.jsx` | `DataTable`, `DataList`, `DataRow`, `StatCard` | Tablas responsivas, listas divisorias y tarjetas KPI sobrias para el panel admin |
-| `SectionHeading.jsx` | `SectionHeading` | Encabezado de sección sin `01 /` ni gradientes |
+| `Button.jsx` | `Button`, `ButtonLink`, `getButtonClasses` | Variantes `primary`, `specimen`, `specimenInverted`, `secondary`, `ghost`, `danger`, `dangerOutline` |
+| `Badge.jsx` | `Badge` | Variantes `neutral`, `accent`, `gold`, `goldSolid`, `outline`, `success`, `danger` |
+| `Card.jsx` | `Card` | Contenedor base `rounded-[2px]` |
+| `FormControls.jsx` | `Input`, `Select`, `Textarea`, `FormField` | Controles de formulario consistentes con foco visible |
+| `Alert.jsx` | `Alert` | Banners `error \| success \| info \| warning` |
+| `Modal.jsx` | `Modal` | Diálogo accesible con focus trap y restauración de foco |
+| `FilterButton.jsx` | `FilterButton` | Botones de filtro con `aria-pressed` |
+| `DataTable.jsx` | `DataTable`, `DataList`, `DataRow`, `StatCard` | Tablas y KPIs sobrios con `.ts-heading-admin` |
+| `SectionHeading.jsx` | `SectionHeading` | Encabezado `.ts-title` sin prefijos `01 /` ni eyebrows uppercase |
 | `ProjectCard.jsx` | `ProjectCard` | Tarjeta estándar y `featured` horizontal |
 | `StateViews.jsx` | `LoadingState`, `ErrorState`, `EmptyState`, `PageHeader` | Estados transversales unificados |
-| `MotionPrimitives.jsx` | `RouteTransition`, `Reveal`, `StaggerContainer`, `StaggerItem`, `DURATION`, `EASE_EDITORIAL` | Movimiento editorial acotado |
-| `Container.jsx` | `Container` | Wrapper de ancho máximo |

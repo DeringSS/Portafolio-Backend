@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export function DataTable({ caption, headers = [], children, className = '' }) {
   return (
     <div
-      className={`overflow-x-auto rounded-[4px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
+      className={`overflow-x-auto rounded-[2px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
     >
       <table className="w-full min-w-[600px] border-collapse text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
@@ -14,7 +14,7 @@ export function DataTable({ caption, headers = [], children, className = '' }) {
                 <th
                   key={header.key || idx}
                   scope="col"
-                  className={`px-4 py-3 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase ${header.className || ''}`.trim()}
+                  className={`px-4 py-3 text-xs font-semibold text-[var(--text-muted)] ${header.className || ''}`.trim()}
                 >
                   {header.label}
                 </th>
@@ -31,7 +31,7 @@ export function DataTable({ caption, headers = [], children, className = '' }) {
 export function DataList({ children, className = '' }) {
   return (
     <div
-      className={`divide-y divide-[var(--border)] overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
+      className={`divide-y divide-[var(--border)] overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
     >
       {children}
     </div>
@@ -64,14 +64,14 @@ export function StatCard({
   tone = 'neutral',
   compact = false,
 }) {
-  const classes = `group block rounded-[4px] border border-[var(--border)] bg-[var(--surface)] transition-[border-color,background-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] ${
+  const classes = `group block rounded-[2px] border border-[var(--border)] bg-[var(--surface)] transition-[border-color,background-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] ${
     compact ? 'p-4' : 'p-5 sm:p-6'
   }`;
 
   const inner = (
     <>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+        <span className="text-xs font-medium text-[var(--text-muted)]">
           {label}
         </span>
         {Icon && (
@@ -82,7 +82,7 @@ export function StatCard({
         )}
       </div>
       <p
-        className={`font-display font-semibold tabular-nums ${
+        className={`ts-heading-admin tabular-nums ${
           compact ? 'mt-2 text-2xl' : 'mt-3 text-4xl'
         } ${STAT_TONES[tone] || STAT_TONES.neutral}`}
       >

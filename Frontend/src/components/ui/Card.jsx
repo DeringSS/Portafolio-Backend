@@ -13,7 +13,7 @@ export function Card({
   children,
   ...props
 }) {
-  const baseClass = `card-editorial rounded-[4px] border border-[var(--border)] transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] ${
+  const baseClass = `card-editorial rounded-[2px] border border-[var(--border)] transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] ${
     interactive ? 'card-interactive-editorial' : ''
   } ${PADDING[padding] ?? PADDING.md} ${className}`;
 

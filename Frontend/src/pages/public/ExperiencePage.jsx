@@ -74,7 +74,7 @@ export default function ExperiencePage() {
                 type="button"
                 onClick={() => setTipoActivo('todas')}
                 aria-pressed={tipoActivo === 'todas'}
-                className={`min-h-9 rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
+                className={`min-h-9 rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
                   tipoActivo === 'todas'
                     ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                     : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
@@ -88,7 +88,7 @@ export default function ExperiencePage() {
                   type="button"
                   onClick={() => setTipoActivo(tipo)}
                   aria-pressed={tipoActivo === tipo}
-                  className={`min-h-9 rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
+                  className={`min-h-9 rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
                     tipoActivo === tipo
                       ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
                       : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
@@ -148,8 +148,8 @@ export default function ExperiencePage() {
                   )}
 
                   {exp.logros && (
-                    <div className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] p-4">
-                      <h3 className="mb-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                    <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-4">
+                      <h3 className="mb-1.5 font-sans text-xs font-semibold text-[var(--text-muted)]" style={{ fontStretch: '100%' }}>
                         {t('experience.keyAchievements')}
                       </h3>
                       <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)]">

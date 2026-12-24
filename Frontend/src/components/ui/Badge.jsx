@@ -18,7 +18,7 @@ const BADGE_VARIANTS = {
 export function Badge({ variant = 'neutral', className = '', children }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[11px] font-medium tracking-[0.02em] ${
+      className={`inline-flex items-center gap-1.5 rounded-[2px] px-2 py-0.5 text-[11px] font-medium tracking-[0.01em] ${
         BADGE_VARIANTS[variant] || BADGE_VARIANTS.neutral
       } ${className}`}
     >

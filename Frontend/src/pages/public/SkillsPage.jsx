@@ -89,7 +89,7 @@ export default function SkillsPage() {
             <Card padding="sm" className="space-y-3 sm:p-5">
               {categoriasPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-xs font-semibold text-[var(--text-muted)]">
                     {t('skills.areaLabel')}:
                   </span>
                   <FilterButton
@@ -112,7 +112,7 @@ export default function SkillsPage() {
 
               {tiposPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
-                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-xs font-semibold text-[var(--text-muted)]">
                     {t('skills.typeLabel')}:
                   </span>
                   <FilterButton
@@ -208,7 +208,7 @@ export default function SkillsPage() {
 
                         {hab.nivel !== null && hab.nivel !== undefined && (
                           <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
-                            <span className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                            <span className="text-xs font-medium text-[var(--text-muted)]">
                               {t('skills.levelLabel')}
                             </span>
                             <div

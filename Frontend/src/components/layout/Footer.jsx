@@ -31,7 +31,7 @@ export function Footer() {
           <div className="space-y-3 md:col-span-5">
             <Link
               to={getRoutePath(lang, 'home')}
-              className="font-display inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+              className="ts-title inline-flex items-center gap-2.5 text-lg text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
             >
               <Logo variant="mark" size={24} title="" />
               <span>{nombre}</span>
@@ -44,7 +44,7 @@ export function Footer() {
 
           {/* Navegación y CV */}
           <div className="space-y-3 md:col-span-4">
-            <p className="text-xs font-semibold tracking-[0.06em] text-[var(--text-primary)] uppercase">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
               {t('footer.navigation')}
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
@@ -76,7 +76,7 @@ export function Footer() {
 
           {/* Canales directos */}
           <div className="space-y-3 md:col-span-3">
-            <p className="text-xs font-semibold tracking-[0.06em] text-[var(--text-primary)] uppercase">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
               {t('footer.connect')}
             </p>
             <div className="flex flex-col gap-1 text-sm">

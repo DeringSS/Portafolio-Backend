@@ -174,7 +174,7 @@ export default function ContactPage() {
 
               {sent && <Alert variant="success" message={t('contact.success')} />}
 
-              <Button type="submit" variant="primary" size="lg" disabled={sending}>
+              <Button type="submit" variant="specimen" size="lg" disabled={sending}>
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>{sending ? t('contact.sending') : t('contact.submit')}</span>
               </Button>
@@ -185,7 +185,7 @@ export default function ContactPage() {
         <aside className="lg:col-span-4">
           <Card padding="md" className="space-y-4 lg:sticky lg:top-24">
             <div>
-              <h2 className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
+              <h2 className="font-sans text-xs font-semibold tracking-normal text-[var(--text-muted)]" style={{ fontStretch: '100%' }}>
                 {t('contact.channelsTitle')}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -197,7 +197,7 @@ export default function ContactPage() {
               {perfil?.email && (
                 <a
                   href={`mailto:${perfil.email}`}
-                  className="flex items-center gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
                   <span className="truncate">{perfil.email}</span>
@@ -208,7 +208,7 @@ export default function ContactPage() {
                   href={perfil.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Github className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function ContactPage() {
                   href={perfil.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Linkedin className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />

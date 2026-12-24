@@ -6,17 +6,19 @@ export function SectionHeading({
   action,
   className = '',
 }) {
+  const cleanEyebrow = eyebrow ? String(eyebrow).replace(/^\d+\s*\/\s*/, '').trim() : '';
+
   return (
     <div
       className={`mb-8 flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end ${className}`}
     >
       <div className="min-w-0">
-        {eyebrow && (
-          <p className="mb-2 text-xs font-medium tracking-[0.06em] text-[var(--text-muted)] uppercase">
-            {eyebrow}
+        {cleanEyebrow && (
+          <p className="mb-2 text-xs font-medium text-[var(--accent-text)]">
+            {cleanEyebrow}
           </p>
         )}
-        <HeadingTag className="font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
+        <HeadingTag className="ts-title text-3xl text-[var(--text-primary)] sm:text-4xl">
           {title}
         </HeadingTag>
         {subtitle && (
