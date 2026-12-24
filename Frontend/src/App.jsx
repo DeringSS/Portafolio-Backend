@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider } from './context/AuthContext.jsx';
@@ -129,6 +130,7 @@ export default function App() {
             </Suspense>
           </SiteProvider>
         </AuthProvider>
+        <Analytics />
       </BrowserRouter>
     </MotionConfig>
     </LazyMotion>
