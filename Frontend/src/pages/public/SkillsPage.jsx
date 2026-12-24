@@ -5,6 +5,7 @@ import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
@@ -88,70 +89,48 @@ export default function SkillsPage() {
             <Card padding="sm" className="space-y-3 sm:p-5">
               {categoriasPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t('skills.areaLabel')}:
                   </span>
-                  <button
-                    type="button"
+                  <FilterButton
+                    active={categoriaActiva === 'todas'}
                     onClick={() => setCategoriaActiva('todas')}
-                    aria-pressed={categoriaActiva === 'todas'}
-                    className={`min-h-9 rounded-md px-3 py-1 text-xs font-medium transition-colors active:scale-[0.97] ${
-                      categoriaActiva === 'todas'
-                        ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
                   >
                     {t('skills.allAreas')}
-                  </button>
+                  </FilterButton>
                   {categoriasPresentes.map((cat) => (
-                    <button
+                    <FilterButton
                       key={cat}
-                      type="button"
+                      active={categoriaActiva === cat}
                       onClick={() => setCategoriaActiva(cat)}
-                      aria-pressed={categoriaActiva === cat}
-                      className={`min-h-9 rounded-md px-3 py-1 text-xs font-medium transition-colors active:scale-[0.97] ${
-                        categoriaActiva === cat
-                          ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
                     >
                       {t(`areas.${cat}`, { defaultValue: cat })}
-                    </button>
+                    </FilterButton>
                   ))}
                 </div>
               )}
 
               {tiposPresentes.length > 1 && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
-                  <span className="mr-1 font-mono text-xs tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <span className="mr-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t('skills.typeLabel')}:
                   </span>
-                  <button
-                    type="button"
+                  <FilterButton
+                    variant="subtle"
+                    active={tipoActivo === 'todos'}
                     onClick={() => setTipoActivo('todos')}
-                    aria-pressed={tipoActivo === 'todos'}
-                    className={`min-h-9 rounded-md px-3 py-1 font-mono text-xs transition-colors active:scale-[0.97] ${
-                      tipoActivo === 'todos'
-                        ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                        : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                    }`}
                   >
                     {t('skills.allTypes')}
-                  </button>
+                  </FilterButton>
                   {tiposPresentes.map((typeKey) => (
-                    <button
+                    <FilterButton
                       key={typeKey}
-                      type="button"
+                      variant="subtle"
+                      active={tipoActivo === typeKey}
                       onClick={() => setTipoActivo(typeKey)}
-                      aria-pressed={tipoActivo === typeKey}
-                      className={`min-h-9 rounded-md px-3 py-1 font-mono text-xs transition-colors active:scale-[0.97] ${
-                        tipoActivo === typeKey
-                          ? 'border border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                          : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                      }`}
                     >
                       {t(`techTypes.${typeKey}`, { defaultValue: typeKey })}
-                    </button>
+                    </FilterButton>
                   ))}
                 </div>
               )}
@@ -229,7 +208,7 @@ export default function SkillsPage() {
 
                         {hab.nivel !== null && hab.nivel !== undefined && (
                           <div className="flex items-center justify-between border-t border-[var(--border)] pt-3">
-                            <span className="font-mono text-[11px] text-[var(--text-muted)] uppercase">
+                            <span className="text-[11px] font-semibold tracking-[0.06em] text-[var(--text-muted)] uppercase">
                               {t('skills.levelLabel')}
                             </span>
                             <div

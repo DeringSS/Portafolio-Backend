@@ -7,6 +7,7 @@ import { formatRangoFechas } from '../../lib/format.js';
 import { useCurrentLang } from '../../lib/routes.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import { EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
@@ -71,32 +72,20 @@ export default function EducationPage() {
         <div className="space-y-8">
           {tiposDisponibles.length > 1 && (
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
+              <FilterButton
+                active={tipoActivo === 'todas' || tipoActivo === 'todos'}
                 onClick={() => setTipoActivo('todos')}
-                aria-pressed={tipoActivo === 'todos'}
-                className={`min-h-9 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                  tipoActivo === 'todos'
-                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                }`}
               >
                 {t('education.all')}
-              </button>
+              </FilterButton>
               {tiposDisponibles.map((tipo) => (
-                <button
+                <FilterButton
                   key={tipo}
-                  type="button"
+                  active={tipoActivo === tipo}
                   onClick={() => setTipoActivo(tipo)}
-                  aria-pressed={tipoActivo === tipo}
-                  className={`min-h-9 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                    tipoActivo === tipo
-                      ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                  }`}
                 >
                   {t(`eduTypes.${tipo}`, { defaultValue: tipo })}
-                </button>
+                </FilterButton>
               ))}
             </div>
           )}
@@ -155,12 +144,12 @@ export default function EducationPage() {
                           height={36}
                           loading="lazy"
                           decoding="async"
-                          className="h-9 w-9 rounded-md border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
+                          className="h-9 w-9 rounded-[4px] border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                         />
                       )}
                     </div>
 
-                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                    <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                       {item.titulo}
                     </h2>
 
@@ -169,7 +158,7 @@ export default function EducationPage() {
                     </p>
 
                     {item.nota_estado && (
-                      <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
+                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                         {item.nota_estado}
                       </p>
                     )}
@@ -188,7 +177,7 @@ export default function EducationPage() {
                         href={item.credencial_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-8 items-center gap-1.5 py-1 font-mono text-xs font-medium text-[var(--accent-text)] transition-colors hover:underline"
+                        className="inline-flex min-h-8 items-center gap-1.5 py-1 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline"
                       >
                         <span>{t('education.verifyCredential')}</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
