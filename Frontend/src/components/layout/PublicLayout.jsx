@@ -6,6 +6,7 @@ import { isSupportedLanguage, saveLanguage } from '../../i18n/index.js';
 import NotFoundPage from '../../pages/public/NotFoundPage.jsx';
 import { Container } from '../ui/Container.jsx';
 import { RouteTransition } from '../ui/MotionPrimitives.jsx';
+import { RetroBackground } from '../ui/RetroBackground.jsx';
 import { Footer } from './Footer.jsx';
 import { Navbar } from './Navbar.jsx';
 
@@ -68,7 +69,8 @@ export function PublicLayout() {
   }, [location.pathname, validLang, lang, t]);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+    <div className="relative isolate flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+      <RetroBackground />
       <a
         href="#contenido-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-[var(--cta-bg)] focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--cta-text)]"
@@ -81,7 +83,7 @@ export function PublicLayout() {
       <main
         id="contenido-principal"
         tabIndex={-1}
-        className="min-h-[75vh] flex-1 focus:outline-none"
+        className="relative z-10 min-h-[75vh] flex-1 focus:outline-none"
       >
         <Container className="py-10 sm:py-14 lg:py-16">
           <AnimatePresence

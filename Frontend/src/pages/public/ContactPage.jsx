@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
@@ -7,12 +8,15 @@ import { Alert } from '../../components/ui/Alert.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { FormField, Input, Textarea } from '../../components/ui/FormControls.jsx';
+import { DURATION, EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
+import { RetroWindowBar } from '../../components/ui/RetroPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactPage() {
   const { t } = useTranslation();
+  const reduced = useReducedMotion();
   const { perfil } = useSite();
   const [form, setForm] = useState({
     nombre: '',
@@ -98,8 +102,9 @@ export default function ContactPage() {
 
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <Card padding="lg">
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <Card padding="none" className="overflow-hidden">
+            <RetroWindowBar live code={t('retro.contactBar')} />
+            <form onSubmit={handleSubmit} noValidate className="space-y-5 p-6 sm:p-8">
               {/* Honeypot oculto contra bots */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="website">Website</label>
@@ -170,9 +175,31 @@ export default function ContactPage() {
                 />
               </FormField>
 
-              {errorMsg && <Alert id="contact-form-error" variant="error" message={errorMsg} />}
+              <AnimatePresence mode="wait">
+                {errorMsg && (
+                  <m.div
+                    key="contact-error"
+                    initial={{ opacity: 0, y: reduced ? 0 : -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: reduced ? 0 : -4 }}
+                    transition={{ duration: reduced ? 0.08 : DURATION.fast, ease: EASE_EDITORIAL }}
+                  >
+                    <Alert id="contact-form-error" variant="error" message={errorMsg} />
+                  </m.div>
+                )}
 
-              {sent && <Alert variant="success" message={t('contact.success')} />}
+                {sent && (
+                  <m.div
+                    key="contact-sent"
+                    initial={{ opacity: 0, y: reduced ? 0 : -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: reduced ? 0 : -4 }}
+                    transition={{ duration: reduced ? 0.08 : DURATION.fast, ease: EASE_EDITORIAL }}
+                  >
+                    <Alert variant="success" message={t('contact.success')} />
+                  </m.div>
+                )}
+              </AnimatePresence>
 
               <Button type="submit" variant="specimen" size="lg" disabled={sending}>
                 <Send className="h-4 w-4" aria-hidden="true" />
@@ -197,7 +224,7 @@ export default function ContactPage() {
               {perfil?.email && (
                 <a
                   href={`mailto:${perfil.email}`}
-                  className="flex items-center gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
                   <span className="truncate">{perfil.email}</span>
@@ -208,7 +235,7 @@ export default function ContactPage() {
                   href={perfil.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Github className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -222,7 +249,7 @@ export default function ContactPage() {
                   href={perfil.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                  className="flex items-center justify-between gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                 >
                   <span className="inline-flex items-center gap-3">
                     <Linkedin className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />

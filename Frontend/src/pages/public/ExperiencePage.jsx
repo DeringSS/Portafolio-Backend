@@ -6,6 +6,8 @@ import { getExperiencias } from '../../lib/api.js';
 import { formatRangoFechas } from '../../lib/format.js';
 import { useCurrentLang } from '../../lib/routes.js';
 import { Badge } from '../../components/ui/Badge.jsx';
+import { Card } from '../../components/ui/Card.jsx';
+import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import { EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
@@ -70,38 +72,26 @@ export default function ExperiencePage() {
         <div className="space-y-8">
           {tiposDisponibles.length > 1 && (
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
+              <FilterButton
+                active={tipoActivo === 'todas'}
                 onClick={() => setTipoActivo('todas')}
-                aria-pressed={tipoActivo === 'todas'}
-                className={`min-h-9 rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                  tipoActivo === 'todas'
-                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                    : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
-                }`}
               >
                 {t('experience.all')}
-              </button>
+              </FilterButton>
               {tiposDisponibles.map((tipo) => (
-                <button
+                <FilterButton
                   key={tipo}
-                  type="button"
+                  active={tipoActivo === tipo}
                   onClick={() => setTipoActivo(tipo)}
-                  aria-pressed={tipoActivo === tipo}
-                  className={`min-h-9 rounded-[2px] px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                    tipoActivo === tipo
-                      ? 'bg-[var(--cta-bg)] text-[var(--cta-text)]'
-                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
-                  }`}
                 >
                   {t(`expTypes.${tipo}`, { defaultValue: tipo })}
-                </button>
+                </FilterButton>
               ))}
             </div>
           )}
 
-          {/* Lista editorial suiza en dos columnas con separadores limpios */}
-          <ol className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          {/* Lista editorial con riel vertical retro y nodos cuadrados */}
+          <ol className="relative ml-2 space-y-6 border-l-2 border-[var(--border-strong)] pl-6 sm:pl-8">
             {filtradas.map((exp, idx) => (
               <m.li
                 key={exp.id}
@@ -112,62 +102,68 @@ export default function ExperiencePage() {
                   delay: Math.min(idx * 0.04, 0.16),
                   ease: EASE_EDITORIAL,
                 }}
-                className="grid gap-4 py-8 md:grid-cols-12 md:gap-8"
+                className="relative"
               >
-                <div className="space-y-2.5 md:col-span-4">
-                  <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{formatRangoFechas(exp.fecha_inicio, exp.fecha_fin, lang)}</span>
-                  </p>
-                  <div>
-                    <Badge
-                      variant={
-                        exp.tipo === 'freelance' || exp.tipo === 'laboral' ? 'gold' : 'accent'
-                      }
-                    >
-                      {t(`expTypes.${exp.tipo}`, { defaultValue: exp.tipo })}
-                    </Badge>
-                  </div>
-                </div>
-
-                <div className="space-y-4 md:col-span-8">
-                  <div>
-                    <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                      {exp.rol}
-                    </h2>
-                    <div className="mt-1 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-                      <Briefcase className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                      <span>{exp.empresa_o_proyecto}</span>
-                    </div>
-                  </div>
-
-                  {exp.descripcion && (
-                    <p className="max-w-[65ch] whitespace-pre-line text-[15px] leading-[1.68] text-[var(--text-secondary)]">
-                      {exp.descripcion}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-6 -left-[calc(1.5rem+7px)] h-3 w-3 rounded-[1px] border-2 border-[var(--retro-border-ink)] bg-[var(--accent)] sm:-left-[calc(2rem+7px)]"
+                />
+                <Card padding="md" className="grid gap-4 md:grid-cols-12 md:gap-8">
+                  <div className="space-y-2.5 md:col-span-4">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{formatRangoFechas(exp.fecha_inicio, exp.fecha_fin, lang)}</span>
                     </p>
-                  )}
+                    <div>
+                      <Badge
+                        variant={
+                          exp.tipo === 'freelance' || exp.tipo === 'laboral' ? 'gold' : 'accent'
+                        }
+                      >
+                        {t(`expTypes.${exp.tipo}`, { defaultValue: exp.tipo })}
+                      </Badge>
+                    </div>
+                  </div>
 
-                  {exp.logros && (
-                    <div className="rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-4">
-                      <h3 className="mb-1.5 font-sans text-xs font-semibold text-[var(--text-muted)]" style={{ fontStretch: '100%' }}>
-                        {t('experience.keyAchievements')}
-                      </h3>
-                      <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)]">
-                        {exp.logros}
+                  <div className="space-y-4 md:col-span-8">
+                    <div>
+                      <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                        {exp.rol}
+                      </h2>
+                      <div className="mt-1 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+                        <Briefcase className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                        <span>{exp.empresa_o_proyecto}</span>
+                      </div>
+                    </div>
+
+                    {exp.descripcion && (
+                      <p className="max-w-[65ch] whitespace-pre-line text-[15px] leading-[1.68] text-[var(--text-secondary)]">
+                        {exp.descripcion}
                       </p>
-                    </div>
-                  )}
+                    )}
 
-                  {exp.tecnologias?.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {exp.tecnologias.map((tec) => (
-                        <Badge key={tec.id} variant="neutral">
-                          {tec.nombre}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                    {exp.logros && (
+                      <div className="rounded-[2px] border-2 border-[var(--border)] bg-[var(--bg)] p-4">
+                        <h3 className="mb-1.5 font-mono text-xs font-semibold uppercase tracking-[0.03em] text-[var(--text-muted)]" style={{ fontStretch: '100%' }}>
+                          {t('experience.keyAchievements')}
+                        </h3>
+                        <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-primary)]">
+                          {exp.logros}
+                        </p>
+                      </div>
+                    )}
+
+                    {exp.tecnologias?.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {exp.tecnologias.map((tec) => (
+                          <Badge key={tec.id} variant="neutral">
+                            {tec.nombre}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </Card>
               </m.li>
             ))}
           </ol>

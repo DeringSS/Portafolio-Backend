@@ -51,7 +51,7 @@ export default function AboutPage() {
           {/* Narrativa principal */}
           <div className="space-y-8 lg:col-span-8">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface-subtle)] shadow-[3px_3px_0_var(--retro-shadow-color)]">
                 {fotoUrl ? (
                   <img
                     src={fotoUrl}
@@ -76,7 +76,7 @@ export default function AboutPage() {
             </div>
 
             {perfil.frase_diferenciadora && (
-              <blockquote className="font-display border-y border-[var(--border)] py-5 text-xl leading-[1.35] font-medium text-[var(--text-primary)] sm:text-2xl">
+              <blockquote className="font-display rounded-[2px] border-2 border-[var(--border-strong)] border-l-4 border-l-[var(--accent)] bg-[var(--surface)] py-5 pr-5 pl-6 text-xl leading-[1.35] font-medium text-[var(--text-primary)] shadow-[4px_4px_0_var(--retro-shadow-color)] sm:text-2xl">
                 {perfil.frase_diferenciadora}
               </blockquote>
             )}
@@ -103,7 +103,7 @@ export default function AboutPage() {
                 {perfil.email && (
                   <a
                     href={`mailto:${perfil.email}`}
-                    className="flex items-center gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                    className="flex items-center gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
                     <span className="truncate">{perfil.email}</span>
@@ -115,7 +115,7 @@ export default function AboutPage() {
                     href={perfil.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                    className="flex items-center justify-between gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                   >
                     <span className="inline-flex items-center gap-3">
                       <Github className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function AboutPage() {
                     href={perfil.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+                    className="flex items-center justify-between gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-[var(--text-secondary)] transition-[transform,box-shadow,border-color,color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                   >
                     <span className="inline-flex items-center gap-3">
                       <Linkedin className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
@@ -146,7 +146,7 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
+                    className="flex items-center justify-between gap-3 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 py-2.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-[var(--retro-border-ink)] hover:shadow-[3px_3px_0_var(--retro-shadow-accent)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <Download className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />

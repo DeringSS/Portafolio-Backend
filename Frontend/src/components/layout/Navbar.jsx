@@ -9,7 +9,8 @@ import { saveLanguage } from '../../i18n/index.js';
 import { getRoutePath, switchLanguagePath, useCurrentLang } from '../../lib/routes.js';
 import { Container } from '../ui/Container.jsx';
 import { Logo } from '../Logo.jsx';
-import { DURATION, EASE_EDITORIAL } from '../ui/MotionPrimitives.jsx';
+import { DURATION, EASE_EDITORIAL, SPRING_RETRO } from '../ui/MotionPrimitives.jsx';
+import { RetroScrollProgress } from '../ui/RetroPrimitives.jsx';
 
 const NAV_LINKS = [
   { key: 'projects', labelKey: 'nav.projects' },
@@ -63,7 +64,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]">
+    <header className="sticky top-0 z-40 border-b-2 border-[var(--border-strong)] bg-[var(--bg)] shadow-[0_3px_0_rgba(20,24,22,0.06)]">
       <Container className="flex h-16 items-center justify-between gap-3">
         {/* Marca */}
         <Link
@@ -72,6 +73,7 @@ export function Navbar() {
         >
           <Logo variant="mark" size={24} title="" />
           <span className="truncate">{nombre}</span>
+          <span className="retro-led hidden sm:inline-block" aria-hidden="true" />
         </Link>
 
         {/* Navegación desktop */}
@@ -93,10 +95,9 @@ export function Navbar() {
                   <span>{t(item.labelKey)}</span>
                   {isActive && (
                     <m.span
-                      initial={{ opacity: 0, scaleX: 0.5 }}
-                      animate={{ opacity: 1, scaleX: 1 }}
-                      transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-                      className="absolute right-3 bottom-0.5 left-3 h-[2px] bg-[var(--accent)]"
+                      layoutId="nav-retro-indicator"
+                      transition={SPRING_RETRO}
+                      className="absolute right-3 bottom-0.5 left-3 h-[3px] bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                   )}
@@ -122,7 +123,7 @@ export function Navbar() {
 
           {/* Selector de idioma ES / EN */}
           <div
-            className="hidden h-10 items-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs min-[380px]:inline-flex sm:h-9"
+            className="hidden h-10 items-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] p-0.5 text-xs shadow-[2px_2px_0_var(--retro-shadow-color)] min-[380px]:inline-flex sm:h-9"
             role="group"
             aria-label={t('a11y.switchLanguage')}
           >
@@ -153,7 +154,7 @@ export function Navbar() {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] shadow-[2px_2px_0_var(--retro-shadow-color)] transition-[transform,box-shadow,border-color,color] duration-150 ease-[var(--ease-out)] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] motion-reduce:transition-none motion-reduce:active:translate-0 sm:h-9 sm:w-9"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
@@ -189,7 +190,7 @@ export function Navbar() {
             aria-label={mobileOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors active:scale-[0.97] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] sm:h-9 sm:w-9 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] shadow-[2px_2px_0_var(--retro-shadow-color)] transition-[transform,box-shadow,border-color,color] duration-150 ease-[var(--ease-out)] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] motion-reduce:transition-none motion-reduce:active:translate-0 sm:h-9 sm:w-9 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -209,7 +210,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
-            className="border-t border-[var(--border)] bg-[var(--bg)] md:hidden"
+            className="border-t-2 border-[var(--border-strong)] bg-[var(--bg)] md:hidden"
           >
             <Container className="py-4">
               <nav aria-label={t('a11y.mainNav')}>
@@ -293,6 +294,7 @@ export function Navbar() {
           </m.div>
         )}
       </AnimatePresence>
+      <RetroScrollProgress />
     </header>
   );
 }

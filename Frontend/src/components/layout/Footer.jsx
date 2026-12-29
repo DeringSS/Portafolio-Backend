@@ -24,7 +24,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-12 lg:py-14">
+    <footer className="relative z-10 border-t-2 border-[var(--border-strong)] bg-[var(--surface)] py-12 lg:py-14">
       <Container>
         <div className="grid gap-10 md:grid-cols-12">
           {/* Identidad */}
@@ -124,11 +124,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-[var(--border)] pt-6 font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t-2 border-[var(--border)] pt-6 font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
           <span>
             © {year} {nombre}. {t('footer.copyright')}
           </span>
-          <span>/{lang}</span>
+          <span className="inline-flex items-center gap-2 uppercase tracking-[0.04em]">
+            <span className="retro-led" aria-hidden="true" />
+            <span>
+              {t('retro.sysOnline')} · /{lang}
+            </span>
+            <span className="retro-cursor-blink text-[var(--accent-text)]" aria-hidden="true">
+              _
+            </span>
+          </span>
         </div>
       </Container>
     </footer>

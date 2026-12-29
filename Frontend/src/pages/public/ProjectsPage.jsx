@@ -170,10 +170,10 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setFiltrosAbiertos((prev) => !prev)}
                 aria-expanded={filtrosAbiertos}
-                className={`inline-flex h-10 items-center gap-2 rounded-[2px] border px-3.5 text-sm font-medium transition-colors active:scale-[0.97] ${
+                className={`inline-flex h-10 items-center gap-2 rounded-[2px] border-2 px-3.5 font-mono text-xs font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none motion-reduce:transition-none motion-reduce:active:translate-0 ${
                   filtrosAbiertos || cantidadFiltrosPanel > 0
-                    ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-text)] shadow-[2px_2px_0_var(--retro-shadow-accent)]'
+                    : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[2px_2px_0_var(--retro-shadow-color)]'
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
