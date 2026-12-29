@@ -5,6 +5,7 @@ import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
 import { Logo } from '../Logo.jsx';
 import { Badge } from './Badge.jsx';
 import { Card } from './Card.jsx';
+import { RetroCornerBrackets } from './RetroPrimitives.jsx';
 
 export function ProjectCard({ proyecto, featured = false }) {
   const { t } = useTranslation();
@@ -19,12 +20,20 @@ export function ProjectCard({ proyecto, featured = false }) {
   const media = (
     <Link
       to={detailPath}
-      className={`relative block overflow-hidden bg-[var(--surface-subtle)] ${
+      className={`retro-screen relative block overflow-hidden bg-[var(--surface-subtle)] ${
         featured
-          ? 'aspect-video border-b border-[var(--border)] lg:col-span-7 lg:aspect-auto lg:min-h-[320px] lg:border-r lg:border-b-0'
-          : 'aspect-video w-full border-b border-[var(--border)]'
+          ? 'aspect-video border-b-2 border-[var(--border-strong)] lg:col-span-7 lg:aspect-auto lg:min-h-[320px] lg:border-r-2 lg:border-b-0'
+          : 'aspect-video w-full border-b-2 border-[var(--border-strong)]'
       }`}
     >
+      <RetroCornerBrackets />
+      {proyecto.categoria && (
+        <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg)]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] text-[var(--text-primary)]">
+          {t('retro.caseFile')} // {t(`projectCategories.${proyecto.categoria}`, {
+            defaultValue: proyecto.categoria,
+          })}
+        </span>
+      )}
       {portada ? (
         <img
           src={portada}
@@ -39,11 +48,11 @@ export function ProjectCard({ proyecto, featured = false }) {
           loading={featured ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={featured ? 'high' : 'auto'}
-          className="h-full w-full object-contain transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.015]"
+          className="h-full w-full object-contain transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.018]"
         />
       ) : (
         <div className="cover-architectural flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-10">
-          <div className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)] p-3.5 text-[var(--text-primary)]">
+          <div className="rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] p-3.5 text-[var(--text-primary)] shadow-[3px_3px_0_var(--retro-shadow-color)]">
             <Logo variant="mark" size={featured ? 44 : 36} title="" />
           </div>
           {coverLabel && (
@@ -119,10 +128,13 @@ export function ProjectCard({ proyecto, featured = false }) {
       <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4 text-xs">
         <Link
           to={detailPath}
-          className="inline-flex min-h-9 items-center gap-1 py-1.5 font-semibold text-[var(--accent-text)] transition-colors hover:underline"
+          className="group/link inline-flex min-h-9 items-center gap-1 py-1.5 font-mono text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline"
         >
           <span>{t('projects.viewCase')}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight
+            className="h-3.5 w-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
         </Link>
 
         <div className="flex items-center gap-1 text-[var(--text-muted)]">

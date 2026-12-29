@@ -594,5 +594,18 @@
       "deleteTitle": "Delete message",
       "deleteDesc": "Are you sure you want to delete the message from \"{{name}}\"?"
     }
+  },
+  "retro": {
+    "sysOnline": "SYSTEM ONLINE",
+    "specimenCode": "VIEWER // PROJECTS",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "stackTickerLabel": "Production stack",
+    "indexCode": "INDEX",
+    "channelOpen": "CHANNEL // OPEN",
+    "contactBar": "MSG // DIRECT INQUIRY",
+    "adminGate": "AUTH // ADMIN GATE",
+    "notFoundBar": "ERR // ROUTE NOT FOUND",
+    "caseFile": "CASE"
   }
 }

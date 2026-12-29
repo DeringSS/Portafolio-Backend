@@ -594,5 +594,18 @@
       "deleteTitle": "Eliminar mensaje",
       "deleteDesc": "¿Seguro que deseas eliminar el mensaje de \"{{name}}\"?"
     }
+  },
+  "retro": {
+    "sysOnline": "SISTEMA ACTIVO",
+    "specimenCode": "VISOR // PROYECTOS",
+    "prevProject": "Proyecto anterior",
+    "nextProject": "Siguiente proyecto",
+    "stackTickerLabel": "Tecnologías en producción",
+    "indexCode": "ÍNDICE",
+    "channelOpen": "CANAL // DISPONIBLE",
+    "contactBar": "MSG // CONSULTA DIRECTA",
+    "adminGate": "AUTH // ACCESO ADMIN",
+    "notFoundBar": "ERR // RUTA NO ENCONTRADA",
+    "caseFile": "CASO"
   }
 }

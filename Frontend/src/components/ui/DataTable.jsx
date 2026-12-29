@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 export function DataTable({ caption, headers = [], children, className = '' }) {
   return (
     <div
-      className={`overflow-x-auto rounded-[2px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
+      className={`overflow-x-auto rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] shadow-[2px_2px_0_var(--retro-shadow-color)] ${className}`.trim()}
     >
       <table className="w-full min-w-[600px] border-collapse text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         {headers.length > 0 && (
-          <thead className="border-b border-[var(--border)] bg-[var(--surface-subtle)]">
+          <thead className="border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)]">
             <tr>
               {headers.map((header, idx) => (
                 <th
@@ -31,7 +31,7 @@ export function DataTable({ caption, headers = [], children, className = '' }) {
 export function DataList({ children, className = '' }) {
   return (
     <div
-      className={`divide-y divide-[var(--border)] overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] ${className}`.trim()}
+      className={`divide-y divide-[var(--border)] overflow-hidden rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] shadow-[2px_2px_0_var(--retro-shadow-color)] ${className}`.trim()}
     >
       {children}
     </div>
@@ -64,7 +64,7 @@ export function StatCard({
   tone = 'neutral',
   compact = false,
 }) {
-  const classes = `group block rounded-[2px] border border-[var(--border)] bg-[var(--surface)] transition-[border-color,background-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] ${
+  const classes = `group block rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] shadow-[2px_2px_0_var(--retro-shadow-color)] transition-[border-color,background-color,box-shadow] duration-150 hover:border-[var(--retro-border-ink)] hover:bg-[var(--surface-elevated)] ${
     compact ? 'p-4' : 'p-5 sm:p-6'
   }`;
 

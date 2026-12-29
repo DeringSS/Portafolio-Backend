@@ -81,6 +81,16 @@
   --selection-bg: rgba(29, 92, 70, 0.18);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Tokens Retro Computing & Editorial 80s–90s */
+  --retro-border-ink: #141816;
+  --retro-shadow-color: #141816;
+  --retro-shadow-accent: #1d5c46;
+  --retro-dot: rgba(20, 24, 22, 0.085);
+  --retro-scanline: rgba(20, 24, 22, 0.032);
+  --retro-cad-glow: rgba(29, 92, 70, 0.16);
+  --retro-cad-glow-mid: rgba(29, 92, 70, 0.045);
+  --ease-retro-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 [data-theme="dark"] {
@@ -137,6 +147,15 @@
   --scrollbar-thumb: #313d36;
   --scrollbar-thumb-hover: #485950;
   --selection-bg: rgba(124, 211, 176, 0.24);
+
+  /* Tokens Retro Computing & Editorial 80s–90s */
+  --retro-border-ink: #435049;
+  --retro-shadow-color: #2b3831;
+  --retro-shadow-accent: #4fa884;
+  --retro-dot: rgba(124, 211, 176, 0.065);
+  --retro-scanline: rgba(124, 211, 176, 0.05);
+  --retro-cad-glow: rgba(124, 211, 176, 0.18);
+  --retro-cad-glow-mid: rgba(79, 168, 132, 0.055);
 }
 
 @theme {
@@ -303,6 +322,7 @@
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
+  filter: drop-shadow(3px 3px 0 var(--retro-shadow-accent));
 }
 
 .ts-button--inverted {
@@ -355,6 +375,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ts-button {
+    transition:
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      filter 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
   .ts-button::before,
   .ts-button::after {
     transition:
@@ -367,6 +392,8 @@
 @media (hover: hover) and (pointer: fine) {
   .ts-button:not(:disabled, [aria-disabled="true"]):hover {
     --ts-fill: var(--cta-hover);
+    transform: translate(-1px, -1px);
+    filter: drop-shadow(4px 4px 0 var(--retro-shadow-accent));
   }
 
   .ts-button--inverted:not(:disabled, [aria-disabled="true"]):hover {
@@ -383,6 +410,12 @@
   }
 }
 
+.ts-button:not(:disabled, [aria-disabled="true"]):active {
+  transition-duration: 90ms;
+  transform: translate(2px, 2px);
+  filter: drop-shadow(1px 1px 0 var(--retro-shadow-accent));
+}
+
 .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
   transition-duration: 90ms;
   --fold: 0.2em;
@@ -394,9 +427,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ts-button,
   .ts-button::before,
   .ts-button::after {
     transition: none !important;
+  }
+  .ts-button:not(:disabled, [aria-disabled="true"]):hover,
+  .ts-button:not(:disabled, [aria-disabled="true"]):active {
+    transform: none !important;
   }
 }
 
@@ -436,19 +474,289 @@
   background-color: var(--surface);
 }
 
+/* Superficies y utilidades Retro Computing & Editorial 80s–90s */
+.retro-canvas {
+  background-image: radial-gradient(var(--retro-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Fondo Retro Opción 4: Grilla CAD con cruces '+' reactiva al cursor + Wireframe 3D */
+.retro-cad-grid-base {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cpath d='M0 44h88M44 0v88' stroke='rgba(20,24,22,0.26)' stroke-width='0.65' opacity='0.35'/%3E%3Cpath d='M44 38v12M38 44h12' stroke='rgba(20,24,22,0.34)' stroke-width='1.05'/%3E%3Cpath d='M0 0h6M0 0v6M88 0h-6M88 0v6M0 88h6M0 88v-6M88 88h-6M88 88v-6' stroke='rgba(20,24,22,0.34)' stroke-width='1.05'/%3E%3C/svg%3E");
+  background-size: 88px 88px;
+  opacity: 0.36;
+}
+
+@media (min-width: 768px) {
+  .retro-cad-grid-base {
+    opacity: 0.56;
+  }
+}
+
+[data-theme="dark"] .retro-cad-grid-base {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cpath d='M0 44h88M44 0v88' stroke='rgba(124,211,176,0.22)' stroke-width='0.65' opacity='0.32'/%3E%3Cpath d='M44 38v12M38 44h12' stroke='rgba(124,211,176,0.32)' stroke-width='1.05'/%3E%3Cpath d='M0 0h6M0 0v6M88 0h-6M88 0v6M0 88h6M0 88v-6M88 88h-6M88 88v-6' stroke='rgba(124,211,176,0.32)' stroke-width='1.05'/%3E%3C/svg%3E");
+  opacity: 0.38;
+}
+
+@media (min-width: 768px) {
+  [data-theme="dark"] .retro-cad-grid-base {
+    opacity: 0.58;
+  }
+}
+
+.retro-cad-spotlight {
+  background: radial-gradient(
+    290px circle at var(--mx, 50%) var(--my, 30%),
+    var(--retro-cad-glow),
+    var(--retro-cad-glow-mid) 52%,
+    transparent 76%
+  );
+}
+
+.retro-cad-grid-highlight {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cpath d='M0 44h88M44 0v88' stroke='%231D5C46' stroke-width='0.75' opacity='0.32'/%3E%3Cpath d='M44 37v14M37 44h14' stroke='%231D5C46' stroke-width='1.45'/%3E%3Cpath d='M0 0h7M0 0v7M88 0h-7M88 0v7M0 88h7M0 88v-7M88 88h-7M88 88v-7' stroke='%231D5C46' stroke-width='1.45'/%3E%3C/svg%3E");
+  background-size: 88px 88px;
+  opacity: 0.78;
+  -webkit-mask-image: radial-gradient(
+    250px circle at var(--mx, 50%) var(--my, 30%),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    250px circle at var(--mx, 50%) var(--my, 30%),
+    black 0%,
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 78%
+  );
+}
+
+[data-theme="dark"] .retro-cad-grid-highlight {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cpath d='M0 44h88M44 0v88' stroke='%237CD3B0' stroke-width='0.75' opacity='0.32'/%3E%3Cpath d='M44 37v14M37 44h14' stroke='%237CD3B0' stroke-width='1.45'/%3E%3Cpath d='M0 0h7M0 0v7M88 0h-7M88 0v7M0 88h7M0 88v-7M88 88h-7M88 88v-7' stroke='%237CD3B0' stroke-width='1.45'/%3E%3C/svg%3E");
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-cad-cursor-layer {
+    display: none !important;
+  }
+}
+
+.retro-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 4px 4px 0 var(--retro-shadow-color);
+}
+
+.retro-card-sober {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--retro-shadow-color);
+}
+
+.retro-card-interactive {
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .retro-card-interactive:hover,
   .card-interactive-editorial:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    transform: translate(-2px, -2px);
+    border-color: var(--retro-border-ink);
+    box-shadow: 6px 6px 0 var(--retro-shadow-accent);
+  }
+}
+
+.retro-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--retro-shadow-color);
+  transition-duration: 90ms;
+}
+
+.retro-btn {
+  border: 2px solid var(--retro-border-ink);
+  box-shadow: 3px 3px 0 var(--retro-shadow-color);
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .retro-btn:not(:disabled, [aria-disabled="true"]):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--retro-shadow-accent);
+  }
+}
+
+.retro-btn:not(:disabled, [aria-disabled="true"]):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--retro-shadow-color);
+  transition-duration: 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-card-interactive,
+  .retro-btn {
+    transition: none !important;
+  }
+  .retro-card-interactive:hover,
+  .retro-card-interactive:active,
+  .card-interactive-editorial:hover,
+  .retro-btn:hover,
+  .retro-btn:active {
+    transform: none !important;
+  }
+}
+
+/* Pantalla tipo monitor retro con scanlines sutiles */
+.retro-screen {
+  position: relative;
+}
+
+.retro-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    var(--retro-scanline) 3px 4px
+  );
+}
+
+/* Barrido sutil de escaneo al cambiar de proyecto en el visor */
+@keyframes retroScanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.retro-scan-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--selection-bg) 48%,
+    rgba(255, 255, 255, 0.14) 50%,
+    var(--selection-bg) 52%,
+    transparent 100%
+  );
+  animation: retroScanSweep 320ms var(--ease-out) both;
+}
+
+/* Cursor retro parpadeante */
+@keyframes retroBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.retro-cursor-blink {
+  display: inline-block;
+  animation: retroBlink 1.05s steps(1, end) infinite;
+}
+
+/* LED de estado activo */
+@keyframes retroLedPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.retro-led {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--accent);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.retro-led::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background-color: var(--accent);
+  animation: retroLedPulse 2.2s ease-out infinite;
+}
+
+/* Franja ticker de tecnologías */
+@keyframes retroMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.retro-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: retroMarquee 28s linear infinite;
+}
+
+.retro-marquee:hover .retro-marquee-track,
+.retro-marquee:focus-within .retro-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-scan-sweep {
+    display: none;
+    animation: none;
+  }
+  .retro-cursor-blink {
+    animation: none;
+    opacity: 0.85;
+  }
+  .retro-led::after {
+    animation: none;
+    opacity: 0;
+  }
+  .retro-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
   }
 }
 
 .cover-architectural {
   background-color: var(--surface-subtle);
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to right, var(--retro-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--retro-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Scrollbar sobrio acorde al tema activo */

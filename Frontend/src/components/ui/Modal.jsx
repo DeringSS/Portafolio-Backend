@@ -90,15 +90,15 @@ export function Modal({
         >
           <m.div
             ref={dialogRef}
-            initial={{ opacity: 0, y: reduced ? 0 : 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduced ? 0 : 4 }}
+            initial={{ opacity: 0, scale: reduced ? 1 : 0.96, y: reduced ? 0 : 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: reduced ? 1 : 0.97, y: reduced ? 0 : 4 }}
             transition={{ duration: reduced ? 0.08 : DURATION.fast, ease: EASE_EDITORIAL }}
             onClick={(e) => e.stopPropagation()}
-            className={`max-h-[90vh] w-full overflow-y-auto rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] ${MODAL_SIZES[size] || MODAL_SIZES.md}`}
+            className={`max-h-[90vh] w-full overflow-y-auto rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-[6px_6px_0_var(--retro-shadow-color)] ${MODAL_SIZES[size] || MODAL_SIZES.md}`}
           >
             {(title || description || onClose) && (
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-6 py-4">
+              <div className="flex items-start justify-between gap-4 border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] px-6 py-4">
                 <div className="flex min-w-0 items-start gap-2.5">
                   {icon && <div className="mt-0.5 shrink-0">{icon}</div>}
                   <div className="min-w-0">
@@ -124,7 +124,7 @@ export function Modal({
                     disabled={disableClose}
                     onClick={onClose}
                     aria-label={closeLabel}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] disabled:opacity-50"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] disabled:opacity-50"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>

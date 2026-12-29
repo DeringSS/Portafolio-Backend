@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
-    'bg-[var(--cta-bg)] text-[var(--cta-text)] border border-transparent hover:bg-[var(--cta-hover)]',
+    'retro-btn bg-[var(--cta-bg)] text-[var(--cta-text)] hover:bg-[var(--cta-hover)]',
   specimen: 'ts-button',
   specimenInverted: 'ts-button ts-button--inverted',
   secondary:
-    'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--surface-elevated)] hover:border-[var(--text-primary)]',
+    'retro-btn bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]',
   ghost:
-    'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]',
+    'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] active:scale-[0.97]',
   danger:
-    'bg-[var(--danger)] text-white border border-transparent hover:opacity-90',
+    'retro-btn bg-[var(--danger)] text-white hover:opacity-92',
   dangerOutline:
-    'bg-[var(--danger-soft)] text-[var(--danger)] border border-[var(--danger-border)] hover:bg-[var(--danger)] hover:text-white',
+    'retro-btn bg-[var(--danger-soft)] text-[var(--danger)] border-[var(--danger-border)] hover:bg-[var(--danger)] hover:text-white',
 };
 
 const SIZES = {
@@ -29,7 +29,7 @@ const SPECIMEN_SIZES = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-[2px] font-medium transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex items-center justify-center rounded-[2px] font-medium transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
 
 export function getButtonClasses(variant = 'primary', size = 'md', className = '') {
   if (variant === 'specimen' || variant === 'specimenInverted') {
