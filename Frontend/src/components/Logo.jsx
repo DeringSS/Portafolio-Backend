@@ -1,9 +1,9 @@
 import { useId } from 'react';
 
-const SHIELD_PATH =
+export const SHIELD_PATH =
   'M22 14 H98 V46 C98 74 84 93 60 108 C36 93 22 74 22 46 Z';
 
-const SERPENT_PATH =
+export const SERPENT_PATH =
   'M62 36.2 L68.5 28.8 C72.2 27.2 75.8 27 78.5 27 C84.8 27 87.8 33.4 87.8 41.5 C87.8 49.5 81.5 53.5 62.2 63.3 C50.5 69.2 46.2 72.5 46.2 76 C46.2 82.5 50 88.5 55.5 93.5 C47.2 90 39.5 83.2 39.5 76 C39.5 67.8 46.5 62.2 57.8 56.7 C75.5 48.2 80 45.2 80 41.5 C80 37.2 78.8 34.8 75.8 34.8 C73.6 34.8 72.2 36.2 71.2 39.5 L67.2 41.2 Z';
 
 function TwinSerpents({ maskId, showShield = true }) {
@@ -134,5 +134,3 @@ export function Logo({
     </svg>
   );
 }
-
-export default Logo;

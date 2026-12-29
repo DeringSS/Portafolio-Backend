@@ -1,7 +1,7 @@
 const rawBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
-export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
+const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(message, status = 500, details = undefined) {
     super(message);
     this.name = 'ApiError';
@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest(
+async function apiRequest(
   path,
   { method = 'GET', body, token, isFormData = false, signal } = {}
 ) {
@@ -178,10 +178,6 @@ export function deleteHabilidad(token, id) {
 
 export function getProyectosAdmin(token, params = {}, signal) {
   return apiRequest(`/proyecto/admin${buildQuery(params)}`, { token, signal });
-}
-
-export function getProyectoAdminById(token, id, signal) {
-  return apiRequest(`/proyecto/admin/${id}`, { token, signal });
 }
 
 export function createProyecto(token, payload) {

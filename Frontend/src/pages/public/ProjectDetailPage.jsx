@@ -19,7 +19,8 @@ import { getRoutePath, useCurrentLang } from '../../lib/routes.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { DURATION, EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
+import { DURATION, EASE_EDITORIAL, RetroSlideSwap } from '../../components/ui/MotionPrimitives.jsx';
+import { RetroCornerBrackets, RetroWindowBar } from '../../components/ui/RetroPrimitives.jsx';
 import { ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
 export default function ProjectDetailPage() {
@@ -32,6 +33,7 @@ export default function ProjectDetailPage() {
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [lightboxDir, setLightboxDir] = useState(1);
 
   const closeBtnRef = useRef(null);
   const lastFocusedRef = useRef(null);
@@ -115,8 +117,14 @@ export default function ProjectDetailPage() {
     const total = proyecto.imagenes.length;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') setLightboxIdx((prev) => (prev + 1) % total);
-      if (e.key === 'ArrowLeft') setLightboxIdx((prev) => (prev - 1 + total) % total);
+      if (e.key === 'ArrowRight') {
+        setLightboxDir(1);
+        setLightboxIdx((prev) => (prev + 1) % total);
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxDir(-1);
+        setLightboxIdx((prev) => (prev - 1 + total) % total);
+      }
       if (e.key === 'Tab' && lightboxRef.current) {
         const focusable = Array.from(
           lightboxRef.current.querySelectorAll(
@@ -286,14 +294,18 @@ export default function ProjectDetailPage() {
         </header>
 
         {heroImage && (
-          <div className="overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface-subtle)] p-2 sm:p-3">
-            <img
-              src={heroImage}
-              alt={proyecto.titulo}
-              fetchPriority="high"
-              decoding="async"
-              className="max-h-[520px] w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] object-contain"
-            />
+          <div className="overflow-hidden rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] shadow-[6px_6px_0_var(--retro-shadow-color)]">
+            <RetroWindowBar code={`${t('retro.caseFile')} // ${proyecto.slug}`} />
+            <div className="retro-screen relative bg-[var(--surface-subtle)] p-2 sm:p-3">
+              <RetroCornerBrackets />
+              <img
+                src={heroImage}
+                alt={proyecto.titulo}
+                fetchPriority="high"
+                decoding="async"
+                className="max-h-[520px] w-full rounded-[2px] border border-[var(--border)] bg-[var(--surface-elevated)] object-contain"
+              />
+            </div>
           </div>
         )}
 
@@ -359,15 +371,16 @@ export default function ProjectDetailPage() {
                   key={img.id}
                   type="button"
                   onClick={() => openLightbox(idx)}
-                  className="group overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--border-strong)]"
+                  className="group overflow-hidden rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-left shadow-[4px_4px_0_var(--retro-shadow-color)] transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[var(--retro-border-ink)] hover:shadow-[5px_5px_0_var(--retro-shadow-accent)] motion-reduce:transition-none motion-reduce:hover:translate-0"
                 >
-                  <div className="aspect-video w-full overflow-hidden bg-[var(--surface-subtle)]">
+                  <div className="retro-screen relative aspect-video w-full overflow-hidden bg-[var(--surface-subtle)]">
+                    <RetroCornerBrackets />
                     <img
                       src={img.url}
                       alt={img.caption || `${proyecto.titulo} ${idx + 1}`}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                     />
                   </div>
                   {img.caption && (
@@ -411,11 +424,13 @@ export default function ProjectDetailPage() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              <img
-                src={proyecto.imagenes[lightboxIdx].url}
-                alt={proyecto.imagenes[lightboxIdx].caption || proyecto.titulo}
-                className="max-h-[80vh] w-auto rounded-[2px] border border-[#2B342F] object-contain"
-              />
+              <RetroSlideSwap itemKey={lightboxIdx} direction={lightboxDir}>
+                <img
+                  src={proyecto.imagenes[lightboxIdx].url}
+                  alt={proyecto.imagenes[lightboxIdx].caption || proyecto.titulo}
+                  className="max-h-[80vh] w-auto rounded-[2px] border-2 border-[#435049] object-contain shadow-[6px_6px_0_rgba(0,0,0,0.45)]"
+                />
+              </RetroSlideSwap>
 
               {proyecto.imagenes[lightboxIdx].caption && (
                 <p className="mt-3 text-center text-sm text-[#EEF2EE]">
@@ -428,11 +443,12 @@ export default function ProjectDetailPage() {
                   <button
                     type="button"
                     aria-label={t('projects.prevImage')}
-                    onClick={() =>
+                    onClick={() => {
+                      setLightboxDir(-1);
                       setLightboxIdx(
                         (lightboxIdx - 1 + proyecto.imagenes.length) % proyecto.imagenes.length
-                      )
-                    }
+                      );
+                    }}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#435049] bg-[#111513] text-[#EEF2EE] transition-colors hover:border-[#EEF2EE]"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -443,9 +459,10 @@ export default function ProjectDetailPage() {
                   <button
                     type="button"
                     aria-label={t('projects.nextImage')}
-                    onClick={() =>
-                      setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length)
-                    }
+                    onClick={() => {
+                      setLightboxDir(1);
+                      setLightboxIdx((lightboxIdx + 1) % proyecto.imagenes.length);
+                    }}
                     className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#435049] bg-[#111513] text-[#EEF2EE] transition-colors hover:border-[#EEF2EE]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />

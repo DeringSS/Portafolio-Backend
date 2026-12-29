@@ -15,7 +15,7 @@ import { ConfirmDeleteModal, FeedbackBanner } from '../../components/admin/Admin
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { DataList, DataRow } from '../../components/ui/DataTable.jsx';
+import { DataList, DataRow } from '../../components/ui/DataList.jsx';
 import { FilterButton } from '../../components/ui/FilterButton.jsx';
 import { FormField, Input, Select, Textarea } from '../../components/ui/FormControls.jsx';
 import {

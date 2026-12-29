@@ -8,17 +8,17 @@ export function FilterButton({
   const toneClass =
     variant === 'subtle'
       ? active
-        ? 'border border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-text)]'
-        : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]'
+        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-text)] shadow-[2px_2px_0_var(--retro-shadow-accent)]'
+        : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[2px_2px_0_var(--retro-shadow-color)]'
       : active
-      ? 'border border-transparent bg-[var(--cta-bg)] text-[var(--cta-text)]'
-      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]';
+      ? 'border-[var(--retro-border-ink)] bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-[2px_2px_0_var(--retro-shadow-accent)]'
+      : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[2px_2px_0_var(--retro-shadow-color)]';
 
   return (
     <button
       type="button"
       aria-pressed={active}
-      className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] px-3 py-1.5 text-xs font-medium transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${toneClass} ${className}`.trim()}
+      className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] border-2 px-3 py-1.5 font-mono text-xs font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-150 ease-[var(--ease-out)] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none motion-reduce:transition-none motion-reduce:active:translate-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${toneClass} ${className}`.trim()}
       {...props}
     >
       {children}

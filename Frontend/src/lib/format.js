@@ -8,7 +8,7 @@ const ACTUALIDAD_POR_IDIOMA = {
   en: 'Present',
 };
 
-export function formatFechaMesAnio(isoDate, lang = 'es') {
+function formatFechaMesAnio(isoDate, lang = 'es') {
   if (!isoDate) return '';
   const [year, month] = String(isoDate).split('-').map(Number);
   if (!year || !month || month < 1 || month > 12) return String(isoDate);
@@ -25,20 +25,6 @@ export function formatRangoFechas(inicio, fin, lang = 'es') {
   return `${ini} – ${end}`;
 }
 
-export const CATEGORIA_LABELS = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  fullstack: 'Full Stack',
-  base_datos: 'Bases de datos',
-  diseno_3d: 'Diseño 3D',
-  herramientas: 'Herramientas',
-  devops: 'DevOps',
-  ciberseguridad: 'Ciberseguridad',
-  movil: 'Móvil',
-  ia: 'IA',
-  otros: 'Otros',
-};
-
 export const CATEGORIA_ORDER = [
   'frontend',
   'backend',
@@ -53,16 +39,6 @@ export const CATEGORIA_ORDER = [
   'otros',
 ];
 
-export const TIPO_TECNOLOGIA_LABELS = {
-  lenguaje: 'Lenguaje',
-  framework: 'Framework',
-  libreria: 'Librería',
-  base_datos: 'Base de datos',
-  herramienta: 'Herramienta',
-  plataforma: 'Plataforma',
-  otros: 'Otros',
-};
-
 export const TIPO_TECNOLOGIA_ORDER = [
   'lenguaje',
   'framework',
@@ -74,23 +50,6 @@ export const TIPO_TECNOLOGIA_ORDER = [
 ];
 
 export const CATEGORIAS_PROYECTO = ['Laboral', 'Freelance', 'Universidad'];
-
-export const TIPO_EXPERIENCIA_LABELS = {
-  laboral: 'Laboral',
-  freelance: 'Freelance',
-  universidad: 'Universidad',
-};
-
-export const TIPO_EDUCACION_LABELS = {
-  certificacion: 'Certificación',
-  educacion: 'Educación',
-};
-
-export const ESTADO_EDUCACION_LABELS = {
-  obtenido: 'Obtenido',
-  pendiente_titulacion: 'Plan aprobado · título pendiente',
-  en_curso: 'En curso',
-};
 
 export function getInitials(name = 'Dering Salazar') {
   return String(name)

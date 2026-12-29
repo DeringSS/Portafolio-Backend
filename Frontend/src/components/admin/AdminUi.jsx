@@ -4,24 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { uploadCvPdf, uploadImagen } from '../../lib/api.js';
 import { optimizeImageBeforeUpload } from '../../lib/imageOptimize.js';
 import { Alert } from '../ui/Alert.jsx';
-import { Button, getButtonClasses } from '../ui/Button.jsx';
-import {
-  FormField,
-  Input,
-  inputBaseClass,
-  selectBaseClass,
-  textareaBaseClass,
-} from '../ui/FormControls.jsx';
+import { Button } from '../ui/Button.jsx';
+import { FormField, Input } from '../ui/FormControls.jsx';
 import { Modal } from '../ui/Modal.jsx';
-
-export const inputClass = inputBaseClass;
-export const selectClass = selectBaseClass;
-export const textareaClass = textareaBaseClass;
-
-export const adminPrimaryBtnClass = getButtonClasses('primary', 'md');
-export const adminSecondaryBtnClass = getButtonClasses('secondary', 'sm');
-
-export { FormField };
 
 export function FeedbackBanner({ type = 'success', message, onClose }) {
   const { t } = useTranslation();

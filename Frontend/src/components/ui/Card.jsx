@@ -7,15 +7,17 @@ const PADDING = {
 
 export function Card({
   as = 'div',
+  variant = 'default',
   interactive = false,
   padding = 'md',
   className = '',
   children,
   ...props
 }) {
-  const baseClass = `card-editorial rounded-[2px] border border-[var(--border)] transition-[transform,border-color,background-color] duration-200 ease-[var(--ease-out)] ${
-    interactive ? 'card-interactive-editorial' : ''
-  } ${PADDING[padding] ?? PADDING.md} ${className}`;
+  const surfaceClass = variant === 'sober' ? 'retro-card-sober' : 'retro-card';
+  const baseClass = `${surfaceClass} rounded-[2px] ${
+    interactive ? 'retro-card-interactive' : ''
+  } ${PADDING[padding] ?? PADDING.md} ${className}`.trim();
 
   const Tag = as;
   return (

@@ -1,8 +1,8 @@
-# DESIGN.md — Sistema de Diseño (Taste `Specimen` · Piedra Salvia & Verde Bosque)
+# DESIGN.md — Sistema de Diseño (Retro Computing & Editorial · Piedra Salvia & Verde Bosque)
 
-Base visual única generada con **`design-taste-frontend` v2.6.0 (`Specimen`)**, aplicada de forma consistente al sitio público (`/es/*`, `/en/*`, `404`), login (`/admin/login`) y panel administrativo (`/admin/*`).
+Base visual construida sobre **`design-taste-frontend` v2.6.0 (`Specimen`)** con acabado **Retro Computing & Editorial 80s–90s**, aplicada de forma consistente al sitio público (`/es/*`, `/en/*`, `404`), y con toque retro sobrio en login (`/admin/login`) y panel administrativo (`/admin/*`).
 
-> **Principio rector:** Las superficies públicas priorizan la obra real desde el primer pantallazo, tipografía condensada de carácter (`Anybody`) y lectura directa (`Figtree`). El panel administrativo hereda la misma paleta, tipografía calibrada (`font-stretch: 86%` en `.ts-heading-admin`) y geometría nítida `rounded-[2px]`, sin animaciones pesadas ni efectos decorativos.
+> **Principio rector:** Conserva intacta la paleta Piedra Salvia / Grafito / Verde Bosque / Ocre y las tipografías `Anybody` + `Figtree` + `Fira Code`. Añade marcos `2px`, sombras sólidas desplazadas sin difuminado, barras de ventana estilo workstation (`RetroWindowBar`), botones mecánicos con hundimiento táctil y micro-animaciones calibradas con respeto estricto a `prefers-reduced-motion`. El panel administrativo hereda la misma estructura nítida sin animaciones decorativas.
 
 ---
 
@@ -20,7 +20,6 @@ Base visual única generada con **`design-taste-frontend` v2.6.0 (`Specimen`)**,
 | Tinta secundaria | `--text-secondary` / `text-ink-secondary` | `#3E4843` | `#BAC4BE` | Párrafos y descripciones |
 | Tinta atenuada | `--text-muted` / `text-ink-muted` | `#55615B` | `#8E9B94` | Metadatos, placeholders, etiquetas |
 | Acento (Verde Bosque) | `--accent` / `bg-accent` | `#1D5C46` | `#4FA884` | Indicador activo, foco, acento de marca |
-| Acento hover | `--accent-hover` | `#154635` | `#64BE9A` | Estado hover de acento |
 | Acento texto | `--accent-text` / `text-accent-text` | `#174E3B` | `#7CD3B0` | Enlaces y badges `accent` (WCAG AA) |
 | Acento suave | `--accent-soft` / `bg-accent-soft` | `#DCEAE3` | `#182A23` | Fondo de badges/filtros activos |
 | CTA relleno | `--cta-bg` / `--cta-hover` / `--cta-text` | `#141816` / `#1D5C46` / `#F7FAF7` | `#EDF1ED` / `#7CD3B0` / `#111513` | Botón primario y `.ts-button` (WCAG AA >= 4.5:1) |
@@ -45,11 +44,12 @@ Base visual única generada con **`design-taste-frontend` v2.6.0 (`Specimen`)**,
 
 ---
 
-## 3. Geometría, botón interactivo y movimiento
+## 3. Geometría retro, botones mecánicos y movimiento
 
-- **Geometría plana:** `rounded-[2px]` (`--radius-editorial`, `--radius-chip`), bordes `1px solid var(--border)` y contraste por superficie. Sin `backdrop-blur`, gradientes de color ni halos.
-- **Botón `Specimen` (`.ts-button` / `.ts-button--inverted`):** esquina inferior derecha doblada con `clip-path` y triángulo `::after` mezclado con `color-mix()`. Hover solo en `@media (hover: hover) and (pointer: fine)` (`230ms cubic-bezier(.23,1,.32,1)`), `:active` `90ms`, respeto a `prefers-reduced-motion: reduce`, `forced-colors: active` y `print`.
-- **Movimiento:** `<MotionConfig reducedMotion="user">`, `RouteTransition` (`160ms`), `Reveal` (`320ms`) solo en público; en admin solo transiciones cortas de `150ms`.
+- **Geometría Retro Computing:** `rounded-[2px]`, marcos `border-2` (`--border-strong` / `--retro-border-ink`), sombras sólidas desplazadas (`4px 4px 0 var(--retro-shadow-color)` en tarjetas, `6px 6px 0 var(--retro-shadow-color)` en visor/banda, `2px 2px 0` sobrio en `/admin`). El sitio público utiliza la **grilla CAD reactiva al cursor** (`RetroBackground` con cruces `+`, foco `--mx`/`--my`, reglas laterales en `>= 1320px`, pastilla `X/Y` y `RetroWireframe3D` en el Hero); el login conserva `.retro-canvas` de puntos.
+- **Botones táctiles:** `.ts-button` conserva su esquina doblada con `clip-path` y suma `drop-shadow` sólido en acento y hundimiento al clic; `.retro-btn` y `FilterButton` usan borde `2px` + sombra desplazada y hundimiento mecánico (`90ms`).
+- **Pantallas y señalización:** `.retro-screen` añade scanlines horizontales muy sutiles (`pointer-events: none`), `.retro-scan-sweep` barre la imagen al cambiar proyecto, `RetroCornerBrackets` marca esquinas de registro, `.retro-led` y `.retro-cursor-blink` dan estado vivo discreto.
+- **Movimiento y accesibilidad:** `<LazyMotion features={domMax} strict>` + `<MotionConfig reducedMotion="user">`. Indicadores activos deslizables con `layoutId` (`SPRING_RETRO`), barra de progreso superior (`RetroScrollProgress`), cambio direccional `RetroSlideSwap` en el visor Specimen y lightbox, ticker pausable en hover (`RetroTicker`), entrada coreografiada `RetroHeroBeat`, barras LED secuenciales en `SkillsPage` y seguimiento de cursor vía `rAF` sin re-renders. Bajo `prefers-reduced-motion: reduce`, el ticker queda estático, se ocultan las capas de seguimiento de cursor, se congelan las órbitas del wireframe 3D y se eliminan traslaciones/scan-sweep/barra de progreso.
 
 ---
 
@@ -57,14 +57,18 @@ Base visual única generada con **`design-taste-frontend` v2.6.0 (`Specimen`)**,
 
 | Archivo | Exportaciones | Uso |
 | :--- | :--- | :--- |
-| `Button.jsx` | `Button`, `ButtonLink`, `getButtonClasses` | Variantes `primary`, `specimen`, `specimenInverted`, `secondary`, `ghost`, `danger`, `dangerOutline` |
-| `Badge.jsx` | `Badge` | Variantes `neutral`, `accent`, `gold`, `goldSolid`, `outline`, `success`, `danger` |
-| `Card.jsx` | `Card` | Contenedor base `rounded-[2px]` |
-| `FormControls.jsx` | `Input`, `Select`, `Textarea`, `FormField` | Controles de formulario consistentes con foco visible |
+| `Button.jsx` | `Button`, `ButtonLink` | Variantes `primary`, `specimen`, `specimenInverted`, `secondary`, `ghost`, `danger`, `dangerOutline` con respuesta mecánica |
+| `Badge.jsx` | `Badge` | Etiquetas técnicas `border-[1.5px]` (`neutral`, `accent`, `gold`, `goldSolid`, `outline`, `success`, `danger`) |
+| `Card.jsx` | `Card` | Contenedor `.retro-card` (`default`) o `.retro-card-sober` (`sober`) |
+| `FormControls.jsx` | `Input`, `Select`, `Textarea`, `FormField` | Controles `border-2` con foco mecánico desplazado |
 | `Alert.jsx` | `Alert` | Banners `error \| success \| info \| warning` |
-| `Modal.jsx` | `Modal` | Diálogo accesible con focus trap y restauración de foco |
-| `FilterButton.jsx` | `FilterButton` | Botones de filtro con `aria-pressed` |
-| `DataTable.jsx` | `DataTable`, `DataList`, `DataRow`, `StatCard` | Tablas y KPIs sobrios con `.ts-heading-admin` |
-| `SectionHeading.jsx` | `SectionHeading` | Encabezado `.ts-title` sin prefijos `01 /` ni eyebrows uppercase |
-| `ProjectCard.jsx` | `ProjectCard` | Tarjeta estándar y `featured` horizontal |
-| `StateViews.jsx` | `LoadingState`, `ErrorState`, `EmptyState`, `PageHeader` | Estados transversales unificados |
+| `Modal.jsx` | `Modal` | Diálogo accesible retro con encabezado diferenciado, focus trap y restauración de foco |
+| `FilterButton.jsx` | `FilterButton` | Teclas de filtro mecánicas con `aria-pressed` |
+| `DataList.jsx` | `DataList`, `DataRow`, `StatCard` | Listas y KPIs retro sobrios con `.ts-heading-admin` |
+| `SectionHeading.jsx` | `SectionHeading` | Encabezado `.ts-title` con marcador cuadrado `--accent` y regla `2px` |
+| `ProjectCard.jsx` | `ProjectCard` | Tarjeta retro con pantalla `.retro-screen`, `RetroCornerBrackets` y etiqueta `CASO //` |
+| `RetroBackground.jsx` | `RetroBackground` | Grilla CAD reactiva al cursor, reglas laterales y pastilla `X/Y` |
+| `RetroWireframe3D.jsx` | `RetroWireframe3D` | Emblema `DSS` 3D con serpientes vivas que se enroscan alrededor del escudo, emergen desde abajo y forman el logo |
+| `RetroPrimitives.jsx` | `RetroWindowBar`, `RetroScrollProgress`, `RetroTicker`, `RetroCornerBrackets` | Primitivas visuales y de estado retro |
+| `MotionPrimitives.jsx` | `RouteTransition`, `Reveal`, `StaggerContainer`, `StaggerItem`, `RetroHeroBeat`, `RetroSlideSwap`, `SPRING_RETRO` | Coreografía Framer Motion calibrada y compatible con `reducedMotion` |
+| `StateViews.jsx` | `LoadingState`, `ErrorState`, `EmptyState`, `PageHeader` | Estados transversales con bloques LED y cursor retro |

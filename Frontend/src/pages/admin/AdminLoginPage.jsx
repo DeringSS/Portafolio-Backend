@@ -10,6 +10,7 @@ import { Alert } from '../../components/ui/Alert.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { FormField, Input } from '../../components/ui/FormControls.jsx';
+import { RetroWindowBar } from '../../components/ui/RetroPrimitives.jsx';
 
 export default function AdminLoginPage() {
   const { t, i18n } = useTranslation();
@@ -56,7 +57,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
+    <div className="retro-canvas flex min-h-screen items-center justify-center bg-[var(--bg)] px-4 py-12 text-[var(--text-primary)]">
       <div className="w-full max-w-md space-y-5">
         <div className="flex items-center justify-between gap-3">
           <Link
@@ -69,7 +70,7 @@ export default function AdminLoginPage() {
 
           <div className="flex items-center gap-1.5">
             <div
-              className="inline-flex h-9 items-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs"
+              className="inline-flex h-9 items-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] p-0.5 text-xs shadow-[2px_2px_0_var(--retro-shadow-color)]"
               role="group"
               aria-label={t('a11y.switchLanguage')}
             >
@@ -98,7 +99,7 @@ export default function AdminLoginPage() {
               onClick={toggleTheme}
               aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
               aria-pressed={isDark}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] shadow-[2px_2px_0_var(--retro-shadow-color)] transition-colors hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)]"
             >
               {isDark ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -109,53 +110,56 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <Card padding="lg" className="border-[var(--border-strong)]">
-          <div className="mb-6 flex items-center gap-3 border-b border-[var(--border)] pb-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)]">
-              <Logo variant="mark" size={24} title="" />
+        <Card padding="none" className="overflow-hidden border-[var(--retro-border-ink)] shadow-[5px_5px_0_var(--retro-shadow-color)]">
+          <RetroWindowBar code={t('retro.adminGate')} />
+          <div className="p-6 sm:p-8">
+            <div className="mb-6 flex items-center gap-3 border-b-2 border-[var(--border)] pb-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-primary)] shadow-[2px_2px_0_var(--retro-shadow-color)]">
+                <Logo variant="mark" size={24} title="" />
+              </div>
+              <div>
+                <h1 className="ts-heading-admin text-xl text-[var(--text-primary)]">
+                  {t('admin.login.title')}
+                </h1>
+                <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+                  <Lock className="h-3 w-3" aria-hidden="true" />
+                  <span>{t('admin.login.subtitle')}</span>
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="ts-heading-admin text-xl text-[var(--text-primary)]">
-                {t('admin.login.title')}
-              </h1>
-              <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>{t('admin.login.subtitle')}</span>
-              </p>
-            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <FormField htmlFor="login-email" label={t('admin.login.emailLabel')} required>
+                <Input
+                  id="login-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t('admin.login.emailPlaceholder')}
+                />
+              </FormField>
+
+              <FormField htmlFor="login-password" label={t('admin.login.passwordLabel')} required>
+                <Input
+                  id="login-password"
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                />
+              </FormField>
+
+              {error && <Alert variant="error" message={error} />}
+
+              <Button type="submit" variant="primary" size="lg" disabled={submitting} className="w-full">
+                {submitting ? t('admin.login.submitting') : t('admin.login.submit')}
+              </Button>
+            </form>
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <FormField htmlFor="login-email" label={t('admin.login.emailLabel')} required>
-              <Input
-                id="login-email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t('admin.login.emailPlaceholder')}
-              />
-            </FormField>
-
-            <FormField htmlFor="login-password" label={t('admin.login.passwordLabel')} required>
-              <Input
-                id="login-password"
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-              />
-            </FormField>
-
-            {error && <Alert variant="error" message={error} />}
-
-            <Button type="submit" variant="primary" size="lg" disabled={submitting} className="w-full">
-              {submitting ? t('admin.login.submitting') : t('admin.login.submit')}
-            </Button>
-          </form>
         </Card>
       </div>
     </div>

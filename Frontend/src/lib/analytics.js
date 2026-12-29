@@ -35,7 +35,7 @@ function safeWriteMetrics(metrics) {
   }
 }
 
-export function trackEvent(eventName, payload = {}) {
+function trackEvent(eventName, payload = {}) {
   if (typeof window === 'undefined') return;
 
   try {
@@ -106,8 +106,4 @@ export function recordThemeToggle(fromTheme, toTheme) {
     togglesToLight: metrics.togglesToLight,
     togglesToDark: metrics.togglesToDark,
   });
-}
-
-export function getThemeMetrics() {
-  return safeReadMetrics();
 }

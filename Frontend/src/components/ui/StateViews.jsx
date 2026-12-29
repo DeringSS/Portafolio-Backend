@@ -8,15 +8,27 @@ export function LoadingState({ label }) {
 
   return (
     <div
-      className="card-editorial flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-[2px] border border-[var(--border)] p-8 text-center"
+      className="retro-card flex min-h-[220px] flex-col items-center justify-center gap-4 rounded-[2px] p-8 text-center"
       role="status"
       aria-live="polite"
     >
-      <div
-        className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent)]"
-        aria-hidden="true"
-      />
-      <p className="text-sm text-[var(--text-muted)]">{displayLabel}</p>
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="h-2.5 w-2.5 animate-pulse rounded-[1px] bg-[var(--accent)]" />
+        <span
+          className="h-2.5 w-2.5 animate-pulse rounded-[1px] bg-[var(--accent)]"
+          style={{ animationDelay: '160ms' }}
+        />
+        <span
+          className="h-2.5 w-2.5 animate-pulse rounded-[1px] bg-[var(--accent)]"
+          style={{ animationDelay: '320ms' }}
+        />
+      </div>
+      <p className="font-mono text-xs uppercase tracking-[0.04em] text-[var(--text-muted)]">
+        {displayLabel}
+        <span className="retro-cursor-blink ml-1 text-[var(--accent-text)]" aria-hidden="true">
+          _
+        </span>
+      </p>
     </div>
   );
 }
@@ -28,7 +40,7 @@ export function ErrorState({ title, message, onRetry }) {
 
   return (
     <div
-      className="flex flex-col items-start gap-4 rounded-[2px] border border-[var(--danger-border)] bg-[var(--danger-soft)] p-6"
+      className="flex flex-col items-start gap-4 rounded-[2px] border-2 border-[var(--danger-border)] bg-[var(--danger-soft)] p-6 shadow-[3px_3px_0_var(--retro-shadow-color)]"
       role="alert"
     >
       <div className="flex items-center gap-2.5 text-[var(--danger)]">
@@ -52,8 +64,8 @@ export function EmptyState({ title, description, action }) {
   const displayDesc = description ?? t('states.emptyDesc');
 
   return (
-    <div className="card-editorial flex flex-col items-center justify-center gap-3 rounded-[2px] border border-[var(--border)] px-6 py-12 text-center">
-      <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-secondary)]">
+    <div className="retro-card flex flex-col items-center justify-center gap-3 rounded-[2px] px-6 py-12 text-center">
+      <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] shadow-[2px_2px_0_var(--retro-shadow-color)]">
         <Inbox className="h-5 w-5" aria-hidden="true" />
       </div>
       <h2 className="ts-heading-admin text-base text-[var(--text-primary)]">{displayTitle}</h2>
@@ -67,10 +79,11 @@ export function PageHeader({ eyebrow, title, subtitle }) {
   const cleanEyebrow = eyebrow ? String(eyebrow).replace(/^\d+\s*\/\s*/, '').trim() : '';
 
   return (
-    <header className="mb-10 border-b border-[var(--border)] pb-6">
+    <header className="mb-10 border-b-2 border-[var(--border-strong)] pb-6">
       {cleanEyebrow && (
-        <p className="mb-2 text-xs font-medium text-[var(--accent-text)]">
-          {cleanEyebrow}
+        <p className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--accent-text)]">
+          <span className="inline-block h-2 w-2 rounded-[1px] bg-[var(--accent)]" aria-hidden="true" />
+          <span>{cleanEyebrow}</span>
         </p>
       )}
       <h1 className="ts-heading-admin text-3xl text-[var(--text-primary)] sm:text-4xl">

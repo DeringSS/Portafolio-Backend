@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
-import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
+import { domMax, LazyMotion, MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { SiteProvider } from './context/SiteContext.jsx';
@@ -52,7 +52,7 @@ export default function App() {
   const { t } = useTranslation();
 
   return (
-    <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={domMax} strict>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
         <AuthProvider>

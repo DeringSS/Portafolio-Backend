@@ -10,12 +10,13 @@ export function SectionHeading({
 
   return (
     <div
-      className={`mb-8 flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end ${className}`}
+      className={`mb-8 flex flex-col justify-between gap-4 border-b-2 border-[var(--border-strong)] pb-6 sm:flex-row sm:items-end ${className}`}
     >
       <div className="min-w-0">
         {cleanEyebrow && (
-          <p className="mb-2 text-xs font-medium text-[var(--accent-text)]">
-            {cleanEyebrow}
+          <p className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--accent-text)]">
+            <span className="inline-block h-2 w-2 rounded-[1px] bg-[var(--accent)]" aria-hidden="true" />
+            <span>{cleanEyebrow}</span>
           </p>
         )}
         <HeadingTag className="ts-title text-3xl text-[var(--text-primary)] sm:text-4xl">

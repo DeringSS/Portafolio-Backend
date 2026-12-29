@@ -8,11 +8,6 @@
     "toggleThemeToLight": "Cambiar a modo claro",
     "toggleThemeToDark": "Cambiar a modo oscuro"
   },
-  "theme": {
-    "dark": "Oscuro",
-    "light": "Claro",
-    "label": "Tema"
-  },
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
@@ -25,6 +20,7 @@
   },
   "footer": {
     "tagline": "Desarrollo web full stack, arquitecturas limpias y buenas prácticas de seguridad desde Costa Rica.",
+    "locationLine": "Costa Rica · UTC-6",
     "navigation": "Navegación",
     "connect": "Canales directos",
     "cvLink": "Descargar CV (PDF)",
@@ -36,7 +32,6 @@
     "fallbackSubtitle": "Soy estudiante de Ingeniería en Tecnologías de Información en la Universidad Técnica Nacional y desarrollador full stack junior. He trabajado en backend con Node.js y Express, en frontend con React, y en diseño y modelado 3D con Blender.",
     "ctaPrimary": "Contactar",
     "ctaSecondary": "Ver proyectos",
-    "evidenceHeader": "Evidencia verificable",
     "evidenceCertLabel": "Credencial / Formación",
     "evidenceProjectLabel": "Experiencia profesional",
     "evidenceVerify": "Verificar credencial",
@@ -45,8 +40,6 @@
     "evidenceNoProject": "Aún no hay proyectos publicados en la base de datos."
   },
   "home": {
-    "featuredEyebrow": "Selección",
-    "featuredTitle": "Proyectos destacados",
     "viewAll": "Ver todos",
     "emptyTitle": "Aún no hay proyectos publicados",
     "emptyDesc": "Los casos de estudio aparecerán aquí cuando se publiquen desde el panel administrativo.",
@@ -65,6 +58,8 @@
   "about": {
     "eyebrow": "Perfil profesional",
     "title": "Sobre mí",
+    "defaultLocation": "Costa Rica",
+    "timezone": "UTC-6",
     "directLinks": "Canales directos",
     "downloadCv": "Descargar CV (PDF)",
     "sendMessage": "Enviar mensaje",
@@ -234,18 +229,13 @@
     "pendiente_titulacion": "Plan aprobado · título pendiente",
     "en_curso": "En curso"
   },
-  "dates": {
-    "present": "Actualidad"
-  },
   "common": {
     "close": "Cerrar",
     "cancel": "Cancelar",
     "delete": "Eliminar",
     "deleting": "Eliminando...",
-    "save": "Guardar",
     "saving": "Guardando...",
     "edit": "Editar",
-    "add": "Agregar",
     "uploadImage": "Subir imagen",
     "uploadPdf": "Subir PDF",
     "uploading": "Subiendo...",
@@ -594,5 +584,18 @@
       "deleteTitle": "Eliminar mensaje",
       "deleteDesc": "¿Seguro que deseas eliminar el mensaje de \"{{name}}\"?"
     }
+  },
+  "retro": {
+    "sysOnline": "SISTEMA ACTIVO",
+    "specimenCode": "VISOR // PROYECTOS",
+    "prevProject": "Proyecto anterior",
+    "nextProject": "Siguiente proyecto",
+    "stackTickerLabel": "Tecnologías en producción",
+    "indexCode": "ÍNDICE",
+    "channelOpen": "CANAL // DISPONIBLE",
+    "contactBar": "MSG // CONSULTA DIRECTA",
+    "adminGate": "AUTH // ACCESO ADMIN",
+    "notFoundBar": "ERR // RUTA NO ENCONTRADA",
+    "caseFile": "CASO"
   }
 }

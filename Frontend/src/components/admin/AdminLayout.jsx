@@ -50,7 +50,7 @@ function LanguageSwitch({ compact = false }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs ${
+      className={`inline-flex items-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] p-0.5 text-xs ${
         compact ? 'h-9' : 'h-8'
       }`}
       role="group"
@@ -86,9 +86,9 @@ function AdminSidebarContent({ onNavigate }) {
   return (
     <div className="flex h-full flex-col justify-between px-4 py-5">
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
+        <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border)] pb-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-[2px_2px_0_var(--retro-shadow-color)]">
               <Logo variant="mark" size={22} title="" />
             </div>
             <div className="min-w-0">
@@ -107,7 +107,7 @@ function AdminSidebarContent({ onNavigate }) {
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
             title={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] lg:inline-flex"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text-secondary)] transition-colors hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] lg:inline-flex"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ function AdminSidebarContent({ onNavigate }) {
                       <>
                         {isActive && (
                           <span
-                            className="absolute top-1.5 bottom-1.5 left-0 w-[2px] bg-[var(--accent)]"
+                            className="absolute top-1.5 bottom-1.5 left-0 w-[3px] bg-[var(--accent)]"
                             aria-hidden="true"
                           />
                         )}
@@ -198,11 +198,11 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-[var(--border)] lg:bg-[var(--surface)]">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-64 lg:overflow-y-auto lg:border-r-2 lg:border-[var(--border-strong)] lg:bg-[var(--surface)]">
         <AdminSidebarContent />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--bg)] px-4 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b-2 border-[var(--border-strong)] bg-[var(--bg)] px-4 lg:hidden">
         <div className="flex items-center gap-2 text-[var(--text-primary)]">
           <Logo variant="mark" size={24} title="" />
           <span className="ts-heading-admin text-sm text-[var(--text-primary)]">
@@ -218,7 +218,7 @@ export function AdminLayout() {
             onClick={toggleTheme}
             aria-label={isDark ? t('a11y.toggleThemeToLight') : t('a11y.toggleThemeToDark')}
             aria-pressed={isDark}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)]"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function AdminLayout() {
             onClick={() => setMobileOpen(true)}
             aria-label={t('admin.openMenu')}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)]"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>

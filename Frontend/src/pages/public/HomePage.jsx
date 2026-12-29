@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Award, Briefcase, ExternalLink, FolderGit2 } from 'lucide-react';
+import { m } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FolderGit2,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSite } from '../../context/SiteContext.jsx';
 import { getEducaciones, getExperiencias, getProyectos } from '../../lib/api.js';
@@ -10,8 +19,21 @@ import { Logo } from '../../components/Logo.jsx';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Button, ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
-import { Reveal } from '../../components/ui/MotionPrimitives.jsx';
+import {
+  RetroHeroBeat,
+  RetroSlideSwap,
+  Reveal,
+  SPRING_RETRO,
+  StaggerContainer,
+  StaggerItem,
+} from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
+import { RetroWireframe3D } from '../../components/ui/RetroWireframe3D.jsx';
+import {
+  RetroCornerBrackets,
+  RetroTicker,
+  RetroWindowBar,
+} from '../../components/ui/RetroPrimitives.jsx';
 import { EmptyState, ErrorState } from '../../components/ui/StateViews.jsx';
 
 function renderHighlightedHeadline(text) {
@@ -30,6 +52,10 @@ function getProjectImage(proyecto) {
   return proyecto.og_image_url || proyecto.imagenes?.[0]?.url || null;
 }
 
+function padTwo(num) {
+  return String(num).padStart(2, '0');
+}
+
 export default function HomePage() {
   const { t } = useTranslation();
   const lang = useCurrentLang();
@@ -39,6 +65,7 @@ export default function HomePage() {
   const [educaciones, setEducaciones] = useState([]);
   const [experiencias, setExperiencias] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  const [direction, setDirection] = useState(1);
   const [loadingData, setLoadingData] = useState(true);
   const [errorProy, setErrorProy] = useState(null);
 
@@ -96,10 +123,38 @@ export default function HomePage() {
 
   const specimenItems = useMemo(() => proyectos.slice(0, 4), [proyectos]);
 
-  const activeProject = useMemo(() => {
-    if (!specimenItems.length) return null;
-    return specimenItems.find((p) => p.id === activeId) || specimenItems[0];
+  const activeIndex = useMemo(() => {
+    if (!specimenItems.length) return -1;
+    const found = specimenItems.findIndex((p) => p.id === activeId);
+    return found >= 0 ? found : 0;
   }, [specimenItems, activeId]);
+
+  const activeProject = activeIndex >= 0 ? specimenItems[activeIndex] : null;
+
+  const selectProjectByIndex = (nextIdx, explicitDir) => {
+    if (!specimenItems.length) return;
+    const total = specimenItems.length;
+    const normalized = ((nextIdx % total) + total) % total;
+    if (normalized === activeIndex) return;
+    const dir = explicitDir ?? (normalized > activeIndex ? 1 : -1);
+    setDirection(dir);
+    setActiveId(specimenItems[normalized].id);
+  };
+
+  const tickerTechs = useMemo(() => {
+    const seen = new Set();
+    const list = [];
+    proyectos.forEach((p) => {
+      (p.tecnologias || []).forEach((tec) => {
+        const key = String(tec.nombre || '').trim();
+        if (key && !seen.has(key.toLowerCase())) {
+          seen.add(key.toLowerCase());
+          list.push(key);
+        }
+      });
+    });
+    return list;
+  }, [proyectos]);
 
   const moreProjects = useMemo(() => {
     if (!activeProject) return [];
@@ -146,29 +201,35 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 lg:space-y-24">
-      {/* 1. APERTURA SPECIMEN — Titular condensado + .ts-button + visor interactivo */}
-      <section aria-labelledby="hero-heading" className="space-y-7 border-b border-[var(--border)] pb-12 lg:pb-16">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
-          <div className="space-y-3 lg:col-span-9">
+      {/* 1. APERTURA SPECIMEN RETRO — Titular condensado + CTAs + visor 3D real */}
+      <section aria-labelledby="hero-heading" className="space-y-7 pb-6 lg:pb-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <RetroHeroBeat delay={0} className="space-y-4 lg:col-span-8">
+            <p className="inline-flex items-start gap-2 font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--accent-text)]">
+              <span className="retro-led mt-[4px]" aria-hidden="true" />
+              <span>
+                {t('hero.eyebrow')}
+                <span className="retro-cursor-blink ml-1.5" aria-hidden="true">
+                  _
+                </span>
+              </span>
+            </p>
             <h1
               id="hero-heading"
-              className="ts-title max-w-[26ch] text-[clamp(2.1rem,4.45vw,4.1rem)] text-[var(--text-primary)]"
+              className="ts-title max-w-[24ch] text-[clamp(2.1rem,4.3vw,3.95rem)] text-[var(--text-primary)]"
             >
               {renderHighlightedHeadline(headline)}
             </h1>
             <p className="max-w-[58ch] text-base leading-[1.6] text-[var(--text-secondary)] sm:text-[17px]">
               {subtitle}
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 lg:col-span-3 lg:flex-col lg:items-end lg:justify-end">
-            <ButtonLink to={getRoutePath(lang, 'contact')} variant="specimen" size="lg">
-              <span>{t('hero.ctaPrimary')}</span>
-            </ButtonLink>
-            <div className="flex items-center gap-4 text-sm">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
+              <ButtonLink to={getRoutePath(lang, 'contact')} variant="specimen" size="lg">
+                <span>{t('hero.ctaPrimary')}</span>
+              </ButtonLink>
               <Link
                 to={getRoutePath(lang, 'projects')}
-                className="font-medium text-[var(--accent-text)] transition-colors hover:underline"
+                className="font-mono text-xs font-medium text-[var(--accent-text)] transition-colors hover:underline"
               >
                 {t('hero.ctaSecondary')}
               </Link>
@@ -177,207 +238,289 @@ export default function HomePage() {
                   href={cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] hover:underline"
                 >
                   <span>{t('nav.cv')}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
             </div>
-          </div>
+          </RetroHeroBeat>
+
+          <RetroHeroBeat delay={0.09} y={8} className="hidden lg:col-span-4 lg:flex lg:justify-end">
+            <RetroWireframe3D className="h-[250px] w-[250px] xl:h-[276px] xl:w-[276px]" />
+          </RetroHeroBeat>
         </div>
 
-        {/* Visor Specimen protagonista */}
-        {loadingData ? (
-          <div
-            className="grid overflow-hidden rounded-[2px] border border-[var(--border)] bg-[var(--surface)] lg:grid-cols-12"
-            aria-busy="true"
-            aria-label={t('states.loading')}
-          >
-            <div className="aspect-[16/10] animate-pulse bg-[var(--surface-subtle)] lg:col-span-8 lg:min-h-[380px]" />
-            <div className="space-y-4 p-6 lg:col-span-4 lg:p-8">
-              <div className="h-7 w-4/5 animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
-              <div className="h-4 w-full animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
-              <div className="h-4 w-2/3 animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
-            </div>
-          </div>
-        ) : errorProy ? (
-          <ErrorState message={errorProy} onRetry={() => loadHomeData()} />
-        ) : !activeProject ? (
-          <EmptyState title={t('home.emptyTitle')} description={t('home.emptyDesc')} />
-        ) : (
-          <div className="overflow-hidden rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)]">
-            <div className="grid lg:grid-cols-12">
-              <Link
-                to={activeDetailPath}
-                className="group relative block aspect-[16/10] overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)] lg:col-span-8 lg:aspect-auto lg:min-h-[400px] lg:border-r lg:border-b-0"
-              >
-                {activeImage ? (
-                  <img
-                    key={activeProject.id}
-                    src={activeImage}
-                    alt={activeProject.titulo}
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="h-full w-full object-contain transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.012]"
-                  />
-                ) : (
-                  <div className="cover-architectural flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-12">
-                    <div className="rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)] p-4 text-[var(--text-primary)]">
-                      <Logo variant="mark" size={48} title="" />
-                    </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {activeProject.rol || activeProject.categoria || t('home.specimenNoMedia')}
-                    </span>
-                  </div>
-                )}
-              </Link>
-
-              <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-4">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {activeProject.categoria && (
-                      <Badge
-                        variant={
-                          activeProject.categoria === 'Freelance' ||
-                          activeProject.categoria === 'Laboral'
-                            ? 'gold'
-                            : 'accent'
-                        }
-                      >
-                        {t(`projectCategories.${activeProject.categoria}`, {
-                          defaultValue: activeProject.categoria,
-                        })}
-                      </Badge>
-                    )}
-                    {activeProject.rol && (
-                      <span className="text-xs font-medium text-[var(--text-muted)]">
-                        {activeProject.rol}
-                      </span>
-                    )}
-                  </div>
-
-                  <Link to={activeDetailPath} className="block group/title">
-                    <h2 className="font-display text-2xl leading-[1.12] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] sm:text-[1.9rem]">
-                      {activeProject.titulo}
-                    </h2>
-                  </Link>
-
-                  {activeProject.descripcion_corta && (
-                    <p className="text-sm leading-[1.65] text-[var(--text-secondary)] sm:text-[15px]">
-                      {activeProject.descripcion_corta}
-                    </p>
-                  )}
-
-                  {activeProject.tecnologias?.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {activeProject.tecnologias.slice(0, 5).map((tec) => (
-                        <Badge key={tec.id} variant="neutral">
-                          {tec.nombre}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
+        {/* Visor Specimen Monitor */}
+        <RetroHeroBeat delay={0.13} className="relative z-10">
+          {loadingData ? (
+            <div
+              className="overflow-hidden rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] shadow-[6px_6px_0_var(--retro-shadow-color)]"
+              aria-busy="true"
+              aria-label={t('states.loading')}
+            >
+              <RetroWindowBar live code={t('retro.specimenCode')} />
+              <div className="grid lg:grid-cols-12">
+                <div className="aspect-[16/10] animate-pulse bg-[var(--surface-subtle)] lg:col-span-8 lg:min-h-[380px]" />
+                <div className="space-y-4 p-6 lg:col-span-4 lg:p-8">
+                  <div className="h-7 w-4/5 animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
+                  <div className="h-4 w-full animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
+                  <div className="h-4 w-2/3 animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
                 </div>
+              </div>
+            </div>
+          ) : errorProy ? (
+            <ErrorState message={errorProy} onRetry={() => loadHomeData()} />
+          ) : !activeProject ? (
+            <EmptyState title={t('home.emptyTitle')} description={t('home.emptyDesc')} />
+          ) : (
+            <div className="overflow-hidden rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] shadow-[6px_6px_0_var(--retro-shadow-color)]">
+              <RetroWindowBar
+                live
+                code={t('retro.specimenCode')}
+                right={
+                  specimenItems.length > 1 ? (
+                    <div className="flex items-center gap-2">
+                      <span className="tabular-nums text-[var(--text-primary)]">
+                        {padTwo(activeIndex + 1)} / {padTwo(specimenItems.length)}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => selectProjectByIndex(activeIndex - 1, -1)}
+                          aria-label={t('retro.prevProject')}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-150 hover:border-[var(--retro-border-ink)] hover:bg-[var(--surface-elevated)] active:translate-y-[1px] motion-reduce:transition-none"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => selectProjectByIndex(activeIndex + 1, 1)}
+                          aria-label={t('retro.nextProject')}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-150 hover:border-[var(--retro-border-ink)] hover:bg-[var(--surface-elevated)] active:translate-y-[1px] motion-reduce:transition-none"
+                        >
+                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <span className="tabular-nums text-[var(--text-primary)]">01 / 01</span>
+                  )
+                }
+              />
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
-                  <Link
-                    to={activeDetailPath}
-                    className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:underline"
+              <div className="grid lg:grid-cols-12">
+                <Link
+                  to={activeDetailPath}
+                  className="retro-screen group relative block aspect-[16/10] overflow-hidden border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] lg:col-span-8 lg:aspect-auto lg:min-h-[400px] lg:border-r-2 lg:border-b-0"
+                >
+                  <RetroCornerBrackets />
+                  <span key={`sweep-${activeProject.id}`} className="retro-scan-sweep" aria-hidden="true" />
+                  <RetroSlideSwap
+                    itemKey={activeProject.id}
+                    direction={direction}
+                    className="h-full w-full"
                   >
-                    <span>{t('hero.evidenceViewCase')}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                    {activeImage ? (
+                      <img
+                        src={activeImage}
+                        alt={activeProject.titulo}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        className="h-full w-full object-contain transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.015]"
+                      />
+                    ) : (
+                      <div className="cover-architectural flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-12">
+                        <div className="rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] p-4 text-[var(--text-primary)] shadow-[4px_4px_0_var(--retro-shadow-color)]">
+                          <Logo variant="mark" size={48} title="" />
+                        </div>
+                        <span className="font-mono text-xs text-[var(--text-muted)]">
+                          {activeProject.rol || activeProject.categoria || t('home.specimenNoMedia')}
+                        </span>
+                      </div>
+                    )}
+                  </RetroSlideSwap>
+                </Link>
 
-                  <div className="flex items-center gap-1 text-[var(--text-muted)]">
-                    {activeProject.repo_url && (
-                      <a
-                        href={activeProject.repo_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${activeProject.titulo} — GitHub`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
-                      >
-                        <FolderGit2 className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                    {activeProject.demo_url && (
-                      <a
-                        href={activeProject.demo_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${activeProject.titulo} — Demo`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
-                      >
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
+                <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-4">
+                  <RetroSlideSwap itemKey={`info-${activeProject.id}`} direction={direction}>
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {activeProject.categoria && (
+                          <Badge
+                            variant={
+                              activeProject.categoria === 'Freelance' ||
+                              activeProject.categoria === 'Laboral'
+                                ? 'gold'
+                                : 'accent'
+                            }
+                          >
+                            {t(`projectCategories.${activeProject.categoria}`, {
+                              defaultValue: activeProject.categoria,
+                            })}
+                          </Badge>
+                        )}
+                        {activeProject.rol && (
+                          <span className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
+                            {activeProject.rol}
+                          </span>
+                        )}
+                      </div>
+
+                      <Link to={activeDetailPath} className="group/title block">
+                        <h2 className="font-display text-2xl leading-[1.12] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] sm:text-[1.9rem]">
+                          {activeProject.titulo}
+                        </h2>
+                      </Link>
+
+                      {activeProject.descripcion_corta && (
+                        <p className="text-sm leading-[1.65] text-[var(--text-secondary)] sm:text-[15px]">
+                          {activeProject.descripcion_corta}
+                        </p>
+                      )}
+
+                      {activeProject.tecnologias?.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {activeProject.tecnologias.slice(0, 5).map((tec) => (
+                            <Badge key={tec.id} variant="neutral">
+                              {tec.nombre}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </RetroSlideSwap>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[var(--border)] pt-5">
+                    <Link
+                      to={activeDetailPath}
+                      className="group/link inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-text)] transition-colors hover:underline"
+                    >
+                      <span>{t('hero.evidenceViewCase')}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform duration-150 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
+                      {activeProject.repo_url && (
+                        <a
+                          href={activeProject.repo_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${activeProject.titulo} — GitHub`}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] transition-[transform,box-shadow,border-color,color] duration-150 hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[2px_2px_0_var(--retro-shadow-color)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
+                        >
+                          <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      )}
+                      {activeProject.demo_url && (
+                        <a
+                          href={activeProject.demo_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${activeProject.titulo} — Demo`}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] transition-[transform,box-shadow,border-color,color] duration-150 hover:border-[var(--retro-border-ink)] hover:text-[var(--text-primary)] hover:shadow-[2px_2px_0_var(--retro-shadow-color)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none motion-reduce:transition-none"
+                        >
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Selector interactivo entre proyectos reales */}
-            {specimenItems.length > 1 && (
-              <div
-                role="group"
-                aria-label={t('home.specimenSwitcherLabel')}
-                className="grid divide-y divide-[var(--border)] border-t border-[var(--border)] bg-[var(--bg)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
-              >
-                {specimenItems.map((item) => {
-                  const isActive = item.id === activeProject.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveId(item.id)}
-                      aria-pressed={isActive}
-                      className={`group flex min-h-14 flex-col items-start justify-center gap-0.5 px-5 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] ${
-                        isActive
-                          ? 'bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-[inset_0_2px_0_var(--accent)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      <span className="line-clamp-1 font-display text-sm font-semibold" style={{ fontStretch: '86%' }}>
-                        {item.titulo}
-                      </span>
-                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                        {item.categoria
-                          ? t(`projectCategories.${item.categoria}`, { defaultValue: item.categoria })
-                          : t('home.specimenNoMedia')}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
+              {/* Selector interactivo tipo teclas mecánicas con layoutId */}
+              {specimenItems.length > 1 && (
+                <div
+                  role="group"
+                  aria-label={t('home.specimenSwitcherLabel')}
+                  className="grid divide-y divide-[var(--border)] border-t-2 border-[var(--border-strong)] bg-[var(--bg)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border)]"
+                >
+                  {specimenItems.map((item, idx) => {
+                    const isActive = item.id === activeProject.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => selectProjectByIndex(idx)}
+                        aria-pressed={isActive}
+                        className={`group relative flex min-h-14 flex-col items-start justify-center gap-0.5 px-5 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent)] ${
+                          isActive
+                            ? 'bg-[var(--surface-elevated)] text-[var(--text-primary)]'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {isActive && (
+                          <m.span
+                            layoutId="specimen-active-bar"
+                            transition={SPRING_RETRO}
+                            className="absolute top-0 right-0 left-0 h-[3px] bg-[var(--accent)]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="flex w-full items-center gap-2">
+                          <span
+                            className={`font-mono text-[11px] tabular-nums ${
+                              isActive ? 'font-semibold text-[var(--accent-text)]' : 'text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {padTwo(idx + 1)}
+                          </span>
+                          <span
+                            className="line-clamp-1 font-display text-sm font-semibold"
+                            style={{ fontStretch: '86%' }}
+                          >
+                            {item.titulo}
+                          </span>
+                        </span>
+                        <span className="pl-6 font-mono text-[11px] text-[var(--text-muted)]">
+                          {item.categoria
+                            ? t(`projectCategories.${item.categoria}`, { defaultValue: item.categoria })
+                            : t('home.specimenNoMedia')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+        </RetroHeroBeat>
       </section>
+
+      {/* Ticker retro de tecnologías reales en producción */}
+      {!loadingData && !errorProy && tickerTechs.length >= 3 && (
+        <RetroTicker items={tickerTechs} ariaLabel={t('retro.stackTickerLabel')} />
+      )}
 
       {/* 2. MÁS PROYECTOS — Contraste de escala */}
       {!loadingData && !errorProy && moreProjects.length > 0 && (
         <Reveal>
           <section aria-labelledby="more-work-heading" className="space-y-8">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[var(--border-strong)] pb-5">
               <h2 id="more-work-heading" className="ts-title text-3xl text-[var(--text-primary)] sm:text-4xl">
                 {t('home.specimenMoreWork')}
               </h2>
               <Link
                 to={getRoutePath(lang, 'projects')}
-                className="inline-flex min-h-8 items-center gap-1 text-sm font-medium text-[var(--accent-text)] hover:underline"
+                className="inline-flex min-h-8 items-center gap-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
               >
                 <span>{t('home.viewAll')}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <StaggerContainer className="grid gap-6 md:grid-cols-2" staggerDelay={0.07}>
               {moreProjects.map((proyecto) => (
-                <ProjectCard key={proyecto.id} proyecto={proyecto} />
+                <StaggerItem key={proyecto.id} className="flex">
+                  <ProjectCard proyecto={proyecto} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
         </Reveal>
       )}
@@ -386,7 +529,7 @@ export default function HomePage() {
       {!loadingData && !errorProy && proyectos.length > 0 && (
         <Reveal>
           <section aria-labelledby="project-index-heading" className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[var(--border-strong)] pb-5">
               <h2 id="project-index-heading" className="ts-title text-3xl text-[var(--text-primary)] sm:text-4xl">
                 {t('home.specimenIndexTitle')}
               </h2>
@@ -398,58 +541,71 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
-              <div className="hidden grid-cols-12 gap-4 pb-3 text-xs font-semibold text-[var(--text-muted)] md:grid">
-                <span className="col-span-5">{t('home.specimenColProject')}</span>
+            <div className="overflow-hidden rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] shadow-[4px_4px_0_var(--retro-shadow-color)]">
+              <div className="hidden grid-cols-12 gap-4 border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--text-muted)] md:grid">
+                <span className="col-span-5">{t('retro.indexCode')} // {t('home.specimenColProject')}</span>
                 <span className="col-span-2">{t('home.specimenColCategory')}</span>
                 <span className="col-span-2">{t('home.specimenColRole')}</span>
                 <span className="col-span-3">{t('home.specimenColStack')}</span>
               </div>
 
-              {proyectos.map((item) => (
-                <Link
-                  key={item.id}
-                  to={getRoutePath(lang, 'projects', { slug: item.slug })}
-                  className="group grid gap-2 py-4 transition-colors hover:bg-[var(--surface)] md:grid-cols-12 md:items-center md:gap-4 md:px-2"
-                >
-                  <div className="flex items-center justify-between gap-2 md:col-span-5">
-                    <span
-                      className="font-display text-base font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)] sm:text-lg"
-                      style={{ fontStretch: '86%' }}
-                    >
-                      {item.titulo}
-                    </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)] md:hidden"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="md:col-span-2">
-                    {item.categoria && (
-                      <Badge
-                        variant={
-                          item.categoria === 'Freelance' || item.categoria === 'Laboral'
-                            ? 'gold'
-                            : 'accent'
-                        }
-                      >
-                        {t(`projectCategories.${item.categoria}`, { defaultValue: item.categoria })}
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="text-sm text-[var(--text-secondary)] md:col-span-2">
-                    {item.rol || '—'}
-                  </p>
-                  <p className="font-mono text-xs text-[var(--text-muted)] md:col-span-3">
-                    {item.tecnologias?.length
-                      ? item.tecnologias
-                          .slice(0, 3)
-                          .map((tec) => tec.nombre)
-                          .join(', ')
-                      : '—'}
-                  </p>
-                </Link>
-              ))}
+              <div className="divide-y divide-[var(--border)]">
+                {proyectos.map((item, idx) => (
+                  <Link
+                    key={item.id}
+                    to={getRoutePath(lang, 'projects', { slug: item.slug })}
+                    className="group relative grid gap-2 px-4 py-4 transition-colors hover:bg-[var(--surface-elevated)] hover:shadow-[inset_3px_0_0_var(--accent)] md:grid-cols-12 md:items-center md:gap-4"
+                  >
+                    <div className="flex items-center justify-between gap-2 md:col-span-5">
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span className="font-mono text-xs tabular-nums text-[var(--text-muted)] group-hover:text-[var(--accent-text)]">
+                          {padTwo(idx + 1)}
+                        </span>
+                        <span
+                          className="truncate font-display text-base font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)] sm:text-lg"
+                          style={{ fontStretch: '86%' }}
+                        >
+                          {item.titulo}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)] motion-reduce:transition-none md:hidden"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      {item.categoria && (
+                        <Badge
+                          variant={
+                            item.categoria === 'Freelance' || item.categoria === 'Laboral'
+                              ? 'gold'
+                              : 'accent'
+                          }
+                        >
+                          {t(`projectCategories.${item.categoria}`, { defaultValue: item.categoria })}
+                        </Badge>
+                      )}
+                    </div>
+                    <p className="text-sm text-[var(--text-secondary)] md:col-span-2">
+                      {item.rol || '—'}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 md:col-span-3">
+                      <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                        {item.tecnologias?.length
+                          ? item.tecnologias
+                              .slice(0, 3)
+                              .map((tec) => tec.nombre)
+                              .join(', ')
+                          : '—'}
+                      </p>
+                      <ArrowUpRight
+                        className="hidden h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-text)] motion-reduce:transition-none md:block"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </section>
         </Reveal>
@@ -458,23 +614,23 @@ export default function HomePage() {
       {/* 4. FORMACIÓN Y TRAYECTORIA VERIFICABLE */}
       <Reveal>
         <section aria-labelledby="role-evidence-heading" className="space-y-8">
-          <div className="border-b border-[var(--border)] pb-5">
+          <div className="border-b-2 border-[var(--border-strong)] pb-5">
             <h2 id="role-evidence-heading" className="ts-title text-3xl text-[var(--text-primary)] sm:text-4xl">
               {t('home.specimenRoleTitle')}
             </h2>
           </div>
 
-          <div className="grid gap-8 border-b border-[var(--border)] pb-12 lg:grid-cols-12 lg:gap-0">
+          <div className="grid gap-8 border-b-2 border-[var(--border)] pb-12 lg:grid-cols-12 lg:gap-0">
             {/* Credencial / Educación */}
             <div className="space-y-4 lg:col-span-6 lg:pr-10">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.03em] text-[var(--text-muted)]">
                   <Award className="h-4 w-4 text-[var(--ochre-text)]" aria-hidden="true" />
                   <span>{t('hero.evidenceCertLabel')}</span>
                 </span>
                 <Link
                   to={getRoutePath(lang, 'education')}
-                  className="text-xs font-medium text-[var(--accent-text)] hover:underline"
+                  className="font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
                 >
                   {t('home.specimenViewEducation')}
                 </Link>
@@ -532,7 +688,7 @@ export default function HomePage() {
                         href={credencialDestacada.credencial_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-text)] hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
                       >
                         <span>{t('hero.evidenceVerify')}</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -546,15 +702,15 @@ export default function HomePage() {
             </div>
 
             {/* Experiencia profesional */}
-            <div className="space-y-4 border-t border-[var(--border)] pt-8 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <div className="space-y-4 border-t-2 border-[var(--border)] pt-8 lg:col-span-6 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-10">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.03em] text-[var(--text-muted)]">
                   <Briefcase className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
                   <span>{t('hero.evidenceProjectLabel')}</span>
                 </span>
                 <Link
                   to={getRoutePath(lang, 'experience')}
-                  className="text-xs font-medium text-[var(--accent-text)] hover:underline"
+                  className="font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
                 >
                   {t('home.specimenViewExperience')}
                 </Link>
@@ -624,7 +780,7 @@ export default function HomePage() {
                   )}
                   <Link
                     to={activeDetailPath}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-text)] hover:underline"
+                    className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
                   >
                     <span>{t('hero.evidenceViewCase')}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -642,9 +798,10 @@ export default function HomePage() {
       <Reveal>
         <section
           aria-label={t('contact.eyebrow')}
-          className="rounded-[2px] border border-[var(--band-border)] bg-[var(--band-bg)] p-8 text-[var(--band-text)] sm:p-10 lg:p-12"
+          className="overflow-hidden rounded-[2px] border-2 border-[var(--band-border)] bg-[var(--band-bg)] text-[var(--band-text)] shadow-[6px_6px_0_var(--retro-shadow-accent)]"
         >
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <RetroWindowBar inverted live code={t('retro.channelOpen')} />
+          <div className="flex flex-col justify-between gap-8 p-8 sm:p-10 lg:flex-row lg:items-end lg:p-12">
             <div className="max-w-2xl">
               <h2 className="ts-title text-2xl leading-[1.12] text-[var(--band-text)] sm:text-4xl">
                 {t('contact.subtitle')}
@@ -658,7 +815,7 @@ export default function HomePage() {
 
               <Link
                 to={getRoutePath(lang, 'skills')}
-                className="inline-flex h-11 items-center justify-center rounded-[2px] border border-[var(--band-border)] px-4 text-sm font-medium text-[var(--band-text)] transition-colors hover:border-[var(--band-text)]"
+                className="inline-flex h-11 items-center justify-center rounded-[2px] border-2 border-[var(--band-border)] px-4 font-mono text-xs font-medium text-[var(--band-text)] transition-[transform,border-color] duration-150 hover:border-[var(--band-text)] active:translate-y-[1px] motion-reduce:transition-none"
               >
                 {t('nav.skills')}
               </Link>
@@ -668,7 +825,7 @@ export default function HomePage() {
                   href={cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-1.5 px-2 text-sm font-medium text-[var(--band-muted)] transition-colors hover:text-[var(--band-text)]"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 px-2 font-mono text-xs font-medium text-[var(--band-muted)] transition-colors hover:text-[var(--band-text)]"
                 >
                   <span>{t('nav.cv')}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

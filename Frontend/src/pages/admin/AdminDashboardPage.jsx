@@ -12,7 +12,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { getAdminResumen } from '../../lib/api.js';
-import { StatCard } from '../../components/ui/DataTable.jsx';
+import { StatCard } from '../../components/ui/DataList.jsx';
 import { ErrorState, LoadingState, PageHeader } from '../../components/ui/StateViews.jsx';
 
 export default function AdminDashboardPage() {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { m, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { getHabilidades } from '../../lib/api.js';
 import { CATEGORIA_ORDER, TIPO_TECNOLOGIA_ORDER } from '../../lib/format.js';
@@ -12,6 +13,7 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateV
 
 export default function SkillsPage() {
   const { t } = useTranslation();
+  const reduced = useReducedMotion();
   const [habilidades, setHabilidades] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -219,16 +221,30 @@ export default function SkillsPage() {
                               aria-valuemax={5}
                               aria-valuenow={hab.nivel}
                             >
-                              {[1, 2, 3, 4, 5].map((step) => (
-                                <span
-                                  key={step}
-                                  className={`h-1.5 w-4 rounded-[1px] transition-colors ${
-                                    step <= hab.nivel
-                                      ? 'bg-[var(--accent)]'
-                                      : 'bg-[var(--border)]'
-                                  }`}
-                                />
-                              ))}
+                              {[1, 2, 3, 4, 5].map((step) => {
+                                const filled = step <= hab.nivel;
+                                return (
+                                  <m.span
+                                    key={step}
+                                    initial={
+                                      reduced || !filled ? undefined : { opacity: 0.25, scaleY: 0.55 }
+                                    }
+                                    whileInView={
+                                      reduced || !filled ? undefined : { opacity: 1, scaleY: 1 }
+                                    }
+                                    viewport={{ once: true, amount: 0.3 }}
+                                    transition={{
+                                      duration: 0.2,
+                                      delay: (step - 1) * 0.045,
+                                    }}
+                                    className={`h-2.5 w-3 origin-bottom rounded-[1px] border ${
+                                      filled
+                                        ? 'border-[var(--accent)] bg-[var(--accent)]'
+                                        : 'border-[var(--border-strong)] bg-[var(--surface-subtle)]'
+                                    }`}
+                                  />
+                                );
+                              })}
                               <span className="ml-1.5 font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                                 {hab.nivel}/5
                               </span>

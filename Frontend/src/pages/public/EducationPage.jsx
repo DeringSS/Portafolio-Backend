@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Award, Calendar, ExternalLink, GraduationCap } from 'lucide-react';
-import { m } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { getEducaciones } from '../../lib/api.js';
 import { formatRangoFechas } from '../../lib/format.js';
@@ -8,7 +7,7 @@ import { useCurrentLang } from '../../lib/routes.js';
 import { Badge } from '../../components/ui/Badge.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { FilterButton } from '../../components/ui/FilterButton.jsx';
-import { EASE_EDITORIAL } from '../../components/ui/MotionPrimitives.jsx';
+import { StaggerContainer, StaggerItem } from '../../components/ui/MotionPrimitives.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../../components/ui/StateViews.jsx';
 
@@ -73,7 +72,7 @@ export default function EducationPage() {
           {tiposDisponibles.length > 1 && (
             <div className="flex flex-wrap gap-2">
               <FilterButton
-                active={tipoActivo === 'todas' || tipoActivo === 'todos'}
+                active={tipoActivo === 'todos'}
                 onClick={() => setTipoActivo('todos')}
               >
                 {t('education.all')}
@@ -90,23 +89,13 @@ export default function EducationPage() {
             </div>
           )}
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {filtrados.map((item, idx) => {
+          <StaggerContainer className="grid gap-5 md:grid-cols-2">
+            {filtrados.map((item) => {
               const fechas = formatRangoFechas(item.fecha_inicio, item.fecha_fin, lang);
               const Icono = item.tipo === 'certificacion' ? Award : GraduationCap;
 
               return (
-                <m.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.26,
-                    delay: Math.min(idx * 0.045, 0.18),
-                    ease: EASE_EDITORIAL,
-                  }}
-                  className="flex"
-                >
+                <StaggerItem key={item.id} className="flex">
                 <Card
                   as="article"
                   interactive
@@ -144,7 +133,7 @@ export default function EducationPage() {
                           height={36}
                           loading="lazy"
                           decoding="async"
-                          className="h-9 w-9 rounded-[2px] border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
+                          className="h-9 w-9 rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--bg)] object-contain p-1"
                         />
                       )}
                     </div>
@@ -185,10 +174,10 @@ export default function EducationPage() {
                     </div>
                   )}
                 </Card>
-                </m.div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         </div>
       )}
     </div>
