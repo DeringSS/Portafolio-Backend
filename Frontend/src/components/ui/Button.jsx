@@ -31,7 +31,7 @@ const SPECIMEN_SIZES = {
 const BASE_CLASSES =
   'inline-flex items-center justify-center rounded-[2px] font-medium transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50';
 
-export function getButtonClasses(variant = 'primary', size = 'md', className = '') {
+function getButtonClasses(variant = 'primary', size = 'md', className = '') {
   if (variant === 'specimen' || variant === 'specimenInverted') {
     return `${VARIANTS[variant]} ${SPECIMEN_SIZES[size] || SPECIMEN_SIZES.md} ${className}`.trim();
   }

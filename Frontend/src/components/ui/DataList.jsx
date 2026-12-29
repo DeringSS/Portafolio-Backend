@@ -1,33 +1,5 @@
 import { Link } from 'react-router-dom';
 
-export function DataTable({ caption, headers = [], children, className = '' }) {
-  return (
-    <div
-      className={`overflow-x-auto rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface)] shadow-[2px_2px_0_var(--retro-shadow-color)] ${className}`.trim()}
-    >
-      <table className="w-full min-w-[600px] border-collapse text-left text-sm">
-        {caption && <caption className="sr-only">{caption}</caption>}
-        {headers.length > 0 && (
-          <thead className="border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)]">
-            <tr>
-              {headers.map((header, idx) => (
-                <th
-                  key={header.key || idx}
-                  scope="col"
-                  className={`px-4 py-3 text-xs font-semibold text-[var(--text-muted)] ${header.className || ''}`.trim()}
-                >
-                  {header.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        )}
-        <tbody className="divide-y divide-[var(--border)]">{children}</tbody>
-      </table>
-    </div>
-  );
-}
-
 export function DataList({ children, className = '' }) {
   return (
     <div

@@ -70,7 +70,7 @@ export default function AboutPage() {
               <div>
                 <p className="font-display text-base font-semibold text-[var(--text-primary)]">{nombre}</p>
                 <p className="font-mono text-xs text-[var(--text-muted)]">
-                  {perfil.ubicacion || 'Costa Rica'} · UTC-6
+                  {perfil.ubicacion || t('about.defaultLocation')} · {t('about.timezone')}
                 </p>
               </div>
             </div>

@@ -8,11 +8,6 @@
     "toggleThemeToLight": "Switch to light mode",
     "toggleThemeToDark": "Switch to dark mode"
   },
-  "theme": {
-    "dark": "Dark",
-    "light": "Light",
-    "label": "Theme"
-  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -25,6 +20,7 @@
   },
   "footer": {
     "tagline": "Full-stack web development, clean architecture, and security-minded engineering from Costa Rica.",
+    "locationLine": "Costa Rica · UTC-6",
     "navigation": "Navigation",
     "connect": "Direct channels",
     "cvLink": "Download Resume (PDF)",
@@ -36,7 +32,6 @@
     "fallbackSubtitle": "IT Engineering student and junior full-stack developer focused on maintainable web applications across frontend, backend, and 3D assets.",
     "ctaPrimary": "Get in touch",
     "ctaSecondary": "View projects",
-    "evidenceHeader": "Verifiable credentials",
     "evidenceCertLabel": "Credential / Education",
     "evidenceProjectLabel": "Professional experience",
     "evidenceVerify": "Verify credential",
@@ -45,8 +40,6 @@
     "evidenceNoProject": "No published projects found yet."
   },
   "home": {
-    "featuredEyebrow": "Selected work",
-    "featuredTitle": "Featured projects",
     "viewAll": "View all",
     "emptyTitle": "No published projects yet",
     "emptyDesc": "Case studies will appear here once published from the admin panel.",
@@ -65,6 +58,8 @@
   "about": {
     "eyebrow": "Professional profile",
     "title": "About",
+    "defaultLocation": "Costa Rica",
+    "timezone": "UTC-6",
     "directLinks": "Direct channels",
     "downloadCv": "Download Resume (PDF)",
     "sendMessage": "Send message",
@@ -234,18 +229,13 @@
     "pendiente_titulacion": "Coursework completed · degree pending",
     "en_curso": "In progress"
   },
-  "dates": {
-    "present": "Present"
-  },
   "common": {
     "close": "Close",
     "cancel": "Cancel",
     "delete": "Delete",
     "deleting": "Deleting...",
-    "save": "Save",
     "saving": "Saving...",
     "edit": "Edit",
-    "add": "Add",
     "uploadImage": "Upload image",
     "uploadPdf": "Upload PDF",
     "uploading": "Uploading...",

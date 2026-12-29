@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../i18n/index.js';
 
-export const ROUTE_SLUGS = {
+const ROUTE_SLUGS = {
   home: { es: '', en: '' },
   projects: { es: 'proyectos', en: 'projects' },
   skills: { es: 'habilidades', en: 'skills' },

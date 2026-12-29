@@ -1,10 +1,10 @@
-export const inputBaseClass =
+const inputBaseClass =
   'w-full rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-[border-color,box-shadow] duration-150 focus-visible:border-[var(--accent)] focus-visible:shadow-[3px_3px_0_var(--accent)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
-export const selectBaseClass =
+const selectBaseClass =
   'w-full rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-[border-color,box-shadow] duration-150 focus-visible:border-[var(--accent)] focus-visible:shadow-[3px_3px_0_var(--accent)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
-export const textareaBaseClass =
+const textareaBaseClass =
   'w-full resize-y rounded-[2px] border-2 border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-[border-color,box-shadow] duration-150 focus-visible:border-[var(--accent)] focus-visible:shadow-[3px_3px_0_var(--accent)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60';
 
 export function Input({ className = '', ...props }) {

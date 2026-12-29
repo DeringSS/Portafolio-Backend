@@ -20,7 +20,6 @@ Base visual construida sobre **`design-taste-frontend` v2.6.0 (`Specimen`)** con
 | Tinta secundaria | `--text-secondary` / `text-ink-secondary` | `#3E4843` | `#BAC4BE` | Párrafos y descripciones |
 | Tinta atenuada | `--text-muted` / `text-ink-muted` | `#55615B` | `#8E9B94` | Metadatos, placeholders, etiquetas |
 | Acento (Verde Bosque) | `--accent` / `bg-accent` | `#1D5C46` | `#4FA884` | Indicador activo, foco, acento de marca |
-| Acento hover | `--accent-hover` | `#154635` | `#64BE9A` | Estado hover de acento |
 | Acento texto | `--accent-text` / `text-accent-text` | `#174E3B` | `#7CD3B0` | Enlaces y badges `accent` (WCAG AA) |
 | Acento suave | `--accent-soft` / `bg-accent-soft` | `#DCEAE3` | `#182A23` | Fondo de badges/filtros activos |
 | CTA relleno | `--cta-bg` / `--cta-hover` / `--cta-text` | `#141816` / `#1D5C46` / `#F7FAF7` | `#EDF1ED` / `#7CD3B0` / `#111513` | Botón primario y `.ts-button` (WCAG AA >= 4.5:1) |
@@ -58,17 +57,18 @@ Base visual construida sobre **`design-taste-frontend` v2.6.0 (`Specimen`)** con
 
 | Archivo | Exportaciones | Uso |
 | :--- | :--- | :--- |
-| `Button.jsx` | `Button`, `ButtonLink`, `getButtonClasses` | Variantes `primary`, `specimen`, `specimenInverted`, `secondary`, `ghost`, `danger`, `dangerOutline` con respuesta mecánica |
+| `Button.jsx` | `Button`, `ButtonLink` | Variantes `primary`, `specimen`, `specimenInverted`, `secondary`, `ghost`, `danger`, `dangerOutline` con respuesta mecánica |
 | `Badge.jsx` | `Badge` | Etiquetas técnicas `border-[1.5px]` (`neutral`, `accent`, `gold`, `goldSolid`, `outline`, `success`, `danger`) |
 | `Card.jsx` | `Card` | Contenedor `.retro-card` (`default`) o `.retro-card-sober` (`sober`) |
 | `FormControls.jsx` | `Input`, `Select`, `Textarea`, `FormField` | Controles `border-2` con foco mecánico desplazado |
 | `Alert.jsx` | `Alert` | Banners `error \| success \| info \| warning` |
 | `Modal.jsx` | `Modal` | Diálogo accesible retro con encabezado diferenciado, focus trap y restauración de foco |
 | `FilterButton.jsx` | `FilterButton` | Teclas de filtro mecánicas con `aria-pressed` |
-| `DataTable.jsx` | `DataTable`, `DataList`, `DataRow`, `StatCard` | Tablas y KPIs retro sobrios con `.ts-heading-admin` |
+| `DataList.jsx` | `DataList`, `DataRow`, `StatCard` | Listas y KPIs retro sobrios con `.ts-heading-admin` |
 | `SectionHeading.jsx` | `SectionHeading` | Encabezado `.ts-title` con marcador cuadrado `--accent` y regla `2px` |
 | `ProjectCard.jsx` | `ProjectCard` | Tarjeta retro con pantalla `.retro-screen`, `RetroCornerBrackets` y etiqueta `CASO //` |
-| `RetroBackground.jsx` | `RetroBackground`, `RetroWireframe3D` | Grilla CAD reactiva al cursor, reglas laterales, pastilla `X/Y` y emblema `DSS` 3D con serpientes vivas que orbitan y forman el logo |
+| `RetroBackground.jsx` | `RetroBackground` | Grilla CAD reactiva al cursor, reglas laterales y pastilla `X/Y` |
+| `RetroWireframe3D.jsx` | `RetroWireframe3D` | Emblema `DSS` 3D con serpientes vivas que se enroscan alrededor del escudo, emergen desde abajo y forman el logo |
 | `RetroPrimitives.jsx` | `RetroWindowBar`, `RetroScrollProgress`, `RetroTicker`, `RetroCornerBrackets` | Primitivas visuales y de estado retro |
 | `MotionPrimitives.jsx` | `RouteTransition`, `Reveal`, `StaggerContainer`, `StaggerItem`, `RetroHeroBeat`, `RetroSlideSwap`, `SPRING_RETRO` | Coreografía Framer Motion calibrada y compatible con `reducedMotion` |
 | `StateViews.jsx` | `LoadingState`, `ErrorState`, `EmptyState`, `PageHeader` | Estados transversales con bloques LED y cursor retro |

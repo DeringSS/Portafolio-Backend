@@ -28,7 +28,7 @@ import {
   StaggerItem,
 } from '../../components/ui/MotionPrimitives.jsx';
 import { ProjectCard } from '../../components/ui/ProjectCard.jsx';
-import { RetroWireframe3D } from '../../components/ui/RetroBackground.jsx';
+import { RetroWireframe3D } from '../../components/ui/RetroWireframe3D.jsx';
 import {
   RetroCornerBrackets,
   RetroTicker,

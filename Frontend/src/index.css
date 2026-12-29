@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Sistema visual: Taste Specimen
+ * Sistema visual: Retro Computing & Editorial sobre Taste Specimen
  * Tipografías locales OFL: Anybody (display condensada 79%) + Figtree (cuerpo/UI) + Fira Code (datos)
  * Paleta: Piedra Salvia pálida + Grafito Bosque + Verde Bosque (#1D5C46)
  * Sin gradientes neón, sin halos luminosos ni sombras difusas.
@@ -38,7 +38,6 @@
 
   /* Verde Bosque (acento único) */
   --accent: #1d5c46;
-  --accent-hover: #154635;
   --accent-text: #174e3b;
   --accent-soft: #dceae3;
   --cta-bg: #141816;
@@ -59,17 +58,6 @@
   --band-border: #2a322e;
   --band-accent: #8ce0bd;
 
-  /* Alias legacy para compatibilidad con /admin */
-  --gold: var(--ochre);
-  --gold-bright: var(--ochre);
-  --gold-text: var(--ochre-text);
-  --gold-ink: var(--ochre-ink);
-  --gold-soft: var(--ochre-soft);
-  --gold-border: var(--ochre-border);
-  --gold-border-strong: var(--ochre);
-
-  --grid-line: rgba(20, 24, 22, 0.05);
-
   --danger: #a8241c;
   --danger-soft: #fbeceb;
   --danger-border: #e5b5b1;
@@ -80,7 +68,6 @@
   --scrollbar-thumb-hover: #89998c;
   --selection-bg: rgba(29, 92, 70, 0.18);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   /* Tokens Retro Computing & Editorial 80s–90s */
   --retro-border-ink: #141816;
@@ -90,7 +77,6 @@
   --retro-scanline: rgba(20, 24, 22, 0.032);
   --retro-cad-glow: rgba(29, 92, 70, 0.16);
   --retro-cad-glow-mid: rgba(29, 92, 70, 0.045);
-  --ease-retro-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 [data-theme="dark"] {
@@ -106,7 +92,6 @@
 
   /* Verde Bosque calibrado para grafito oscuro */
   --accent: #4fa884;
-  --accent-hover: #64be9a;
   --accent-text: #7cd3b0;
   --accent-soft: #182a23;
   --cta-bg: #edf1ed;
@@ -126,17 +111,6 @@
   --band-muted: #bac4be;
   --band-border: #323e37;
   --band-accent: #7cd3b0;
-
-  /* Alias legacy para compatibilidad con /admin */
-  --gold: var(--ochre);
-  --gold-bright: var(--ochre);
-  --gold-text: var(--ochre-text);
-  --gold-ink: var(--ochre-ink);
-  --gold-soft: var(--ochre-soft);
-  --gold-border: var(--ochre-border);
-  --gold-border-strong: var(--ochre);
-
-  --grid-line: rgba(237, 241, 237, 0.045);
 
   --danger: #f07167;
   --danger-soft: rgba(240, 113, 103, 0.12);
@@ -193,7 +167,6 @@
 
   --radius-editorial: 2px;
   --radius-chip: 2px;
-  --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
 
   --font-display: "Anybody", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -470,10 +443,6 @@
   }
 }
 
-.card-editorial {
-  background-color: var(--surface);
-}
-
 /* Superficies y utilidades Retro Computing & Editorial 80s–90s */
 .retro-canvas {
   background-image: radial-gradient(var(--retro-dot) 1px, transparent 1px);
@@ -563,8 +532,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .retro-card-interactive:hover,
-  .card-interactive-editorial:hover {
+  .retro-card-interactive:hover {
     transform: translate(-2px, -2px);
     border-color: var(--retro-border-ink);
     box-shadow: 6px 6px 0 var(--retro-shadow-accent);
@@ -609,7 +577,6 @@
   }
   .retro-card-interactive:hover,
   .retro-card-interactive:active,
-  .card-interactive-editorial:hover,
   .retro-btn:hover,
   .retro-btn:active {
     transform: none !important;

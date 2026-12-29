@@ -39,7 +39,7 @@ export function Footer() {
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
               {t('footer.tagline')}
             </p>
-            <p className="font-mono text-xs text-[var(--text-muted)]">Costa Rica · UTC-6</p>
+            <p className="font-mono text-xs text-[var(--text-muted)]">{t('footer.locationLine')}</p>
           </div>
 
           {/* Navegación y CV */}
