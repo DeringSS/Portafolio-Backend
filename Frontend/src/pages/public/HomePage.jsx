@@ -202,7 +202,7 @@ export default function HomePage() {
   return (
     <div className="space-y-16 lg:space-y-24">
       {/* 1. APERTURA SPECIMEN RETRO — Titular condensado + CTAs + visor 3D real */}
-      <section aria-labelledby="hero-heading" className="space-y-7 pb-6 lg:pb-8">
+      <section aria-labelledby="hero-heading" className="space-y-6">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <RetroHeroBeat delay={0} className="space-y-4 lg:col-span-8">
             <p className="inline-flex items-start gap-2 font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--accent-text)]">
@@ -261,8 +261,8 @@ export default function HomePage() {
               aria-label={t('states.loading')}
             >
               <RetroWindowBar live code={t('retro.specimenCode')} />
-              <div className="grid lg:grid-cols-12">
-                <div className="aspect-[16/10] animate-pulse bg-[var(--surface-subtle)] lg:col-span-8 lg:min-h-[380px]" />
+              <div className="grid lg:h-[440px] lg:grid-cols-12">
+                <div className="aspect-[16/10] animate-pulse bg-[var(--surface-subtle)] lg:col-span-8 lg:aspect-auto lg:h-full" />
                 <div className="space-y-4 p-6 lg:col-span-4 lg:p-8">
                   <div className="h-7 w-4/5 animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
                   <div className="h-4 w-full animate-pulse rounded-[2px] bg-[var(--surface-subtle)]" />
@@ -310,17 +310,17 @@ export default function HomePage() {
                 }
               />
 
-              <div className="grid lg:grid-cols-12">
+              <div className="grid lg:h-[440px] lg:grid-cols-12">
                 <Link
                   to={activeDetailPath}
-                  className="retro-screen group relative block aspect-[16/10] overflow-hidden border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] lg:col-span-8 lg:aspect-auto lg:min-h-[400px] lg:border-r-2 lg:border-b-0"
+                  className="retro-screen group relative block aspect-[16/10] overflow-hidden border-b-2 border-[var(--border-strong)] bg-[var(--surface-subtle)] lg:col-span-8 lg:aspect-auto lg:h-full lg:border-r-2 lg:border-b-0"
                 >
                   <RetroCornerBrackets />
                   <span key={`sweep-${activeProject.id}`} className="retro-scan-sweep" aria-hidden="true" />
                   <RetroSlideSwap
                     itemKey={activeProject.id}
                     direction={direction}
-                    className="h-full w-full"
+                    className="relative h-full w-full"
                   >
                     {activeImage ? (
                       <img
@@ -329,10 +329,10 @@ export default function HomePage() {
                         loading="eager"
                         decoding="async"
                         fetchPriority="high"
-                        className="h-full w-full object-contain transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.015]"
+                        className="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-[1.015]"
                       />
                     ) : (
-                      <div className="cover-architectural flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-12">
+                      <div className="cover-architectural absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-3 px-6 py-8">
                         <div className="rounded-[2px] border-2 border-[var(--retro-border-ink)] bg-[var(--surface)] p-4 text-[var(--text-primary)] shadow-[4px_4px_0_var(--retro-shadow-color)]">
                           <Logo variant="mark" size={48} title="" />
                         </div>
@@ -344,7 +344,7 @@ export default function HomePage() {
                   </RetroSlideSwap>
                 </Link>
 
-                <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-4">
+                <div className="flex min-h-[260px] flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-4 lg:h-full lg:min-h-0 lg:overflow-hidden">
                   <RetroSlideSwap itemKey={`info-${activeProject.id}`} direction={direction}>
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-2">
@@ -370,13 +370,13 @@ export default function HomePage() {
                       </div>
 
                       <Link to={activeDetailPath} className="group/title block">
-                        <h2 className="font-display text-2xl leading-[1.12] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] sm:text-[1.9rem]">
+                        <h2 className="line-clamp-2 font-display text-2xl leading-[1.12] text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--accent-text)] sm:text-[1.9rem]">
                           {activeProject.titulo}
                         </h2>
                       </Link>
 
                       {activeProject.descripcion_corta && (
-                        <p className="text-sm leading-[1.65] text-[var(--text-secondary)] sm:text-[15px]">
+                        <p className="line-clamp-4 text-sm leading-[1.65] text-[var(--text-secondary)] sm:text-[15px]">
                           {activeProject.descripcion_corta}
                         </p>
                       )}
@@ -490,12 +490,12 @@ export default function HomePage() {
             </div>
           )}
         </RetroHeroBeat>
-      </section>
 
-      {/* Ticker retro de tecnologías reales en producción */}
-      {!loadingData && !errorProy && tickerTechs.length >= 3 && (
-        <RetroTicker items={tickerTechs} ariaLabel={t('retro.stackTickerLabel')} />
-      )}
+        {/* Ticker retro de tecnologías reales en producción */}
+        {!loadingData && !errorProy && tickerTechs.length >= 3 && (
+          <RetroTicker items={tickerTechs} ariaLabel={t('retro.stackTickerLabel')} />
+        )}
+      </section>
 
       {/* 2. MÁS PROYECTOS — Contraste de escala */}
       {!loadingData && !errorProy && moreProjects.length > 0 && (
