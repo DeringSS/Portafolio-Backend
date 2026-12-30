@@ -29,6 +29,13 @@ export function Modal({
   const titleId = useId();
   const dialogRef = useRef(null);
   const lastFocusedRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  const disableCloseRef = useRef(disableClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+    disableCloseRef.current = disableClose;
+  });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -37,14 +44,14 @@ export function Modal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    requestAnimationFrame(() => {
+    const rafId = requestAnimationFrame(() => {
       const first = dialogRef.current?.querySelector(FOCUSABLE_SELECTOR);
       first?.focus?.();
     });
 
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && !disableClose) {
-        onClose?.();
+      if (e.key === 'Escape' && !disableCloseRef.current) {
+        onCloseRef.current?.();
         return;
       }
       if (e.key === 'Tab' && dialogRef.current) {
@@ -64,13 +71,14 @@ export function Modal({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
       requestAnimationFrame(() => {
         lastFocusedRef.current?.focus?.();
       });
     };
-  }, [open, disableClose, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>
