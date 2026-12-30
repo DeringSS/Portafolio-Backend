@@ -83,13 +83,15 @@ export default function HomePage() {
 
         if (proyRes.status === 'fulfilled') {
           const rawList = Array.isArray(proyRes.value) ? proyRes.value : [];
-          // Priorizar destacados primero y luego proyectos con imagen real
-          const sorted = [...rawList].sort((a, b) => {
-            const destDiff = Number(Boolean(b.destacado)) - Number(Boolean(a.destacado));
-            if (destDiff !== 0) return destDiff;
-            const imgDiff = Number(Boolean(getProjectImage(b))) - Number(Boolean(getProjectImage(a)));
-            return imgDiff;
-          });
+          // Respetar el campo `orden` ascendente configurado en el panel admin
+          const toOrder = (value) => {
+            if (value === null || value === undefined || value === '') {
+              return Number.MAX_SAFE_INTEGER;
+            }
+            const parsed = Number(value);
+            return Number.isFinite(parsed) ? parsed : Number.MAX_SAFE_INTEGER;
+          };
+          const sorted = [...rawList].sort((a, b) => toOrder(a.orden) - toOrder(b.orden));
           setProyectos(sorted);
         } else if (proyRes.reason?.name !== 'AbortError') {
           setErrorProy(proyRes.reason?.message || t('states.errorMessage'));
